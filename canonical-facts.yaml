@@ -1,0 +1,223 @@
+# CANONICAL FACTS — the single source of truth for every load-bearing number and claim.
+#
+# HOW THIS WORKS
+#   Every fact has an id, a current value, the documents that depend on it, and
+#   `stale` patterns — regexes matching superseded values that must NOT appear
+#   in live prose. `tools/check_consistency.py` scans the docs and fails on any
+#   stale match that is not inside an exemption context.
+#
+# AVOIDING FALSE POSITIVES
+#   A stale value is legitimate when it is explicitly marked as superseded,
+#   quoted as a competitor's number, or shown in a correction block. The linter
+#   skips any line containing an exemption marker (see `exemption_markers`) and
+#   any line inside a fenced code block.
+#
+# WHEN YOU CHANGE A FACT
+#   1. Change it HERE first.
+#   2. Add the old value to `stale`.
+#   3. Run: python3 tools/check_consistency.py
+#   4. Fix every reported hit, INCLUDING every fact listed in `propagates_to`.
+#   5. Add a CHANGELOG.md entry.
+# Never edit a number in a document without doing step 1.
+
+version: 1.0
+updated: 2026-08-02
+
+exemption_markers:
+  - SUPERSEDED
+  - Superseded text
+  - retained for the record
+  - "~~"
+  - "Claimed:"
+  - "I claimed"
+  - previously read
+  - "> |"          # correction tables inside blockquotes
+  - Base44
+  - Lovable
+  - Replit
+  - competitor
+  - "old plan"
+  - original plan
+  - "was:"
+
+# Live documents — stale values here are errors.
+documents:
+  - MASTER-PLAN.md
+  - product-technical-spec.md
+
+# Meta documents — their job is to DISCUSS corrections, so they quote stale
+# values legitimately. Skipped by default; scan with --all.
+meta_documents:
+  - investor-panel-verdict.md
+  - OPEN-DECISIONS.md
+  - DECISION-LOG.md
+  - consistency-audit.md
+  - CHANGELOG.md
+  - archive/THE-CASE.md
+  - archive/master-plan-v3.md
+
+facts:
+
+  # ---------- PRICING ----------
+  - id: price.first_tool
+    value: "$29"
+    note: First tool per month. Raised from $19 after the investor panel found flat-unlimited pricing was an unpriced warranty.
+    stale: ['\$19/month per living tool', 'flat \$19', '\$12/tool/month', '\$9/tool-month', 'per living tool.*\$12']
+    propagates_to: [market.na_sam, market.som_y5, econ.ltv, econ.max_cac, econ.arpu_customer_month, econ.gross_margin]
+    depends_on: [econ.cogs_constrained]
+
+  - id: price.ladder
+    value: "$29 first / $19 additional / $12 at tools 5+"
+    stale: ['tools 6\+ at \$12', 'tools 3–5 at \$15']
+    note: "Master plan says tools 5+; an earlier taper said 6+. 5+ is canonical."
+
+  - id: price.allowance
+    value: "20 changes per tool per month; repairs free within a monthly repair-compute budget"
+    note: OPEN DECISION D2 — the repair side needs a monthly budget, not the current daily 3/24h breaker.
+    stale: ['unlimited repairs', 'Building is free\. Fixing is free\. Changing is free', 'Max 3 regenerations per tool per 24 h']
+    propagates_to: [econ.cogs_constrained]
+
+  # ---------- ECONOMICS ----------
+  - id: econ.cogs_constrained
+    value: "$1.30–2.20 per tool-month"
+    stale: []
+    note: Constrained assembly all-in COGS. Must include a payment-processing line — currently missing from both COGS tables.
+
+  - id: econ.cogs_open
+    value: "~$7.35 per tool-month"
+    stale: []
+    note: Open-generation comparator. The load-bearing number in the cost argument.
+
+  - id: econ.gross_margin
+    value: "UNRESOLVED — 4 conflicting figures (86% / 88% / 85% / 60%)"
+    stale: []
+    note: >
+      OPEN DECISION D4. The 60% figure drives every LTV, CAC-ceiling and GTM conclusion;
+      the 85-88% figures drive the pricing story. These cannot coexist. Resolve before any
+      external reader sees the docs. BLOCKING.
+
+  - id: econ.arpu_customer_month
+    value: "$59.40 at 2.6 tools (was $49.40 at $19 flat; +20.2%)"
+    stale: ['\$49\.40', '~15–25%', '~20–30%']
+    note: Documents disagreed on their own uplift. Actual is +20.2%.
+
+  - id: econ.max_cac
+    value: "UNRESOLVED — recompute at $29 ladder. May be ~$239 at 85% GM, inside the $150–250 PLG band."
+    stale: ['\$75–140 CAC ceiling', 'max CAC.*\$140']
+    note: >
+      OPEN DECISION D4. If max CAC clears $200, the conclusion "paid acquisition is
+      unaffordable below D90AR 0.70" — the stated reason GTM is partner-first — no longer holds.
+
+  - id: econ.ltv_swing
+    value: "9.4x ($107 at D90AR 0.35 → $1,011 at 0.85)"
+    stale: []
+    note: Recompute at the new price ladder.
+
+  # ---------- LIBRARY ----------
+  - id: library.components
+    value: "34 components (v1 launch library); 12–18 in Phase 0 concierge; 40–60 by Phase 1 exit"
+    stale: ['~10–12 components at launch']
+    note: Four different counts existed. This is the reconciled statement — always say which phase.
+
+  - id: library.patterns
+    value: "12 patterns"
+    stale: ['8 patterns']
+    note: Spec risk 1 said "servable by 8 patterns". Canonical is 12.
+
+  - id: library.blueprints
+    value: "40 blueprints"
+    stale: []
+
+  - id: library.coverage_forecast
+    value: "62% clean / 73.8% servable (base case, Zipf s=1.2)"
+    stale: []
+    note: >
+      BLOCKING CONTRADICTION: the forecast (62% clean) is BELOW the architecture-freeze
+      gate (>=70% covered). As written the plan expects to miss its own gate and does not
+      say so. Either the gate moves, the forecast moves, or state it openly.
+
+  - id: gate.coverage
+    value: ">=70% covered at E1"
+    stale: ['≥70% fully covered / ≥85% covered with ≤1 new component']
+    note: The disjunctive form in spec V2 is a different, looser gate. Pick one before the corpus is collected.
+
+  - id: gate.kappa
+    value: "0.75"
+    stale: ['κ≥0\.7[^5]', 'κ ≥ 0\.7 ']
+    note: One place said 0.7. Canonical is 0.75.
+
+  # ---------- METRICS ----------
+  - id: metric.north_star
+    value: "Net Living Accounts — accounts with >=1 tool receiving a human NON-OWNER session in trailing 7 days"
+    stale: ['North Star \(business\) \| \*\*Net Living Tools\*\*', 'Equals the revenue base under flat-per-tool pricing']
+    note: Per-ACCOUNT, never per vendor-defined tool. Owner-only and automated traffic excluded.
+
+  - id: metric.d90ar
+    value: "Day-90 Alive Rate — published truth metric, tool-level, third-party attested. Natural ceiling ~70-75%."
+    stale: []
+
+  - id: metric.fixed_before_noticed
+    value: "RETIRED — renamed 'Unattended Repair Rate on detectable classes', excluded denominator published"
+    stale: ['[Ff]ixed-[Bb]efore-[Nn]oticed', 'fix it before you notice', 'before a human notices']
+    note: >
+      Deleted from the pitch as dishonest (cannot hold for semantic failures) but survived
+      as an >=80% phase gate in five places. Must be renamed everywhere or dropped.
+
+  # ---------- ARCHITECTURE ----------
+  - id: arch.invariant
+    value: "No tool ever executes code outside the fleet-patchable component library"
+    stale: ['semi-open generation', 'escape hatch to M5', 'custom expression escape hatch', 'progressively open generation']
+    note: >
+      OPEN DECISION D1. The load-bearing wall. Tier-1 isolates run PLATFORM-AUTHORED
+      component code only and are a performance tier, not an escape hatch.
+
+  - id: arch.rollback
+    value: "Spec-rollback with data preservation only. Forward-fix only on stateful tools. Never data-rollback."
+    stale: ['Auto-rollback to last good build']
+
+  - id: arch.canary_rings
+    value: "internal -> 1% for 72h -> 10% -> 50% -> GA, auto-halt on cross-tenant anomaly"
+    stale: ['2% of new tools, 7 days', '1% for 60 min', '0\.5%, 24h']
+    note: A binding numeric commitment contradicted twice in its own document.
+
+  - id: arch.tool_caps
+    value: "<=25 members, <=50,000 rows, <=5 GB per tool"
+    stale: []
+
+  # ---------- CHANNEL / MARKET ----------
+  - id: channel.na_launch
+    value: "Web PWA + SMS. WhatsApp deferred to India expansion."
+    stale: ['WhatsApp number', 'WhatsApp-style interactions', 'WhatsApp/iMessage as the primary surface']
+    note: NA critical path only. WhatsApp mechanics remain valid as India design.
+
+  - id: market.na_sam
+    value: "~$1.2B (base case) — RECOMPUTE at $29 ladder"
+    stale: ['\$300–400 billion', '\$300-400B']
+
+  - id: market.som_y5
+    value: "~$100M ARR / 169K customers — RECOMPUTE at $29 ladder"
+    stale: []
+
+  - id: market.qualifying_pool
+    value: "~20M North American qualifying operators"
+    stale: ['8–12 million serviceable', '8-12M accounts']
+
+  # ---------- VALIDATION ----------
+  - id: gate.e0_autopsy
+    value: "(a) 'it broke' < 30% -> maintenance thesis wrong. Report (a),(d),(e) separately, never summed."
+    stale: ['\(broke \+ couldn.t extend\) < 40%', '\(a\)\+\(d\) < 40%']
+    note: Summing a maintenance signal with a coverage signal made the gate un-failable.
+
+  - id: gate.e2_third_tool
+    value: ">=30% build a 3rd tool by Dec 15 2026"
+    stale: []
+    note: >
+      OPEN DECISION D3 — this date requires a 90-day window opening ~Sep 16 2026, pre-seed
+      unraised, founder part-time. Re-date from funding close or shrink the cohort.
+
+  - id: naming.experiment_namespace
+    value: "E0-E3 = Phase 0 experiments. Strategic edges are named, never numbered."
+    stale: ['E1 \(uptime', 'E2 \(constrained', 'E3 \(flat', 'E4 \(multi-user', 'E5 \(channel']
+    note: >
+      E1/E2/E3 previously meant BOTH strategic edges and Phase-0 experiments in the same
+      documents. Edges are now referred to by name only.

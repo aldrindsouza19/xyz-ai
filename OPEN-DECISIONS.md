@@ -1,0 +1,74 @@
+# Open Decisions — Your Call, Not Mine
+**After the adversarial verification pass, Aug 2026**
+
+Four things the verification surfaced that I deliberately did **not** decide, because they are strategy and pricing calls, not consistency fixes. Everything else from the audit is either already corrected or is mechanical cleanup listed in [consistency-audit.md](consistency-audit.md).
+
+---
+
+## D1 — Does the escape hatch exist, or doesn't it?
+
+**The finding.** Your spec asserted the architectural invariant absolutely (*"no tool ever executes code outside the fleet-patchable component library… the pre-decided answer to the first exception request is no"*) and then, in three other places, scheduled its violation: Phase 4 shipped "semi-open generation," Tier-1 was described as a "custom expression escape hatch," and risk 1 carried a written trigger — *"below 50% coverage, pull the tier-1 escape hatch to M5."*
+
+**What I did provisionally:** enforced the invariant. Phase 4 is now "library expansion only"; Tier-1 is a **performance tier running platform-authored component code only**; the M5 trigger is deleted and replaced with a pointer to the K2 hybrid-tier decision (a separate, cheaper, explicitly unsupported product line that carries no uptime guarantee).
+
+**Why it's yours:** a written contingency to breach the invariant under pressure is proof the "no" was never pre-decided — but *having no contingency at all* is also a real risk if coverage comes back at 50%. The two honest positions are:
+
+- **(a) Absolute invariant.** One product, one guarantee. If coverage fails, you re-plan as a vertical template business with a smaller SOM. Strongest moat story, highest thesis risk.
+- **(b) Two product lines.** Guaranteed constrained product + unsupported open product, sold as visibly different things with different prices and different promises. Preserves optionality; costs you the "one fleet" simplicity in the pitch and doubles the surface you operate.
+
+**What you cannot have** is (a) in the deck and (b) in the spec. That is the version that gets caught.
+
+---
+
+## D2 — Is the repair side capped?
+
+**The finding.** The priced warranty caps *changes* (20/month) and leaves *repairs* explicitly uncapped ("always free and always ours"). Three consequences the verification found:
+
+1. The **fix-vs-change boundary is now financially load-bearing for the first time** — and it is *customer-classified*. She supplies the free-text classification and has a strict monetary incentive to say "it's broken." Under the old everything-free offer, misclassification was costless. The mitigation created the moral hazard it was meant to close.
+2. **The boundary document does not exist** anywhere in 2,300+ lines. Three separate places assert it exists or is needed.
+3. The only repair breaker is **daily** (3 regenerations/tool/24h), which permits ~90 model repair loops per month — a theoretical $378/month of free work on a $29 tool.
+
+**Options:**
+- **(a)** Keep "repairs always free" (it is your strongest trust claim) but add a **monthly repair-compute budget** per tool that degrades to human triage rather than to a bill. Preserves the promise; bounds the tail.
+- **(b)** Define the boundary tightly with 15–20 adversarial worked examples and a **default-to-repair tiebreak**, then cost the default.
+- **(c)** Both. This is what I'd do — (a) bounds the money, (b) bounds the arguments.
+
+**Non-negotiable either way:** measure the marginal cost of a change on ten concierge tools in Phase 0. The verification's sharpest line is that "20" was chosen by exactly the method the panel condemned — *written before a single loss-frequency observation existed.* It's a two-week measurement.
+
+---
+
+## D3 — When does the clock start?
+
+**The finding.** Phase 0 is dated three incompatible ways — "Months 0–4," "Aug–Dec 2026," and "~$500K and seven months" (a 1.75× ambiguity in burn rate, inside the sentence that carries the whole sequencing mitigation). And K4's Dec 15, 2026 gate requires a 90-day cohort window opening ~Sep 16 — six weeks from now, pre-seed unraised, you still holding a day job.
+
+**The verification's verdict: K4's date is unreachable as written.**
+
+**Options:**
+- **(a) Re-date everything from funding close**, not document publication, and accept that K4 lands in Q1 2027. Then say plainly: *"$500K buys E0 and E1; E2 needs a bridge."* Honest, and it keeps the gate real.
+- **(b) Hold the dates** and shrink the E2 cohort to what a part-time founder can actually hand-fulfil (~30–40 owners), accepting wider error bars and disclosing them.
+
+Either is defensible. **Silently keeping Dec 15 is not** — a gate that slips is worth less than no gate, by this register's own standard.
+
+---
+
+## D4 — Re-run the money at $29
+
+**The finding, and it may be good news.** Raising the price from $19 to $29/$19/$12 invalidated every downstream number in both documents and **none were re-run.** Still computed at $19: NA SAM ($1.19B), the two-worlds table, the LTV-vs-D90AR table, the $140 max CAC, segment revenue, CM/LT, and the entire five-year path to $100M ARR.
+
+The two documents even disagree about the size of their own uplift (master plan says ~15–25%, spec says ~20–30%; actual is **+20.2%**, $49.40 → $59.40 per customer-month at 2.6 tools).
+
+**Why this might matter strategically:** at the plan's own claimed 85% gross margin, the max CAC lands near **$239** — *inside* the $150–250 PLG band the spec itself cites. The conclusion that "paid acquisition is unaffordable below D90AR 0.70," which is the stated reason GTM is partner-first, **may no longer hold.** The revision may have partly solved the CAC objection by arithmetic and neither document knows it.
+
+**Also to resolve in the same pass:** four incompatible gross-margin figures for the same product — 86%, 88%, ~85%, and 60% — where the **60% is the one driving every LTV, CAC-ceiling and GTM decision.** And both COGS tables omit payment processing entirely (~$0.65–1.57/account-month against a stated total COGS of $1.27–2.20), plus the "5.4% → 0.6%" annual-billing claim is wrong — 0.6% is unreachable on Stripe cards; the honest figure is ~3.2%, or commit to ACH and say so.
+
+**This is one focused modelling session and it changes a strategic conclusion. I'd do it before anything else.**
+
+---
+
+## Everything else
+
+The remaining ~15 consistency items in [consistency-audit.md](consistency-audit.md) are mechanical: one component count (currently stated four ways), one canary specification (contradicted twice in its own document), one coverage gate (κ is 0.75 in three places and 0.7 in a fourth), one roadmap (living-tool counts contradict six times inside a single document), disambiguating "Month 1," retiring the E1/E2/E3 double namespace (strategic edges vs. Phase-0 experiments), the F1 collision (transient infra vs. company-ending data exposure), and propagating the "fixed-before-noticed" deletion — which survives as an ≥80% phase gate in five places after being deleted from the pitch as dishonest.
+
+Say the word and I'll do that sweep.
+
+**One item from that list is worth pulling forward, because it isn't cosmetic:** the spec's own coverage forecast is **62% clean / 73.8% servable** against an architecture-freeze gate of **≥70% covered**. As written, *the plan expects to miss its own gate and does not say so.* Either the gate moves, the forecast moves, or you state the expected outcome openly and pre-commit to the 55–70% branch.
