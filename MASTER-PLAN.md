@@ -10,7 +10,7 @@
 
 ## 1. In one paragraph
 
-A small business owner describes a problem in plain language — *"I need to know when we're running low on oat milk"* — and ninety seconds later she has a working tool, shared with her two staff, that she never has to maintain. We do not generate code. Every tool is assembled from a library of components we wrote, reviewed, and operate. That single decision means one patch fixes every customer's tool at once, the AI never writes the security layer, the cost of running a tool is roughly 5× lower than anyone else's, and we can promise something no competitor structurally can: **it keeps working, and we own that.**
+A small business owner describes a problem in plain language — *"I need to know when we're running low on oat milk"* — and ninety seconds later she has a working tool, shared with her two staff, that she never has to maintain. We do not generate code. Every tool is assembled from a library of components we wrote, reviewed, and operate. That single decision means one patch fixes every customer's tool at once, the AI never writes the security layer, the cost of running a tool is 3–6× lower than anyone else's, and we can promise something no competitor structurally can: **it keeps working, and we own that.**
 
 ---
 
@@ -114,17 +114,23 @@ That market is **already solved, well-funded, and converging on free.** Entering
 
 ### The cost argument
 
+Infrastructure and inference cost per tool-month. Human support is excluded here and reconciled below.
+
 | Per tool-month | **Open generation** | **Constrained assembly** |
 |---|---|---|
-| Generation, amortized incl. failed retries | ~$0.60 | ~$0.35 |
-| **LLM for changes + repair loops** | **~$3.00** | **~$0.60** |
-| **Idle runtime** | **~$4.53** (container per app) | **~$0.12** (row in a shared interpreter) |
-| Database, storage, monitoring | ~$2.10 | ~$0.70 |
+| Generation, amortized incl. failed retries | $0.60 | $0.35 |
+| **LLM for changes + repair loops** | **$3.00** | **$0.60** |
+| **Runtime** | **$0.63** (scale-to-zero microVM) | **$0.12** (row in a shared interpreter) |
+| Database, storage, monitoring | $2.10 | $0.70 |
+| **Total** | **$6.33** | **$1.77** |
 | Failure surface | unbounded | 10 enumerable classes |
 | Patch cost | **O(customers)** | **O(defect classes)** |
-| **Total COGS** | **~$7.35** | **~$1.30–2.20** |
 
-On a $29 product that is roughly **~25% versus ~75% gross margin.**
+**$6.33 versus $1.77 — a 3.6× difference, and the LLM line alone is 5×.** Against a competitor running always-on containers rather than scale-to-zero (~$4.53/tool-month, §15) the gap widens to 5.8×. We use the scale-to-zero baseline because it is the design a well-run competitor actually chooses; the advantage should survive their best case, not only their worst.
+
+At a $29 first tool that is **78% versus 94% gross margin on infrastructure and inference.**
+
+**Reconciling that against the ≥65% gate in §20.** The 94% above is an *infrastructure* margin. Fully loaded, human support is the variable that closes the gap — and it is the whole point of fleet patching: our support cost per tool-month is designed to fall from ~$0.80 to ~$0.05 across two years (§21) because a defect class seen three times becomes a code fix, while an open-generation competitor's support cost stays linear in customers. E3 measures the fully-loaded number; ≥65% is the gate it must clear. *The precise fully-loaded figure is pending the recompute in D4 — see [OPEN-DECISIONS.md](OPEN-DECISIONS.md).*
 
 **The empirical proof is public:** backing Base44 out of Wix's Q1 2026 financials implies a **standalone gross margin under 30% — while charging metered credits that pass cost through to the user.** The open path does not clear for the category leader, subsidized, with the cost passed on.
 
@@ -176,7 +182,7 @@ Everything else follows, and none of it is a feature decision they can reverse i
 |---|---|---|
 | **Unit of deployment** | A codebase | A declarative manifest (`ToolSpec`) |
 | **Runtime** | A container or process per app | One shared spec interpreter |
-| **Idle cost per tool-month** | ~$4.53 | **~$0.12** |
+| **Runtime cost per tool-month** | ~$0.63 scale-to-zero (~$4.53 always-on) | **~$0.12** |
 | **A security fix reaches customers by** | Emailing them a patch to review | **One deploy. Zero user action** |
 | **Cost of fixing a defect** | O(number of customers) | **O(number of defect classes)** |
 | **Failure space** | Any bug in any program | **10 enumerable classes** |
@@ -201,7 +207,7 @@ Replit's **App Monitoring** and **Auto-Protect** deliver four of the five compon
 
 **What they cannot ship is the fifth: autonomous application.** Auto-Protect prepares and tests a patch, then *emails it for two-click human review* — per-project, opt-in, defaults off — because applying unreviewed patches across 50M snowflake codebases would be fleet suicide. **A dry cleaner will never click "review and republish."**
 
-That is a 6–9 month lead, not a permanent moat. **We convert it into distribution or we lose it.** Which is why §16 puts a signed distribution partner before the seed round.
+That is a 6–9 month lead, not a permanent moat. **We convert it into distribution or we lose it.** Which is why §19 and §26 put a signed distribution partner before the seed round.
 
 ### Our different customer focus
 
@@ -267,7 +273,7 @@ Every template gallery in the market is organised by vocabulary, which is why Gl
 | **Servable including accepted degradation** | **~74%** |
 | Steady-state asymptote as the library grows | **88–92%** |
 
-*The Zipf exponent is not a guess we get to keep — it is the primary output of the coverage test (§17). If the distribution is flatter than modelled, v1 needs 24–30 patterns, a two-month schedule delta we would rather find before freezing than after.*
+*The Zipf exponent is not a guess we get to keep — it is the primary output of the E1 coverage test (§20). If the distribution is flatter than modelled, v1 needs 24–30 patterns, a two-month schedule delta we would rather find before freezing than after.*
 
 ### Never a dead end
 
@@ -395,7 +401,7 @@ The LLM emits a declarative document — `ToolSpec` — which a deterministic co
 |---|---|
 | Fleet patching | Recompiling every spec in CI catches breakage *before users see it* |
 | Constrained generation as trust | The model has no syntax for an auth check, a query, or a secret |
-| Flat pricing | Idle cost falls from ~$4.53 to ~$0.12 per tool-month — two orders of magnitude |
+| Flat pricing | Runtime falls from ~$0.63 (scale-to-zero) or ~$4.53 (always-on) to ~$0.12 per tool-month |
 | Multi-user from birth | Permissions compile to row-level security beneath the tool |
 
 **This is the load-bearing wall.** Ship per-tool codegen and every advantage above disappears simultaneously.
@@ -490,7 +496,20 @@ Three properties worth naming. It is **self-describing** — health probes, hear
 
 At 100,000+ tiny tools, database-per-tool (connection ceilings, O(n) migrations) and schema-per-tool (Postgres degrades past ~10k schemas) both fail. **Shared schema, generic record store, hash-partitioned by `tool_id`, row-level security `FORCE`d on from the first migration.**
 
-Authorization is evaluated in the Data Gateway **and re-derived in the database.** Generation produces a policy matrix; a deterministic compiler with default-deny fill turns it into policy rows. The model never emits a check, a query, or a role string outside a closed enum. **The worst a generation bug can do is declare an over-broad but intra-tool policy — which the linter flags, the plain-language confirmation surfaces, and the conformance suite exercises. Cross-tenant leakage requires a Postgres RLS bug, not an LLM bug.** That is the correct place to concentrate risk.
+Generation produces a policy matrix; a deterministic compiler with default-deny fill turns it into policy rows. The model never emits a check, a query, or a role string outside a closed enum.
+
+**Which mechanism enforces what — stated precisely, because the loose version does not survive a diligence call:**
+
+| Surface | Enforced by | Notes |
+|---|---|---|
+| Tenant boundary (tool ↔ tool, account ↔ account) | **Postgres RLS, `FORCE`d on** | The one that must never fail. Cross-tenant leakage requires an RLS bug, not an LLM bug |
+| Row-level ownership within a tool | **Postgres RLS** | Compiled from the policy matrix |
+| **Column masks** (`field_mask` — "staff may only update the count") | **Data Gateway** | Postgres has no per-row column-level UPDATE restriction; `GRANT` is per-role/per-table, so this cannot be re-derived in the database. Gateway-enforced, and the conformance suite asserts every denial |
+| Connector egress under a brokered token | Gateway + egress proxy | The token is ours, never the tenant's |
+| Export / DSAR paths | Gateway, same policy evaluation | Not a bypass route |
+| Synthetic health probes | Gateway, as a scoped synthetic principal | Reads only what a viewer could |
+
+**The honest claim, which is still the differentiating one:** all authorization lives in *one* hand-written, audited, fleet-patchable place — and the tenant boundary specifically is enforced by the database, below the application. The worst a generation bug can do is declare an over-broad but **intra-tool** policy, which the linter flags, the plain-language confirmation surfaces to the owner, and the conformance suite exercises before the tool is ever activated.
 
 ### Why not containers — the runtime economics
 
@@ -557,7 +576,9 @@ Five claims, each provable *only* because we control every data path:
 | "Every third party touching your data" | Declared egress **enforced by proxy** | The AI can `fetch()` anywhere |
 | "Exactly who was affected" | A SQL query | Unanswerable across 8M codebases |
 
-**Eliminated by construction:** OWASP A03 injection (no generated SQL; CEL isn't executable code), A02 crypto failures, A05 misconfiguration (no per-tool infrastructure to misconfigure), A07 auth failures (a tool cannot implement login), A08 supply chain (**no arbitrary dependency installation** — this closes the npm vector per-tool codegen inherits by design).
+**Genuinely eliminated by construction:** OWASP **A03 injection** (no generated SQL; CEL is not executable code) and **A08 supply chain** (no arbitrary dependency installation — this closes the npm vector per-tool codegen inherits by design). These two hold cleanly: the vulnerability class has nowhere to live.
+
+**Concentrated, not eliminated** — into one hand-written, audited, fleet-patchable surface: **A02** crypto, **A05** misconfiguration, **A07** auth failures. A tool cannot implement its own login, so a per-tenant auth flaw is impossible — but a flaw in *our* login is every tenant at once. That is the same trade named below under correlated risk, and it is worth stating plainly rather than filed under "eliminated." The honest claim is stronger: authorization exists in exactly one place, that place is audited, and it can be patched fleet-wide in hours.
 
 **Still requires review:** intent-level access control (the model may declare over-broad but intra-tool policy), business-logic errors, our own component vulnerabilities (but we patch fleet-wide in hours), and prompt injection — mitigated by a dual-LLM quarantine for ingested content, not eliminated.
 
@@ -629,7 +650,9 @@ The $300–400B SMB-SaaS TAM is **retired.** It is a displacement number, and we
 
 ## 20. The path — evidence before platform
 
-*The single most important structural decision: the four tests that determine whether this is a company run **before** the irreversible engineering, not after. A concierge cohort produces every number a platform would, for ~$40K instead of ~$4M.*
+*The single most important structural decision: the four tests that determine whether this is a company run **before** the irreversible engineering, not after. The direct experiment cost is ~$40K inside a ~$350–500K funded phase that also carries founder compensation, rented infrastructure, and the legal perimeter — against ~$4M to learn the same things after building the platform.*
+
+*What Phase 0 genuinely produces, and what it only estimates: E0, E1 and E2 are real measurements — abandonment cause, coverage, and the third-tool rate need no platform. E3 is partly estimated: generation and support cost are measured directly, but runtime cost per tool is modelled, because no shared interpreter exists yet to measure. And a concierge cohort flatters D90AR, because a human is quietly fixing things. Both are stated in the Phase 0 report rather than discovered in diligence.*
 
 ### Phase 0 — Concierge (months 0–4, ~$350–500K)
 

@@ -28,3 +28,18 @@ Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for t
 
 ### Known open (blocked on decisions, not edits)
 `econ.gross_margin` (4 conflicting figures) · `econ.max_cac` (recompute at $29) · `arch.invariant` (D1) · `price.allowance` (D2) · `library.coverage_forecast` (62% forecast vs ≥70% gate) · Phase 0 dating (D3).
+
+## [1.1] — 2026-08-02 · Cold-read fixes
+
+Four-persona cold read of MASTER-PLAN.md (investor, founding engineer, product lead, SMB operator), forbidden from consulting other files, to test the self-contained claim. It found a real arithmetic error in the load-bearing table.
+
+### Fixed
+- **§5 cost table did not sum.** Open column showed rows totalling $10.23 against a stated $7.35 — the $7.35 came from a different table with different line items. Rebuilt; both columns now sum to the totals shown.
+- **§5 margin sentence compared a column against itself.** "~25% versus ~75%" was COGS-as-%-of-revenue and gross margin *of the same column*. Now stated on one basis for both: 78% vs 94% on infrastructure + inference, with the fully-loaded ≥65% E3 gate reconciled explicitly.
+- **Competitor runtime baseline was a strawman.** $4.53 always-on container used in headline position (§1, §6, §12) while §15 documented $0.63 scale-to-zero — the design a competitor actually runs. Now uses $0.63 throughout; ratio restated 3.6× (5.8× against always-on). §1 changed from "5×" to "3–6×".
+- **§15 security claim was technically wrong.** "Cross-tenant leakage requires a Postgres RLS bug" could not cover §14's `field_mask`, which RLS cannot express (no per-row column-level UPDATE). Replaced with a per-surface enforcement table naming what is DB-enforced vs Gateway-enforced.
+- **§16 OWASP overclaim.** A02/A05/A07 were listed as "eliminated by construction" while the document conceded 15 lines later that one platform flaw is every tenant at once. Split into genuinely eliminated (A03, A08) vs concentrated into one audited fleet-patchable surface.
+- **Two broken cross-references** (§16→§19/§26, §17→§20) and the **$40K vs $350–500K discrepancy** in §20, plus an explicit statement of which Phase 0 numbers are measured and which are estimated.
+
+### Still open (see OPEN-DECISIONS.md)
+Coverage-gate reconciliation (62% forecast vs ≥70% gate, stated five ways) · kill-gate dates that assume a cohort activated before the round closes (D3) · team/ask under-specified · market section stale pending D4.

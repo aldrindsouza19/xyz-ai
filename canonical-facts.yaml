@@ -113,6 +113,29 @@ facts:
     stale: []
     note: Recompute at the new price ladder.
 
+
+  - id: econ.cogs_open_detail
+    value: "$6.33/tool-month (scale-to-zero runtime baseline); $10.23 if the competitor runs always-on containers"
+    stale: ['~\\$7\\.35', 'Total COGS \\| \\*\\*~\\$7\\.35']
+    note: >
+      CORRECTED 2026-08-02. The old $7.35 total came from a different table with different
+      line items and did not sum against the rows shown beside it (those summed to $10.23).
+      Rebuilt on the scale-to-zero baseline because that is what a well-run competitor
+      actually runs -- the advantage should survive their best case, not only their worst.
+
+  - id: econ.cost_ratio
+    value: "3.6x on infrastructure + inference ($6.33 vs $1.77); 5.8x against always-on containers; LLM line alone is 5x"
+    stale: ['roughly 5× lower than anyone', 'two orders of magnitude']
+    note: Headline ratio in section 1 must match this. Previously overstated via an always-on-container strawman.
+
+  - id: econ.margin_basis
+    value: "78% open vs 94% constrained on INFRASTRUCTURE + INFERENCE at $29. Fully-loaded (incl. human support) is the E3 gate at >=65%."
+    stale: ['roughly \\*\\*~25% versus ~75% gross margin']
+    note: >
+      CORRECTED. The old '25% vs 75%' stated the SAME column two ways (COGS-as-%-of-revenue
+      and gross margin) and presented it as a two-column comparison. Always state margin on
+      one basis for both columns, and name whether support is included.
+
   # ---------- LIBRARY ----------
   - id: library.components
     value: "34 components (v1 launch library); 12–18 in Phase 0 concierge; 40–60 by Phase 1 exit"
