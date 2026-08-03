@@ -1,3 +1,5 @@
+> **RESOLVED — HISTORICAL ARTIFACT (2026-08-03).** Every finding in this audit has been repaired across three fix passes (see CHANGELOG 1.1–2.2 and EXECUTIVE-REVIEW.md §6); the linter now passes `--strict` clean with span-scoped exemptions and registry self-checks. File paths below reference the pre-repo location (`Personal/research/small-software-platform/`) and section numbers reference superseded document versions. Retained for provenance; do not fix from this list.
+
 # Internal Consistency Audit — Three-Document Cross-Check
 
 Files audited (all read in full):

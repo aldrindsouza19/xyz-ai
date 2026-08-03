@@ -5,8 +5,7 @@
 > - **D2 → Option C** (both mechanisms). Monthly per-tool repair-compute budget degrading to human triage, never a bill, PLUS the written boundary: [policies/repair-change-boundary.md](policies/repair-change-boundary.md) — 20 worked examples, default-to-repair tiebreak, Phase 0 measurement obligation.
 > - **D3 → resolved earlier** (gates re-based to funding close).
 > - **D4 → resolved earlier** (economics recomputed at the $29 ladder).
-> The sections below are retained as the decision record.
-**After the adversarial verification pass, Aug 2026**
+> The sections below are retained as the decision record (written after the adversarial verification pass, Aug 2, 2026 — the option analyses are historical; the banner above is current).
 
 Four things the verification surfaced that I deliberately did **not** decide, because they are strategy and pricing calls, not consistency fixes. Everything else from the audit is either already corrected or is mechanical cleanup listed in [consistency-audit.md](consistency-audit.md).
 

@@ -109,8 +109,6 @@
 
 ---
 
----
-
 ## 6. Vetting pass — the fixes were themselves re-reviewed, and four were overclaimed
 
 A CTO + investor vetting pass re-verified every "Fix (done)" above against the operational files. **Adjudicated: 8 of 12 landed clean; 4 were PARTIAL — the corpus's named disease (narrative fixed, spec not) had recurred a third time, inside this very document.** What the vet caught, all since repaired and re-verified `--strict` clean:

@@ -1,6 +1,8 @@
 # The Investor Panel — Adversarial Review Verdict
 **August 2026 · Five independent lenses: seed generalist VC · technical diligence CTO · SMB GTM operator · unit-economics CFO · competitive-dynamics strategist**
 
+> **STATUS (2026-08-03): this is the historical record of the August-2 five-lens panel.** Its "Fixed/Open" columns and calendar dates are as-of that review. Everything has since moved twice — the CTO/CPO/investor review and its vetting pass ([EXECUTIVE-REVIEW.md](EXECUTIVE-REVIEW.md)) — and all gates were re-based to T+N from funding close (D3). **Current status of any item lives in the registry and EXECUTIVE-REVIEW, not in this file.** Known corrections to entries below, rather than silently edited: the E0 autopsy design in №4 was superseded (now a 25+25 split sample with category (e) "maintenance burden" and an *(a) < 30%* gate — summing (a)+(d) made the gate un-failable); №16's "~10–12 components" confused patterns with components (canonical: 34 components / 12 patterns); the "Fixed" claims in the table were re-audited twice — see the scorecard-correction block in §5 and EXECUTIVE-REVIEW §6 for what actually landed.
+
 *Method: each lens independently steel-manned the plan, attacked it at its strongest point, quantified downside, and ran a pre-mortem. A synthesis pass adjudicated across lenses (agreement across independent perspectives weighted heavily; contradictions traced to their untested variable). MASTER-PLAN.md was rewritten to absorb the corrections; the "status" column below records what was fixed and what remains open.*
 
 ---
