@@ -43,3 +43,12 @@ Four-persona cold read of MASTER-PLAN.md (investor, founding engineer, product l
 
 ### Still open (see OPEN-DECISIONS.md)
 Coverage-gate reconciliation (62% forecast vs ≥70% gate, stated five ways) · kill-gate dates that assume a cohort activated before the round closes (D3) · team/ask under-specified · market section stale pending D4.
+
+## [2.0] — 2026-08-02 · Shareable 5-page master plan
+
+- **MASTER-PLAN.md rewritten at 4–5 page length** (~3,300 words; long form archived as `archive/MASTER-PLAN-long-v1.md`). Dropped per user direction: ask, risks, team, invitation. Kept at decision level: tech design choices, market position vs build-anything, cost argument.
+- **D4 executed:** economics recomputed at $29/$19/$12 — NA SAM $1.43B base ($0.53B/$3.72B), global ~$8.3B, $100M ARR ≈ 140K customers @ ~$713/yr, max CAC $183–219. Verdict: paid acquisition viable-but-thin; partner-first stands as preference, not necessity.
+- **D3 executed:** all gate dates re-based to funding close (T+0). Calendar dates retired.
+- **Coverage honesty:** the 62%-forecast-vs-70%-gate gap is now stated openly in §7 as the expand-and-remeasure branch.
+- All cold-read fixes carried: corrected cost table ($6.33 vs $1.77, 3.6×), scale-to-zero baseline, split OWASP claims, enforcement-layer split, sourced stats table, terms defined at first use.
+- `make_docx.js --compact`: no cover/TOC, tighter typography, 0.75" margins → 5 pages US Letter, schema-validated.

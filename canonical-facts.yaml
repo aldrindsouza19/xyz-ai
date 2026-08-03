@@ -89,7 +89,7 @@ facts:
     note: Open-generation comparator. The load-bearing number in the cost argument.
 
   - id: econ.gross_margin
-    value: "UNRESOLVED — 4 conflicting figures (86% / 88% / 85% / 60%)"
+    value: "RESOLVED 2026-08-02: 78% open vs 94% constrained on infrastructure+inference at $29; fully-loaded gate >=65% (E3). LTV computed at 65% loaded."
     stale: []
     note: >
       OPEN DECISION D4. The 60% figure drives every LTV, CAC-ceiling and GTM conclusion;
@@ -102,7 +102,7 @@ facts:
     note: Documents disagreed on their own uplift. Actual is +20.2%.
 
   - id: econ.max_cac
-    value: "UNRESOLVED — recompute at $29 ladder. May be ~$239 at 85% GM, inside the $150–250 PLG band."
+    value: "RESOLVED 2026-08-02: $183 (65% loaded GM) to $219 (78%) at D90AR 0.70, 3:1 LTV/CAC. Paid acquisition viable-but-thin; partner-first stands, no longer as 'unaffordable' but as 'better'."
     stale: ['\$75–140 CAC ceiling', 'max CAC.*\$140']
     note: >
       OPEN DECISION D4. If max CAC clears $200, the conclusion "paid acquisition is
@@ -152,7 +152,7 @@ facts:
     stale: []
 
   - id: library.coverage_forecast
-    value: "62% clean / 73.8% servable (base case, Zipf s=1.2)"
+    value: "62% clean / ~74% servable forecast vs >=70% gate — NOW STATED OPENLY in MASTER-PLAN section 7 (the forecast band = the expand-and-remeasure branch, 12-18 patterns, ~2-month delta)"
     stale: []
     note: >
       BLOCKING CONTRADICTION: the forecast (62% clean) is BELOW the architecture-freeze
@@ -214,11 +214,11 @@ facts:
     note: NA critical path only. WhatsApp mechanics remain valid as India design.
 
   - id: market.na_sam
-    value: "~$1.2B (base case) — RECOMPUTE at $29 ladder"
+    value: "RECOMPUTED at $29/$19/$12 ladder: base $1.43B (cons $0.53B / agg $3.72B); global TAM ~$8.3B; $100M ARR = ~140K customers at ~$713/yr"
     stale: ['\$300–400 billion', '\$300-400B']
 
   - id: market.som_y5
-    value: "~$100M ARR / 169K customers — RECOMPUTE at $29 ladder"
+    value: "~$100M ARR / ~140K customers at the $29 ladder (was 169K at $19 flat)"
     stale: []
 
   - id: market.qualifying_pool
@@ -232,7 +232,7 @@ facts:
     note: Summing a maintenance signal with a coverage signal made the gate un-failable.
 
   - id: gate.e2_third_tool
-    value: ">=30% build a 3rd tool by Dec 15 2026"
+    value: ">=30% build a 3rd tool by T+7 months from funding close (dates re-based per D3; calendar dates retired)"
     stale: []
     note: >
       OPEN DECISION D3 — this date requires a 90-day window opening ~Sep 16 2026, pre-seed

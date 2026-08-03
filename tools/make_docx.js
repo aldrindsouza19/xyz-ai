@@ -12,9 +12,12 @@ const {
 
 const SRC = process.argv[2] || 'MASTER-PLAN.md';
 const OUT = process.argv[3] || 'XYZ-AI-Master-Plan.docx';
+const COMPACT = process.argv.includes('--compact');
 
 // ---------- page geometry (US Letter, 1" margins) ----------
-const PAGE_W = 12240, PAGE_H = 15840, MARGIN = 1440;
+const PAGE_W = 12240, PAGE_H = 15840;
+const COMPACT_EARLY = process.argv.includes('--compact');
+const MARGIN = COMPACT_EARLY ? 1080 : 1440;
 const USABLE = PAGE_W - 2 * MARGIN;              // 9360 DXA
 
 // ---------- palette ----------
@@ -82,7 +85,7 @@ function para(text, opts = {}) {
   const { spacingBefore = 0, spacingAfter = 120, ...rest } = opts;
   return new Paragraph({
     children: inline(text, rest.runOpts || {}),
-    spacing: { before: spacingBefore, after: spacingAfter, line: 276 },
+    spacing: { before: spacingBefore, after: COMPACT ? Math.round(spacingAfter*0.6) : spacingAfter, line: COMPACT ? 248 : 276 },
     alignment: rest.alignment,
     indent: rest.indent,
     border: rest.border,
@@ -111,7 +114,11 @@ function heading(text, level) {
 
 // headings need their own run styling, so build them directly
 function headingRuns(text, level) {
-  const cfg = {
+  const cfg = COMPACT ? {
+    1: { size: 25, color: ACCENT,  before: 300, after: 120, hl: HeadingLevel.HEADING_1, rule: true },
+    2: { size: 23, color: ACCENT,  before: 220, after: 80,  hl: HeadingLevel.HEADING_2, rule: false },
+    3: { size: 20, color: ACCENT2, before: 160, after: 60,  hl: HeadingLevel.HEADING_3, rule: false },
+  }[level] : {
     1: { size: 30, color: ACCENT,  before: 520, after: 220, hl: HeadingLevel.HEADING_1, rule: true },
     2: { size: 26, color: ACCENT,  before: 380, after: 150, hl: HeadingLevel.HEADING_2, rule: false },
     3: { size: 21, color: ACCENT2, before: 280, after: 110, hl: HeadingLevel.HEADING_3, rule: false },
@@ -138,25 +145,25 @@ function codeBlock(lines) {
     border: {
       left: { style: BorderStyle.SINGLE, size: 12, color: ACCENT2, space: 6 },
     },
-    children: [new TextRun({ text: ln || ' ', font: MONO_FONT, size: 15, color: '20303A' })],
+    children: [new TextRun({ text: ln || ' ', font: MONO_FONT, size: COMPACT ? 14 : 15, color: '20303A' })],
   }));
 }
 
 function quoteBlock(lines) {
   const text = lines.join(' ').trim();
   return [new Paragraph({
-    spacing: { before: 180, after: 200, line: 288 },
+    spacing: { before: COMPACT ? 100 : 180, after: COMPACT ? 120 : 200, line: COMPACT ? 252 : 288 },
     indent: { left: 300, right: 200 },
     shading: { type: ShadingType.CLEAR, fill: 'F2F7F9' },
     border: { left: { style: BorderStyle.SINGLE, size: 18, color: ACCENT, space: 10 } },
-    children: inline(text, { size: 22, color: '17323C' }),
+    children: inline(text, { size: COMPACT ? 20 : 22, color: '17323C' }),
   })];
 }
 
 function bullet(text, level = 0) {
   return new Paragraph({
     numbering: { reference: 'bullets', level },
-    spacing: { after: 90, line: 276 },
+    spacing: { after: COMPACT ? 50 : 90, line: COMPACT ? 248 : 276 },
     children: inline(text),
   });
 }
@@ -164,14 +171,14 @@ function bullet(text, level = 0) {
 function ordered(text, level = 0) {
   return new Paragraph({
     numbering: { reference: 'ordered', level },
-    spacing: { after: 90, line: 276 },
+    spacing: { after: COMPACT ? 50 : 90, line: COMPACT ? 248 : 276 },
     children: inline(text),
   });
 }
 
 function hrule() {
   return new Paragraph({
-    spacing: { before: 200, after: 200 },
+    spacing: { before: COMPACT ? 80 : 200, after: COMPACT ? 80 : 200 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: RULE, space: 2 } },
     children: [new TextRun({ text: '', size: 2 })],
   });
@@ -209,7 +216,7 @@ function buildTable(rows) {
   let idx = widths.indexOf(Math.max(...widths));
   widths[idx] += drift;
 
-  const cellPad = { top: 70, bottom: 70, left: 110, right: 110 };
+  const cellPad = COMPACT ? { top: 40, bottom: 40, left: 90, right: 90 } : { top: 70, bottom: 70, left: 110, right: 110 };
 
   const mkCell = (txt, isHead, colIdx, zebra) => new TableCell({
     width: { size: widths[colIdx], type: WidthType.DXA },
@@ -217,8 +224,8 @@ function buildTable(rows) {
     shading: { type: ShadingType.CLEAR, fill: isHead ? TH_BG : (zebra ? 'FAFBFC' : 'FFFFFF') },
     verticalAlign: 'center',
     children: [new Paragraph({
-      spacing: { before: 0, after: 0, line: 252 },
-      children: inline(txt, isHead ? { bold: true, color: '123C4A', size: 19 } : { size: 19 }),
+      spacing: { before: 0, after: 0, line: COMPACT ? 228 : 252 },
+      children: inline(txt, isHead ? { bold: true, color: '123C4A', size: COMPACT ? 17 : 19 } : { size: COMPACT ? 17 : 19 }),
     })],
   });
 
@@ -280,7 +287,7 @@ for (; i < raw.length; i++) {
     while (i < raw.length && /^\s*\|/.test(raw[i])) { buf.push(raw[i]); i++; }
     i--;
     body.push(buildTable(buf));
-    body.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: '', size: 2 })] }));
+    body.push(new Paragraph({ spacing: { after: COMPACT ? 100 : 200 }, children: [new TextRun({ text: '', size: 2 })] }));
     continue;
   }
 
@@ -298,13 +305,13 @@ for (; i < raw.length; i++) {
   if ((m = /^###\s+(.*)$/.exec(line))) { body.push(headingRuns(m[1], 3)); continue; }
   if ((m = /^##\s+(.*)$/.exec(line)))  { body.push(headingRuns(m[1], 2)); continue; }
   if ((m = /^#\s+(.*)$/.exec(line)))   {
-    if (body.length) body.push(new Paragraph({ children: [new PageBreak()] }));
+    if (body.length && !COMPACT) body.push(new Paragraph({ children: [new PageBreak()] }));
     body.push(headingRuns(m[1], 1));
     continue;
   }
 
   // horizontal rule
-  if (/^---\s*$/.test(line)) { if (body.length) body.push(hrule()); continue; }
+  if (/^---\s*$/.test(line)) { if (body.length && !COMPACT) body.push(hrule()); continue; }
 
   // lists
   if ((m = /^(\s*)[-*]\s+(.*)$/.exec(line))) {
@@ -375,6 +382,22 @@ const cover = [
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
+const compactHeader = [
+  new Paragraph({
+    spacing: { after: 40 },
+    children: [new TextRun({ text: 'XYZ AI', font: HEAD_FONT, size: 22, bold: true, color: ACCENT2, characterSpacing: 50 })],
+  }),
+  new Paragraph({
+    spacing: { after: 60 },
+    children: [new TextRun({ text: 'The Small Software Company — Master Plan', font: HEAD_FONT, size: 34, bold: true, color: ACCENT })],
+  }),
+  new Paragraph({
+    spacing: { after: 160 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 10, color: ACCENT, space: 8 } },
+    children: [new TextRun({ text: 'For investors and the founding team  ·  Version 2.0  ·  August 2026  ·  Confidential', font: BODY_FONT, size: 18, color: MUTED })],
+  }),
+];
+
 const tocPage = [
   new Paragraph({
     spacing: { after: 200 },
@@ -392,7 +415,7 @@ const doc = new Document({
   description: 'Master plan for investors and the founding team',
   styles: {
     default: {
-      document: { run: { font: BODY_FONT, size: 21, color: INK } },
+      document: { run: { font: BODY_FONT, size: COMPACT ? 20 : 21, color: INK } },
     },
   },
   numbering: {
@@ -436,7 +459,7 @@ const doc = new Document({
         })],
       }),
     },
-    children: [...cover, ...tocPage, ...body],
+    children: COMPACT ? [...compactHeader, ...body] : [...cover, ...tocPage, ...body],
   }],
 });
 
