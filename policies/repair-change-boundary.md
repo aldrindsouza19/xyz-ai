@@ -19,14 +19,14 @@ The test is never the customer's words ("it's broken" / "can you add"). It is on
 
 ## 2. The tiebreak
 
-**When genuinely ambiguous after applying §4's examples: classify as REPAIR.** Rationale: a mis-billed change costs us ~$0.50 of inference; a mis-billed repair costs the relationship — the asymmetry the whole company is built on. The tiebreak is a *tiebreak*, not a default for every claim: apply the examples first.
+**When genuinely ambiguous after applying §4's examples: classify as REPAIR.** Rationale: a mis-billed change costs us one unit of inference and minutes of compute; a mis-billed repair costs the relationship — an asymmetry of kind, not degree (the precise marginal cost of a change is a declared Phase-0 measurand, §6; until measured we do not quote a number). The tiebreak is a *tiebreak*, not a default for every claim: apply the examples first.
 
 ## 3. What is always free, regardless of anything
 
 - Anything caused by **us**: a component defect, a bad patch, a failed generation, our model's retries, an infrastructure incident.
 - Anything caused by **a platform change**: a connector's upstream API changed, a template was deprecated, a migration altered behavior.
 - **Clarifications and questions** ("how do I…", "where did X go") — never metered.
-- **Undo** of anything, ever.
+- **Undo** — one-tap reversal of any write or any of our changes within **24 hours** (matching the chat layer's undo window). Reverting our work is never billed at any age (W11). Reverting *your own* past decisions outside the undo window is a change (W12) — the boundary is *whose work* is being reverted and *when*, never the verb the customer used.
 - The **first change after a repair**, when the repair revealed the tool was mis-built against the original stated intent (see W7).
 
 ## 4. Worked examples — adversarial by design
@@ -53,6 +53,11 @@ The test is never the customer's words ("it's broken" / "can you add"). It is on
 | W18 | "The export is missing rows" | **REPAIR** | Export promised completeness |
 | W19 | Owner asks for a 21st change in a month | **Conversation, never a bill.** Options: wait for the 1st, re-tier, or — if several requests share one theme — a scoped rebuild counted as one change | The cap starts a conversation; §2's spirit governs |
 | W20 | "This whole tool is wrong, rebuild it" (tool matches the transcript) | **CHANGE(s)**, scoped in conversation | Matches stated intent → new intent |
+| W21 | *One message, three intents:* "the alert didn't fire, also add my supplier's number to it, and how do I export this?" | **Decompose: REPAIR + CHANGE + free clarification** — each part classified separately, the customer told the split in one sentence ("Fixed the alert; adding the supplier field used one of your changes; here's export") | The modal real message bundles intents; classification is per-intent, never per-message |
+
+## 4b. Who classifies
+
+**The router classifies, by lookup against this table** — that is the point of writing W1–W21 as cases: classification is deterministic given (spec, audit log, transcript, W-table). A human touches classification only on **dispute** or on a **W19 conversation**. Every classification is logged with its W-case number.
 
 ## 5. The internal repair budget (never customer-visible)
 
@@ -60,7 +65,7 @@ Per tool per month: **12 automated regeneration attempts or $1.50 of repair infe
 
 ## 6. Measurement (Phase 0 obligation)
 
-The marginal cost of a *change* under constrained assembly is unmeasured — and it prices the allowance. Phase 0 measures it on ten concierge tools: p50/p95 tokens per change, attempts per change, human minutes per change. The "20" is re-derived from the observed p90 before billing launches. Until then, 20 is a placeholder with a declared basis, not a commitment discovered in an invoice.
+The marginal cost of a *change* under constrained assembly is unmeasured — and it prices the allowance. Phase 0 measures it on ten concierge tools: p50/p95 tokens per change, attempts per change, human minutes per change, **plus adjudication minutes, dispute minutes, and W19-conversation minutes — the cost of administering this policy itself** (one W19 conversation at $9/touch is 31% of a $29 month and 75% of a $12 month; the policy must be affordable at the $12 tier or the tier is mispriced). The "20" is re-derived from the observed p90 before billing launches. Until then, 20 is a placeholder with a declared basis, not a commitment discovered in an invoice.
 
 ## 7. Anti-gaming, both directions
 

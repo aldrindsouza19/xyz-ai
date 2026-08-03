@@ -1,7 +1,7 @@
 # Open Decisions — Your Call, Not Mine
 
 > **STATUS UPDATE (2026-08-02): all four decisions are now made.**
-> - **D1 → Option B** (two product lines). The invariant governs the *guaranteed* fleet absolutely; a separately-branded **Workshop tier** (open generation, best-effort, no uptime warranty, no flat price) exists as the graduation path and tail-catcher. The strategic rationale — what we carry into the open tier and why it is a satellite, never a second front — is recorded in DECISION-LOG F1.
+> - **D1 → Option B, GATED** (revised 2026-08-03 after the CTO/CPO/investor review): the operative graduation path is **referral + free spec/data export**; the Workshop tier is a *contingency* behind a 5-condition opening gate (isolation model, K6 any-tier ruling, unit economics, staffed owner, Phase-0 demand count) and appears in no customer-facing copy until that gate passes. Of the five originally-claimed carried assets, one survived review (the graduation funnel, unsized); the vetted rationale is DECISION-LOG F1.
 > - **D2 → Option C** (both mechanisms). Monthly per-tool repair-compute budget degrading to human triage, never a bill, PLUS the written boundary: [policies/repair-change-boundary.md](policies/repair-change-boundary.md) — 20 worked examples, default-to-repair tiebreak, Phase 0 measurement obligation.
 > - **D3 → resolved earlier** (gates re-based to funding close).
 > - **D4 → resolved earlier** (economics recomputed at the $29 ladder).

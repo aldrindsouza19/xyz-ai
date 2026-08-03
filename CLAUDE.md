@@ -57,7 +57,7 @@ The first two are `documents:` in the registry (scanned). The rest are `meta_doc
 
 These are load-bearing. If a change would violate one, **stop and say so** rather than making the edit.
 
-1. **The architectural invariant** — *no tool ever executes code outside the fleet-patchable component library.* Everything else (fleet patching, the priced warranty, the compliance claim, the answer to "models will get better") is downstream. It has already been silently violated once, in three places. If someone asks for an escape hatch, that is OPEN-DECISION D1, not an edit.
+1. **The architectural invariant** — *no tool in the **guaranteed fleet** ever executes code outside the fleet-patchable component library.* (Scope matters: D1 resolved as referral-first with a gated Workshop contingency; the unqualified phrasing is now itself a stale pattern.) Everything else — fleet patching, the priced warranty, the compliance claim, the answer to "models will get better" — is downstream. It has been silently violated twice now: once in the original Phase 3/escape-hatch text, once when D1's first recording contradicted the spec header. Any change to Workshop status goes through the 5-condition gate in `arch.invariant`, not an edit.
 2. **Never claim a mitigation that the operational document contradicts.** A fix in the narrative that isn't in the spec is not a fix. This produced a claimed 14 structural mitigations of which 6 survived verification.
 3. **Never sum a maintenance signal with a coverage signal** in the E0 gate. It makes the gate un-failable.
 4. **Rollback is spec-rollback with data preservation, never data-rollback.** Stateful tools are forward-fix only.
@@ -91,14 +91,12 @@ The linter suppresses a hit when the line contains an exemption marker (`SUPERSE
 
 ---
 
-## 7. Currently unresolved — do not "fix" these silently
+## 7. Decision status (updated 2026-08-03)
 
-Four facts are `UNRESOLVED` / `BLOCKING` and are gated on founder decisions in **OPEN-DECISIONS.md**:
+All four founder decisions (D1–D4) are **resolved** — see OPEN-DECISIONS.md status header and DECISION-LOG §F. Standing constraints that outrank edits:
 
-- `econ.gross_margin` — four conflicting figures (86/88/85/**60**%); the 60% drives every LTV and GTM conclusion
-- `econ.max_cac` — must be recomputed at the $29 ladder; may invalidate "paid acquisition is unaffordable"
-- `arch.invariant` — D1, escape hatch or no escape hatch
-- `price.allowance` — D2, is the repair side capped
-- `library.coverage_forecast` — the forecast (62%) sits below its own gate (≥70%)
-
-If asked to make the documents "consistent," these cannot be resolved by editing. They need a decision.
+- `arch.invariant` — D1 is referral-first; the Workshop is a **gated contingency** with a 5-condition opening gate. Do not add Workshop language to customer-facing copy or roadmaps without that gate passing.
+- `econ.cogs_decomposition` — ONE canonical COGS build; the $9 and $19-flat derivations are superseded. Render, never re-derive locally.
+- `metric.support_cost` — support is **$7.20 → $0.45/tool-month** (touches 0.80 → 0.05). The touches-as-dollars transcription error is a named stale pattern.
+- `gate.dates_relative` — all gates are T+N from funding close; calendar dates from Aug-2026 drafts are void.
+- Three questions remain evidence-gated (Phase 0): Workshop demand sizing, repair/change adjudication cost at the $12 tier, and the change-frequency basis for the "20" allowance.

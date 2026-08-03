@@ -49,6 +49,8 @@ documents:
 # values legitimately. Skipped by default; scan with --all.
 meta_documents:
   - investor-panel-verdict.md
+  - EXECUTIVE-REVIEW.md
+  - MARKET-SIGNALS.md
   - OPEN-DECISIONS.md
   - DECISION-LOG.md
   - consistency-audit.md
@@ -57,6 +59,73 @@ meta_documents:
   - archive/master-plan-v3.md
 
 facts:
+
+  # ---------- POST-REVIEW FACTS (2026-08-03 CTO/CPO/investor review) ----------
+  - id: workshop.status
+    value: "Gated contingency, not a product. Opens only via the 5-condition design gate in arch.invariant. Appears in NO customer-facing copy (R5 refers to Lovable/Replit + free export). Leading-indicator tripwires replace the revenue-crossover trigger: share of new-customer starts, engineering tickets tagged Workshop, graduation-vs-churn-to-competitor rate. Failure-side kill: if opened and revenue ~0 while consuming attention by a named date, it closes."
+    stale: ['graduation to the Workshop tier', '15% of engineering\) is a governance rule']
+
+  - id: metric.support_cost
+    value: "$7.20 -> $0.45 per tool-month (i.e. 0.80 -> 0.05 TOUCHES at $9/touch, $45/hr loaded)"
+    stale: ['\$0\.80 to ~?\$0\.05', 'from ~\$0\.80 to ~\$0\.05']
+    note: The 2026-08-02 master plan transcribed the touches column as dollars, understating support ~9x.
+
+  - id: econ.runtime_parity
+    value: "Per-tool runtime is CHEAP FOR EVERYONE: honest scale-to-zero competitor runtime is $0.03-0.63 vs our $0.12 -- parity, not advantage. The durable cost advantage is the LLM line (5x, Phase-0 measurand) and patch topology O(classes) vs O(customers). Total ratio ~3.3-3.6x."
+    stale: ['\$0\.63.*survives their best case', 'two orders of magnitude', '3–6× less', '5\.8× against always-on']
+    note: The $0.63 row failed re-derivation (stated params give $0.03-0.26). Never claim runtime as the moat.
+
+  - id: count.structures
+    value: "78 distinct structural compositions (12 patterns + C(12,2) pairs). Presentation modes are NOT distinct structures; the coverage math runs on 12 patterns over N~120 observed structures."
+    stale: ['468 distinct', '≈ \*\*468', '~468']
+
+  - id: fact.hardcoded_secrets
+    value: "45-65% of vibe-coded apps ship with vulnerabilities (Escape.tech 58-65%; Veracode 45%; OX 62%); ~45% contain hardcoded secrets (ShipSafe); AI-assisted repos leak secrets at 2x rate (GitGuardian 3.2% vs 1.5%)"
+    stale: ['72% of AI apps', '72% contain a hardcoded secret', 'avg 5\.1']
+    note: The old 72% stat was a Cybernews scan of Android apps CLAIMING AI features -- misattributed.
+
+  - id: fact.secure_and_functional
+    value: "Best frontier model ~38% correct-and-secure (BaxBench); Veracode security pass rates stalled ~56% despite capability gains"
+    stale: ['24–36%', '24-36%', 'July 2026 study']
+    note: The old 24-36% row could not be located by fact-check; possible gap-read-as-level.
+
+  - id: fact.nontechnical_share
+    value: "63-80% of AI coding tool users have no engineering background (2025-26 surveys, range across sources)"
+    stale: ['84% of AI coding']
+    note: The 84% traced only to an uncited VC blog; the famous 84% is Stack Overflow's opposite-population stat.
+
+  - id: fact.traffic_swing
+    value: "H2 2025 (not early 2026): AI-coding traffic -76%, Lovable +207% -> -37% -- a top-of-funnel novelty signal; Lovable ARR grew $100M -> $500M over the same window. Cite with the counter-trend or an investor will."
+    stale: ['12-week swing,? \(?early 2026']
+
+  - id: fact.base44_connectors
+    value: "Base44 ships 60+ managed connectors INCLUDING Outlook mail/calendar, Teams, SharePoint -- gated to the $50/mo Builder plan. Our angle is packaging (included at $29), NOT absence."
+    stale: ['no native Outlook', 'no native Microsoft 365 connector', 'has no native']
+    note: CORRECTED 2026-08-03. The earlier absence claim was wrong.
+
+  - id: fact.base44_margin
+    value: "Base44 implied standalone GM under 30% (Wix Q1 2026 blended 66%, down from 69%, attributed to Base44 build-phase compute) -- present as CURRENT PUBLIC EVIDENCE, not proof: Wix guides significant improvement by year-end."
+    stale: ['[Tt]he public proof: Base44']
+
+  - id: fact.replit_lead
+    value: "Replit: 3 security releases in 3 months (Security Agent, Security Center 2.0 w/ cross-project bulk triage, Package Firewall). Still NO autonomous application -- 'owner reviews and republishes' corroborates the snowflake-fleet argument -- but patches are now bulk-triaged, and the 6-9 month lead clock started April 2026 and is being spent."
+    stale: []
+
+  - id: fact.base44_constraint_move
+    value: "COUNTER-FINDING to own: Base44 deprecated custom backend functions after Mar 2026 -- on the generation axis it moved TOWARD constraint. The homogeneity claim survives via export (each exported tool leaves the fleet), but cite both halves."
+    stale: []
+
+  - id: kpi.refusal
+    value: "Refusal rate = R5 refusals as a share of FIRST requests; per-phase bands derived from the coverage model (not the underived 8-15%); any future Workshop conversion counts as a refusal for E1 gate purposes; reported split by tenure (prospect vs existing customer)"
+    stale: ['KPI \(8–15%\)', 'KPI \(target 8–15%\)']
+
+  - id: econ.cogs_decomposition
+    value: "ONE canonical COGS build (constrained, per tool-month): generation amortized $0.35 + LLM changes/repair $0.60 + runtime $0.12 + DB/storage/monitoring $0.70 = $1.77 infra+inference; support $7.20 declining to $0.45 (touches 0.80->0.05); E3 gate is FULLY-LOADED median GM >=65%, p90-account >=20%. The $9 and $19-flat pricing derivations are superseded."
+    stale: ['vs\. \$9/tool-month', '~86% GM pre-overhead']
+
+  - id: gate.dates_relative
+    value: "All gates are T+N from funding close: E0 T+2mo, E1 T+3mo, E2/E3 T+7mo, K-criteria re-based accordingly. Calendar dates from the Aug-2026 drafts are void."
+    stale: ['by Dec 15,? 2026', 'Oct 31,? 2026', 'Mar 31,? 2027', 'by Jun 30,? 2027', 'Sep 30,? 2027', 'Dec 31,? 2027', '\(Aug – Dec 2026\)', 'Aug–Dec 2026']
 
   # ---------- PRICING ----------
   - id: price.first_tool
@@ -188,8 +257,9 @@ facts:
 
   # ---------- ARCHITECTURE ----------
   - id: arch.invariant
-    value: "RESOLVED 2026-08-02 (D1 = Option B): No tool in the GUARANTEED fleet ever executes code outside the fleet-patchable component library. A separately-branded Workshop tier (open generation, no uptime warranty, no flat price, best-effort only) may exist as a graduation path and tail-catcher. The two tiers never share a brand promise, a price, or the fleet-patch pipeline; the Workshop is a satellite of the core, never the main product."
-    stale: ['semi-open generation', 'escape hatch to M5', 'custom expression escape hatch', 'progressively open generation']
+    value: "REVISED 2026-08-03 (D1 = Option B, GATED, post-review): No tool in the GUARANTEED fleet ever executes code outside the fleet-patchable component library. The operative graduation path is REFERRAL + free spec/data export. A Workshop tier is a gated contingency, NOT a standing commitment: it opens only after E1/E2 resolve, through a design gate requiring (a) the isolation model (data-isolated: export/import only, NO live workspace access, NO shared connector tokens), (b) a K6 ruling that a breach in any tier counts, (c) unit economics and a price, (d) a staffed owner, (e) a Phase-0 demand count (R5 refusals with stated WTP per 100 activated owners). Until then the Workshop appears in no customer-facing copy."
+    stale: ['[Nn]o tool ever executes code', 'walks upstairs instead of out', 'semi-open generation', 'escape hatch to M5', 'custom expression escape hatch']
+    old_stale: ['semi-open generation', 'escape hatch to M5', 'custom expression escape hatch', 'progressively open generation']
     note: >
       OPEN DECISION D1. The load-bearing wall. Tier-1 isolates run PLATFORM-AUTHORED
       component code only and are a performance tier, not an escape hatch.

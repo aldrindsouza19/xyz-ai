@@ -8,7 +8,7 @@ This document is the buildable companion to [Master Plan](MASTER-PLAN.md). It sp
 **The two sentences that govern every decision in this document:**
 
 > 1. **Generated tools contain no generated code.** The LLM emits a declarative `ToolSpec`; a deterministic compiler turns it into policies, schedules, and UI models; a shared runtime interprets it. 100,000 tools are 100,000 rows.
-> 2. **No tool ever executes code outside the fleet-patchable component library.** This is the architectural invariant. It has a named owner (the Component Librarian). The pre-decided answer to the first exception request is no.
+> 2. **No tool in the guaranteed fleet ever executes code outside the fleet-patchable component library.** This is the architectural invariant. It has a named owner (the Component Librarian), and the answer to exception requests is pre-decided: no. (D1: the operative graduation path is referral + free spec/data export; a Workshop tier is a gated contingency governed by `arch.invariant` in the registry — a 'tool' is a guaranteed-fleet object; a 'Workshop app', if that gate ever passes, is a distinct object outside this document's warranty scope.)
 
 ---
 
@@ -27,7 +27,7 @@ This document is the buildable companion to [Master Plan](MASTER-PLAN.md). It sp
 
 > **DECISION UPDATE (post-review):**
 > - **Channel:** North America launches **web PWA + SMS**. WhatsApp/BSP integration (360dialog, template operations) moves to the India-expansion phase. The channel plane abstraction below is unchanged; the WhatsApp lane is deferred, saving ~1 engineer-quarter in year one.
-> - **E1 language:** the promise is **autonomous fleet patching + component invariants**, not "we fix it before you notice." Rung-5 fragment regeneration ships as "propose-then-apply" until V3 proves ≥85% unattended success. **No autonomous rollback on stateful tools** until the migration algebra (§6.1 of the Gaps Register) is proven — forward-fix only.
+> - **E1 language:** the promise is **autonomous fleet patching + component invariants** — the retired before-you-notice phrasing is a stale pattern. Rung-5 fragment regeneration ships as "propose-then-apply" until V3 proves ≥85% unattended success. **No autonomous rollback on stateful tools** until the migration algebra (§6.1 of the Gaps Register) is proven — forward-fix only.
 > - **Rollout rings are numeric and binding:** internal → 1% for 72h → 10% → 50% → GA, with automatic halt on any cross-tenant telemetry anomaly, plus a continuous RLS-escape fuzzer in CI.
 > - **NEW — the WORKSPACE layer is added to the month-1 irreversible-decisions list (§10, Month 1).** Shared account-level entities referenced by tools. See §6.14 of the Gaps Register for the full design. The architecture below treats "cross-tool" only as threat F1 (data exposure); it must also express cross-tool *reference* as a first-class, permission-governed capability. Retrofitting this is the same class of migration disaster as retrofitting multi-tenancy.
 > - The 12-month sequence in §10 of this section stands, with WhatsApp items replaced by SMS/web equivalents, and workspace entities added to the Month 1–2 deliverable.
@@ -45,7 +45,7 @@ Every strategic edge collapses into this decision:
 |---|---|
 | E1 Uptime as product | Fleet-wide recompile of every spec in CI catches breakage before users see it. Repairs apply to cohorts, not individuals. |
 | E2 Constrained generation as trust | The model has no syntax in which to write an auth check, a SQL string, or a secret. Whole vulnerability classes are unreachable. |
-| E3 Flat price per living tool | Idle cost per tool falls from ~$4.50/mo (container) to ~$0.12/mo (row + shared runtime). Two orders of magnitude. |
+| Flat price per living tool | Runtime is near-parity across architectures ($0.03–0.63 scale-to-zero vs our $0.12); the flat price is carried by the LLM line (5×) and patch topology O(classes) vs O(customers), not by runtime. |
 | E4 Multi-user from birth | Permissions compile to Postgres RLS beneath the tool. Generation cannot bypass what it never writes. |
 
 If we ever ship per-tool codegen, we become Lovable with worse distribution. This is the load-bearing wall.
@@ -120,7 +120,7 @@ If we ever ship per-tool codegen, we become Lovable with worse distribution. Thi
 | 10 | Deployment | — | Insert spec version, flip `active_spec_version`, invalidate cache. **No build step.** Sub-second. | Atomic; trivially reversible |
 | 11 | Verification | — | Run conformance suite in ephemeral sandbox: seed fixtures, walk golden path, and **assert a denial for every role × verb the policy says NO to** | Fail → auto-rollback, do not notify user of success |
 
-Stage 11 is non-negotiable and is generated, not written: for every `deny` cell in the policy matrix, the suite attempts the action as that role and asserts a 403. A tool that has never been proven to deny is never activated.
+Stage 11 is non-negotiable and is generated, not written: for every `deny` cell in the policy matrix, the suite attempts the action as that role and asserts a 403 — **including every workspace `uses` grant and field mask**, and the suite re-runs when a workspace-side permission changes, not only on tool changes. A tool that has never been proven to deny is never activated. Stage 7's plain-language confirmation is also widened beyond permissions to a **scope statement at delivery** — "here's what this tool will and won't do" — acknowledged by the owner; policies/repair-change-boundary.md W3 and W7 treat that statement plus the creation transcript as the promise-of-record.
 
 ### 2.1 The Intermediate Representation: `ToolSpec`
 
@@ -320,7 +320,7 @@ Constraints are enforced by the compiled spec in the Data Gateway (types, ranges
 
 Authorization is evaluated in **three places, with the database as the authority**:
 
-1. **Data Gateway** — the only service holding tenant DB credentials. It accepts *declared access paths only* (entity + verb + view key from the active spec). It builds parameterized SQL; there is no code path that concatenates a string into a query. It sets `app.tool_id`, `app.subject`, `app.role` as session GUCs inside the transaction.
+1. **Data Gateway** — the only service holding tenant DB credentials. It accepts *declared access paths only* (entity + verb + view key from the active spec). It builds parameterized SQL; there is no code path that concatenates a string into a query. Tenancy context is set with **`SET LOCAL`** (transaction-scoped, never session-scoped) so it cannot survive the transaction — the distinction that matters under transaction-mode pooling (pgbouncer-class), where a session-scoped GUC is the classic cross-tenant leak. CI carries a dedicated test asserting GUC non-persistence across pooled transactions, and context-lifecycle cases are in the seed-condition penetration review scope. Honest scope of the RLS claim: the database re-derives authorization against application-logic bugs and malformed *requests* through an intact gateway — a fully *compromised gateway process* sets its own context and is defended by process isolation, egress control, and audit, not by RLS.
 2. **Postgres RLS** — re-derives the decision from the compiled policy table. Even a fully compromised gateway request cannot read another tool's rows.
 3. **Audit log** — every decision (allow and deny) recorded with subject, role, entity, verb, policy id, trace id.
 
@@ -351,7 +351,7 @@ They are built for *few large* workloads — a coding agent session, a data job 
 | Scale-to-zero microVM, 20 activations/day × 30 s billed | ~$0.63 + snapshot storage ~$0.10–0.30 | Plus 150 ms–2 s cold start on every first touch of the day |
 | **Shared spec-interpreter runtime (recommended)** | **~$0.12** | Rows + amortized shared compute |
 
-Shared-runtime math: 100k tools × 5 users × 20 requests/day = 10M req/day ≈ 116 rps mean, ~500 rps peak. That is 6–10 Graviton `c7g.xlarge`-class instances (~$4k/mo with headroom), plus Aurora Postgres at ~10 TB multi-AZ with replicas (~$6–8k/mo), plus object storage and ClickHouse. Roughly **$0.10–0.15 per tool-month** all-in for runtime. This is the number that makes E3 (flat price) survivable, and it is unreachable through any per-tool-container design.
+Shared-runtime math: 100k tools × 5 users × 20 requests/day = 10M req/day ≈ 116 rps mean, ~500 rps peak. That is 6–10 Graviton `c7g.xlarge`-class instances (~$4k/mo with headroom), plus Aurora Postgres at ~10 TB multi-AZ with replicas (~$6–8k/mo), plus object storage and ClickHouse. Roughly **$0.10–0.15 per tool-month** all-in for runtime. This is the number that makes the flat price survivable, and it is unreachable through any per-tool-container design.
 
 ### 5.2 Recommended hybrid
 
@@ -463,7 +463,7 @@ Rolled into `tool_cost_daily` / `tool_cost_month`. Crucially, **failed attempts 
 | In-tool AI | 0.10 | capped at 50 calls/day |
 | Repair loops | 0.15 | ladder rungs 1–5, circuit-broken |
 | Support (human) | 0.30 | falls as taxonomy coverage grows |
-| **Total COGS** | **~$1.27** | vs. $9/tool-month → ~86% GM pre-overhead |
+| **Total COGS (infra + inference)** | **~$1.77** (canonical decomposition, registry `econ.cogs_decomposition`) | vs the $29/$19/$12 ladder (blended ≈ $22.85/tool at 2.6 tools) → ~92% infra+inference margin; the binding gate is FULLY-LOADED median GM ≥65% (E3) |
 
 Amortization denominator is *observed cohort survival*, not a guess — which means the Day-90 alive rate feeds directly into pricing. Better healing literally lowers COGS.
 
@@ -472,6 +472,7 @@ Amortization denominator is *observed cohort survival*, not a guess — which me
 - **Model routing by stage.** Cheap/fast model for intent, clarification, and classification; frontier model only for spec synthesis and repair. Aggressive prompt caching on pattern and component context (the largest input block, and near-static).
 - **Budget governor.** Per-account soft and hard caps. Hard cap degrades (cheaper model, queued automations) rather than failing — never a broken tool because of our billing.
 - **Pattern-level alerts.** Median generation cost per pattern tracked as a release gate; a component change that raises pattern P's cost 30% blocks the ring.
+- **Correlated-failure controls.** Before any rung-5 regeneration, incidents are deduplicated by *defect signature* (component@version × failure class): a fleet-wide event is ONE repair executed once and applied as a component patch, never N per-tool regenerations. A **global daily repair-spend circuit breaker** (fleet-wide cap, pages a human when tripped) bounds the correlated tail, and the triage model assumes surge: a bad component patch means every affected tool queues in one hour, so triage capacity is sized to the ring the patch shipped to, which is why rings are small first.
 - **Repair budget (D2, Option C).** A monthly per-tool repair-compute budget (initial: 12 regeneration attempts or $1.50 of inference, whichever first), plus a burst limit of 3 per incident. Exhaustion degrades to **human triage, never to a customer bill** — the customer-facing promise 'repairs are always free' is absolute; the budget is internal cost control. Boundary between a free repair and an allowance-consuming change: [policies/repair-change-boundary.md](policies/repair-change-boundary.md), default-to-repair tiebreak.
 - **Tail-user detection.** Weekly p99 by cost/revenue → upsell, rate-limit, or review.
 - **Fair-use ceilings** declared in the spec (`limits`) and enforced by the runtime, not by policy prose. Overage converts to a metered add-on with prior notice — never a surprise bill, which is the entire point of E3.
@@ -484,7 +485,7 @@ Amortization denominator is *observed cohort survival*, not a guess — which me
 
 **Trust boundaries:** channel → conversation (all text untrusted); conversation → generation (output is a spec, validated, never trusted); generation → control (spec is *data*, compiled by trusted code); control → data (only the Data Gateway touches tenant rows); tool → external (per-connector egress allowlist through a forward proxy).
 
-**Secrets.** No secret can appear in a spec — there is no field for one. Specs carry `secret_ref` handles; values live in AWS Secrets Manager under KMS, scoped per (account, connector), injected at call time by the connector runtime, never returned to the model, never logged (structured logging uses a field allowlist, deny by default). This structurally eliminates the "72% of AI apps contain hardcoded secrets, average 5.1 each" class.
+**Secrets.** No secret can appear in a spec — there is no field for one. Specs carry `secret_ref` handles; values live in AWS Secrets Manager under KMS, scoped per (account, connector), injected at call time by the connector runtime, never returned to the model, never logged (structured logging uses a field allowlist, deny by default). This structurally eliminates the hardcoded-secrets class (~45% of vibe-coded apps per ShipSafe; AI-assisted repos leak secrets at 2× the baseline rate per GitGuardian).
 
 **Prompt injection — three surfaces, three rules:**
 
@@ -609,7 +610,7 @@ Do not derive the library from imagination or from our own taste. Derive it from
 | S4 | **Forum / community JTBD mining** — r/smallbusiness, r/restaurateur, r/msp, r/Contractors, Airtable & Glide community "how do I build…" threads | Unmet demand, pre-tool-vocabulary. The phrase "I need to keep track of…" is the literal qualifier from our ICP definition | Noisy, unpriced. Weight 0.5× |
 | S5 | **Field intercepts** — 40 structured interviews across beachhead A, 3 named pains each | Ground truth on the whiteboard/spreadsheet job | Small N, our sampling bias. Use to *falsify* S1–S4, not to size |
 
-**Cold start (weeks 0–8, before we have our own demand data).** Run S1–S4 as a desk exercise to produce a *candidate structure list*, then run S5 to kill the ones nobody names unprompted. Simultaneously stand up the **concierge intake**: a WhatsApp number and a one-field landing page — "describe the tool you need in one sentence" — fulfilled manually by a human with Airtable + Softr behind the curtain. This is the only mechanism that produces requests in the exact modality, channel, and phrasing the real product will see. It is also the instrumentation for §4. Target: 500 requests in 8 weeks.
+**Cold start (weeks 0–8, before we have our own demand data).** Run S1–S4 as a desk exercise to produce a *candidate structure list*, then run S5 to kill the ones nobody names unprompted. Simultaneously stand up the **concierge intake**: a chat number (SMS/web at NA launch; WhatsApp at India entry) and a one-field landing page — "describe the tool you need in one sentence" — fulfilled manually by a human with Airtable + Softr behind the curtain. This is the only mechanism that produces requests in the exact modality, channel, and phrasing the real product will see. It is also the instrumentation for §4. Target: 500 requests in 8 weeks.
 
 **Normalization rule (mandatory).** Every observed demand item from every stream is reduced to a **structure signature** before counting:
 
@@ -671,7 +672,7 @@ Governance components are **beneath** the generated manifest and cannot be selec
 
 ## 3. Coverage math
 
-**Expressible space.** Structure = a multiset of 1–2 patterns × presentation mode. Pattern combinations: 12 + C(12,2) = **78**. Meaningfully distinct presentation modes (list / table / board / calendar / chart / map): **6**. Entity schemas: **unbounded** — any composition of 20 primitives. So the library expresses ~**468 distinct functional structures**, each instantiable over infinite domain vocabulary. Templates fix structure *and* vocabulary; we fix only structure. That is the entire coverage argument.
+**Expressible space.** Structure = a set of 1–2 patterns (12 singles + C(12,2) pairs = **78 structural compositions**), each renderable in any of 6 presentation modes (UI variants, *not* distinct structures — the coverage mathematics below runs on patterns, never on a mode-multiplied count) over unbounded entity schemas. Templates fix structure *and* vocabulary; we fix only structure. That is the entire coverage argument.
 
 **Demand distribution.** Model signature frequency as Zipf over N≈120 observed structures. Coverage of top *k* = H(k,s)/H(N,s).
 
@@ -748,7 +749,7 @@ Rule: **never a dead end, never a bare "no," always an offer plus a date.** Prod
 | **R2 Decomposition** | Request = 2+ patterns, one uncovered | "This is really two jobs. I'll build the **stock tracker** now — it's ready in about a minute. The **supplier ordering** part I'll handle differently; see the next message." |
 | **R3 Manual bridge** | Covered core, uncovered step | "Your tool will flag when a certificate is 30 days from expiring and tell you. It won't file the renewal for you — you'll still do that bit, and the tool will track that you did." |
 | **R4 Queued component + date** | Uncovered, clustered with ≥5 other requests | "Card payments inside tools go live **October 14th**. I've put you on the list and I'll message you the day it's ready. Until then, want me to build the rest?" |
-| **R5 Honest refusal + redirect** | Structurally inexpressible (§8) | "I'm not the right fit for this one — that's a build, not a tool. Our Workshop tier (open generation, best-effort, no uptime promise) or Lovable/Replit will get you further. If you ever need something small for you and your team, I'm here." *(D1 Option B: the Workshop tier is the in-house graduation path — separately branded, never carrying the warranty.)* |
+| **R5 Honest refusal + redirect** | Structurally inexpressible (§8) | "I'm not the right fit for this one — that's a build, not a tool. I'll export everything you've made (your data and the tool's definition, free) and Lovable or Replit will get you further. If you ever need something small for you and your team, I'm here." *(D1: referral + export is the operative graduation path; a Workshop tier is a gated contingency and appears in no customer copy until its opening gate passes.)* |
 
 **R4 is only allowed to state a date the roadmap has actually committed.** A fake date is worse than a refusal — it converts a churn event into a trust event with a delayed detonation. **R5 is a KPI, not a failure.** Target refusal rate 8–15%. A refusal rate near zero means we are shipping tools we cannot keep alive, which directly attacks Day-90 alive rate — the north star.
 
@@ -758,9 +759,9 @@ Rule: **never a dead end, never a bare "no," always an offer plus a date.** Prod
 
 The component library is the company's manufacturing line. It gets a formal lifecycle.
 
-**Lifecycle:** `Proposed → Specced → Built → Security Review (GATE) → Canary (2% of new tools, 7 days) → GA → Deprecated → Removed`
+**Lifecycle:** `Proposed → Specced → Built → Security Review (GATE) → Rings (internal → 1% for 72h → 10% → 50% → GA, auto-halt on cross-tenant anomaly) → Deprecated → Removed`
 
-**Security review gate** (Edge 2 is only true if this gate is real). A component does not pass without: written threat model; authz test suite proving RowOwnership and Roles are enforced on every read/write path; zero dynamic code evaluation; secrets only via platform vault (never in manifest, never in generated config); SBOM + dependency CVE scan; documented rate limits and quota behavior; documented data retention and deletion path. Reviewer is not the author. Given the published evidence — 45–62% of AI-generated code carrying vulnerabilities, 72% of AI apps with hardcoded secrets — this gate is the difference between our claim and Moltbook.
+**Security review gate** (Edge 2 is only true if this gate is real). A component does not pass without: written threat model; authz test suite proving RowOwnership and Roles are enforced on every read/write path; zero dynamic code evaluation; secrets only via platform vault (never in manifest, never in generated config); SBOM + dependency CVE scan; documented rate limits and quota behavior; documented data retention and deletion path. Reviewer is not the author. Given the published evidence — 45–65% of vibe-coded apps carrying vulnerabilities (Veracode; OX; Escape.tech), ~45% with hardcoded secrets (ShipSafe) — this gate is the difference between our claim and Moltbook.
 
 **Versioning — the critical policy.** The stored artifact for a user's tool is a **declarative manifest** (`component@major`, config, schema, roles), never generated source. This makes "patch one component, fix every customer" a deployment property rather than a migration project — the thing Lovable structurally cannot do because every user owns a snowflake codebase.
 
@@ -836,7 +837,7 @@ Sources: [Glide template gallery](https://www.glideapps.com/templates/all) · [S
 
 # 3. The Chat Interaction Model
 
-> **DECISION UPDATE (post-review):** this model was designed against WhatsApp Business API constraints (the strictest channel). It transfers to SMS and web chat with relaxations: web chat has real buttons/threading (use them); SMS has no interactive messages (disambiguation falls back to numbered replies: "Reply 1 for Stock, 2 for Shifts"). The WhatsApp-specific mechanics (template approvals, 24-hour window, per-conversation pricing) activate at India expansion. Everything else — the addressing ladder, the blast-radius principle, intent routing, undo, identity resolution, prompt-injection defenses — is channel-agnostic and binding now.
+> **DECISION UPDATE (post-review):** this model was designed against WhatsApp Business API constraints (the strictest channel). **Quantitative caveat for the NA launch mix:** the ~60% deterministic-resolution figure assumes quoted-replies/buttons/deep-links, which plain SMS lacks (numbered replies only) — the L1 share, routing cost, and wrong-tool-write targets must be re-derived per surface and reported separately for web-PWA vs SMS cohorts. It transfers to SMS and web chat with relaxations: web chat has real buttons/threading (use them); SMS has no interactive messages (disambiguation falls back to numbered replies: "Reply 1 for Stock, 2 for Shifts"). The WhatsApp-specific mechanics (template approvals, 24-hour window, per-conversation pricing) activate at India expansion. Everything else — the addressing ladder, the blast-radius principle, intent routing, undo, identity resolution, prompt-injection defenses — is channel-agnostic and binding now.
 
 *This section answers the multi-tool question directly: when a user with several tools sends a message, how does the system know which tool they mean, and when does it act vs. ask.*
 
@@ -864,7 +865,7 @@ Corollary that makes the whole thing usable: **cheap, universal undo is the subs
 | **Active-context / recency** | Medium, decays | Free | Correct default *within* a conversation burst. Dangerous across days. Never sufficient alone for a write. |
 | **Content inference** (entity/schema match) | Medium | 1 cheap call | The workhorse for reads. Score against the tool's **schema signature**, not its name — "2 crates tomatoes 40 dollars" matches `{item, qty, cost}` regardless of what the tool is called. |
 | **Disambiguation turn** | Exact | 1 message, 1 turn of patience | The escape hatch. Budget: it should fire on **<8% of inbound messages** in steady state, or the model is broken. |
-| **Per-tool WhatsApp numbers** | Exact | High | **Reject.** Each number needs its own registration, business verification, display-name review, and template approvals. A user with 8 tools saves 8 contacts. Onboarding cost per tool becomes days, not seconds. Kills the "tools appear like documents" promise. |
+| **Per-tool phone numbers (WhatsApp-style)** | Exact | High | **Reject.** Each number needs its own registration, business verification, display-name review, and template approvals. A user with 8 tools saves 8 contacts. Onboarding cost per tool becomes days, not seconds. Kills the "tools appear like documents" promise. |
 | **One group chat per tool** | Exact + solves multi-user elegantly | — | **Not available on WhatsApp.** Cloud API business numbers cannot participate in groups. This is a hard platform constraint, not a design choice. It *is* viable on Telegram and Slack, and we should ship it there as a differentiated surface — but the WhatsApp model cannot depend on it. |
 | **Per-tool threads** | — | — | WhatsApp has no per-contact threading. Do not design around a feature that does not exist. |
 
@@ -1037,7 +1038,7 @@ Inside the 24-hour service window, replies and follow-ups are free-form and free
 | T5 | Re-engagement nudge | **Marketing (4x cost)** | 1/month, opt-in | Template |
 | — | Silent self-heal, no user impact | **No message at all** | — | Log + digest only |
 
-That last row is a product decision, not a cost decision. "We fix it before you notice" degrades into notification spam the moment we message on every heal. **Message proactively only when the user must act, or when they would otherwise have noticed the breakage themselves.** Everything else goes in the log.
+That last row is a product decision, not a cost decision. Proactive repair messaging degrades into notification spam the moment we message on every heal. **Message proactively only when the user must act, or when they would otherwise have noticed the breakage themselves.** Everything else goes in the log.
 
 **Slip a digest one word toward promotion — a tip, an upsell, a feature mention — and Meta recategorizes it as marketing at roughly 4x the rate.** Keep digests to counted facts.
 
@@ -1262,7 +1263,7 @@ Us     Done. New entries will ask who paid.
 | **Activation** | **Time to First Real Use (TTFRU)**, median; **Intent→Activated Tool conversion** | Minutes from first message to first non-creator use. |
 | **Retention** | D90AR (tool), **6-month owner logo retention** (account) | Two levels; they can diverge and the divergence is informative. |
 | **Economic** | **Contribution Margin per Living Tool-month (CM/LT)** | Price − (amortized generation inference + edit inference + runtime + messaging + support labor). |
-| **Trust** | **Fixed-Before-Noticed Rate** | Resolved incidents with no user-visible error and no user report ÷ all incidents. |
+| **Trust** | **Unattended Repair Rate (detectable classes)** | Incidents resolved with no user-visible error and no user report ÷ all incidents *in detectable classes* — the semantically-invisible class is excluded from the denominator and its estimated share is published beside the metric. |
 | **Input** | Coverage Rate (intents served by reviewed components with no escalation); Auto-Heal Rate (weighted by failure frequency); Share Rate (tools with ≥2 active users by day 30); Third-Tool Rate; Change Requests per Living Tool-month |
 | **Guardrail** | Cross-tenant data incidents (**must be 0**); escaped-vulnerability rate per 1,000 tools; p95 cold start; human touches per living tool-month; WhatsApp template rejection rate; message opt-out rate |
 
@@ -1293,7 +1294,7 @@ Baseline to beat: month-two abandonment is the category norm; the implied compet
 | Third-Tool Rate (90d) | 22% | 32% | 40% | ≥30% is the habit gate. |
 | CM/LT @ $19 price | −$4.10 | +$6.40 (34%) | +$13.10 (69%) | Must clear the AI-native 50–60% band, because our whole claim is that constrained generation costs less. |
 | Human touches / living tool-month | 0.80 | 0.25 | 0.05 | See §5. |
-| Fixed-Before-Noticed | 35% | 65% | 85% | This *is* the product promise, quantified. |
+| Unattended Repair Rate (detectable classes) | 35% | 65% | 85% | The operational promise, quantified — on the honest denominator. |
 | Cross-tenant incidents | 0 | 0 | 0 | Non-negotiable. |
 
 ### 1.5 Leading indicators of the low-frequency risk
@@ -1312,11 +1313,11 @@ Watch these long before the 90-day third-tool gate resolves:
 
 | # | Question | Design | n / duration | Instrumentation | Gate (date) | If pass | If fail |
 |---|---|---|---|---|---|---|---|
-| **V1** | Does the third tool happen? | Concierge cohort, beachhead A+B only, recruited via local operator channels. Wizard-of-Oz build permitted; the *experience* is the treatment, not the tech. | 120 recruited → ≥100 activated owners, 90-day window | Full event log from day 1; weekly qualitative call with 15 owners | **≥30% build a 3rd tool by Dec 15 2026** | Fund subscription GTM, land-and-expand | If <15% **and** D90AR <45% → kill (§6). If <30% but D90AR >55% → **mandatory model change**: per-tool utility pricing, acquisition-dominant GTM, no expansion assumptions in the plan |
-| **V2** | Does constrained generation cover ≥70% of intents? | Two-stage. (a) Corpus: 500 verbatim intents harvested from concierge sessions, paid panel of 60 operators, and public forums; two independent coders classify against a draft component library, κ≥0.7 required. (b) Live: measured escalation rate in production. | Corpus by Oct 15 2026; live over ≥1,500 tools | Every generation logs: components used, escalations, manual interventions | **Corpus ≥70% fully covered / ≥85% covered with ≤1 new component (Oct 31 2026); live Coverage ≥70% (Mar 31 2027)** | Build the library; sell constraint as trust | 55–70%: narrow the beachhead to the covered verticals and re-run. <55%: constrained thesis dead → kill/pivot |
-| **V3** | Can self-healing carry ≥80% of failure classes? | Build failure taxonomy from live ops (60 days), then continuous chaos injection across every class + measurement on organic incidents. | ≥2,000 living tools, 60-day measurement window | Per-incident: class, detection source, resolution path, human minutes, user-visible? | **≥80% of incidents (frequency-weighted) resolved with zero human touch and zero user-visible error, by Jun 30 2027** | Publish the SLA; open Phase 3 | 55–80%: freeze feature work, one quarter on heal coverage only. <55% by Sep 30 2027 → kill |
-| **V4** | Does flat pricing survive the cost tail? | Shadow billing from day 1 — every tool carries a full ledger (generation tokens, edit tokens, runtime seconds, storage, messaging, support minutes) even while pricing is manual. | ≥1,500 living tools, 3 consecutive months | Per-tool cost ledger, reconciled monthly to vendor invoices ±3% | **p95 fully-loaded monthly cost ≤45% of price; p99 ≤100% of price; top decile ≤30% of total cost — by Mar 31 2027** | Ship flat pricing publicly | Tail breach → add a fair-use ceiling *on rebuild frequency, not on usage* (never charge for our own model's retries — that is the whole differentiator), or reprice by tool class |
-| **V5** | Is chat a real acquisition channel? | Three arms: (1) paid social → WhatsApp deep link; (2) in-tool invite loop; (3) one distribution partner (POS, accounting, or franchise/association). Measure separately. | 8 weeks per arm, ≥300 activations/arm | Attribution to first message; CAC by arm; invite→activation K | **CAC payback ≤9 months on ≥1 arm AND invite K ≥0.35, by Apr 30 2027** | Fund the winning arm hard | K<0.2 → E4 growth loop is broken, re-architect sharing UX. No arm under 18-month payback at ≥5K tools by Jun 2027 → kill |
+| **V1** | Does the third tool happen? | Concierge cohort, beachhead A+B only, recruited via local operator channels. Wizard-of-Oz build permitted; the *experience* is the treatment, not the tech. **The cohort pays the real price ladder via manual invoicing — unpaid pilots inflate every retention number.** | 120 recruited → ≥100 activated owners, 90-day window | Full event log from day 1; weekly qualitative call with 15 owners | **≥30% build a 3rd tool by T+7 months** | Fund subscription GTM, land-and-expand | If <15% **and** D90AR <45% → kill (§6). If <30% but D90AR >55% → **mandatory model change**: per-tool utility pricing, acquisition-dominant GTM, no expansion assumptions in the plan |
+| **V2** | Does constrained generation cover ≥70% of intents? | Two-stage. (a) Corpus: 500 verbatim intents harvested from concierge sessions, paid panel of 60 operators, and public forums; two independent coders classify against a draft component library, κ≥0.75 required. (b) Live: measured escalation rate in production. | Corpus by Oct 15 2026; live over ≥1,500 tools | Every generation logs: components used, escalations, manual interventions | **Corpus ≥70% covered — single gate, strict definition (T+3 mo); live Coverage ≥70% (T+8 mo)** | Build the library; sell constraint as trust | 55–70%: narrow the beachhead to the covered verticals and re-run. <55%: constrained thesis dead → kill/pivot |
+| **V3** | Can self-healing carry ≥80% of failure classes? | Build failure taxonomy from live ops (60 days), then continuous chaos injection across every class + measurement on organic incidents. | ≥2,000 living tools, 60-day measurement window | Per-incident: class, detection source, resolution path, human minutes, user-visible? | **≥80% of incidents (frequency-weighted) resolved with zero human touch and zero user-visible error, by T+11 mo** | Publish the SLA; open Phase 3 | 55–80%: freeze feature work, one quarter on heal coverage only. <55% by T+14 mo → kill |
+| **V4** | Does flat pricing survive the cost tail? | Shadow billing from day 1 — every tool carries a full ledger (generation tokens, edit tokens, runtime seconds, storage, messaging, support minutes) even while pricing is manual. | ≥1,500 living tools, 3 consecutive months | Per-tool cost ledger, reconciled monthly to vendor invoices ±3% | **p95 fully-loaded monthly cost ≤45% of price; p99 ≤100% of price; top decile ≤30% of total cost — by T+8 mo** | Ship flat pricing publicly | Tail breach → add a fair-use ceiling *on rebuild frequency, not on usage* (never charge for our own model's retries — that is the whole differentiator), or reprice by tool class |
+| **V5** | Is chat a real acquisition channel? | Three arms: (1) paid social → WhatsApp deep link; (2) in-tool invite loop; (3) one distribution partner (POS, accounting, or franchise/association). Measure separately. | 8 weeks per arm, ≥300 activations/arm | Attribution to first message; CAC by arm; invite→activation K | **CAC payback ≤9 months on ≥1 arm, by T+9 mo** (invite K reported as a diagnostic, not a gate) | Fund the winning arm hard | K<0.2 → E4 growth loop is broken, re-architect sharing UX. No arm under 18-month payback at ≥5K tools by T+11 mo → kill |
 
 ---
 
@@ -1324,34 +1325,34 @@ Watch these long before the 90-day third-tool gate resolves:
 
 Distribution and maintenance move to the front. Creation surface widens last.
 
-### Phase 0 — **Concierge Uptime** (Aug – Dec 2026)
+### Phase 0 — **Concierge Uptime** (T+0 → T+5)
 - **Goal:** prove people will hand a real business process to a tool they did not build, and that it survives 90 days.
-- **Ships:** WhatsApp number + web PWA; human-in-the-loop build against a thin (12–18 component) library; real auth, real per-tool data isolation (schema-per-tool on pooled Postgres), real permissions; full telemetry and shadow cost ledger; manual health watch with proactive in-thread notification.
+- **Ships:** chat number (SMS/web) + web PWA; human-in-the-loop build against a thin (12–18 component) library; real auth, real per-tool data isolation (schema-per-tool on pooled Postgres), real permissions; full telemetry and shadow cost ledger; manual health watch with proactive in-thread notification.
 - **Exit criteria:** ≥100 activated owners; D90AR (first cohorts, measured Nov–Dec) ≥45%; V1 and V2-corpus resolved; intent corpus of 500 complete.
 - **Explicitly NOT built:** self-service generation, automated billing, sandbox infrastructure of our own (rent E2B/Cloudflare), cost-observability tooling (rent it), any developer-facing surface, iOS/Android apps.
 - **Risk:** concierge success masks that the automated version cannot reproduce it. Mitigation: every manual intervention is logged as a future automation ticket with an estimated automation cost.
 
-### Phase 1 — **The Factory and the Survival Spine** (Jan – Jun 2027)
+### Phase 1 — **The Factory and the Survival Spine** (T+5 → T+12)
 - **Goal:** make survival a machine, not a person.
 - **Ships:** 40–60 reviewed, versioned components; constrained generator (AI chooses *what*, never *how*); health-check + restart/rollback/retry loop; failure taxonomy v1; fleet-wide component patching; flat per-living-tool billing; production cost ledger.
 - **Exit criteria:** 2,000 living tools; Coverage ≥70%; Auto-Heal ≥65%; D90AR ≥50%; human touches ≤0.30/tool-month; V4 resolved.
 - **NOT built:** open code generation, export, custom domains, marketplace, enterprise SSO.
 - **Risk:** library becomes a bottleneck and coverage stalls. Mitigation: component request rate is a tracked input metric with a weekly ship cadence.
 
-### Phase 2 — **Shareable by Default** (Jul – Dec 2027)
+### Phase 2 — **Shareable by Default** (T+13 → T+18)
 - **Goal:** turn every tool into a distribution event.
 - **Ships:** platform-enforced roles (Owner/Manager/Member/Viewer + row-level ownership) beneath generated code; frictionless invite via chat; template gallery seeded from real anonymized tools; referral economics; one distribution partnership integration.
 - **Exit criteria:** Share Rate ≥45%; K ≥0.35; 12,000 living tools; D90AR ≥55%; CM/LT positive; CAC payback ≤9 months on the lead channel.
 - **NOT built:** admin consoles, org hierarchies, SCIM, anything that assumes >25 users.
 - **Risk:** Meta platform dependency on business-initiated maintenance messages. Mitigation: PWA push + SMS fallback shipped *before* scaling spend; measure fallback-cohort retention as its own line.
 
-### Phase 3 — **Trust as Product** (Jan – Jun 2028)
+### Phase 3 — **Trust as Product** (T+19 → T+24)
 - **Goal:** convert reliability into a purchasing reason and a price premium.
 - **Ships:** public D90AR dashboard with third-party attestation; component security review process published; SLA with service credits; SOC 2 Type I; incident transparency page.
-- **Exit criteria:** 40,000 living tools; Auto-Heal ≥80%; human touches ≤0.06/tool-month; Fixed-Before-Noticed ≥80%.
+- **Exit criteria:** 40,000 living tools; Auto-Heal ≥80%; human touches ≤0.06/tool-month; Unattended Repair Rate (detectable classes) ≥80%.
 - **NOT built:** enterprise sales motion, custom contracts, on-prem.
 
-### Phase 4 — **Widen the Aperture** (Jul 2028 →)
+### Phase 4 — **Widen the Aperture** (T+25 →)
 - **Goal:** more intents, more geographies — without breaking the guarantee.
 - **Ships:** **library expansion only — the invariant does not relax.** More reviewed components and richer composition grammar, never open or semi-open code generation. (Superseded text, retained for the record: this phase previously read *"semi-open generation gated by an automated guarantee check."* That is the deleted Phase 3 under a new number, and it voids the moat every other claim leans on. An AI-authored component that passes the review bar is still an AI-authored component in the fleet-patch path — the review bar is a quality gate, not a homogeneity guarantee.) Plus: India/WhatsApp-native launch; localized pricing.
 - **Gate:** no generation surface widens unless the classes it introduces are already covered by the heal loop.
@@ -1368,7 +1369,7 @@ The product is a managed service. Operations is therefore a **product function**
 | 2 | **Founding Engineer — Component Librarian** | A named, permanent role, not a task. Coverage Rate is the single input metric that gates everything. | Component library, generator constraints, evals, coverage | Built a design system, a DSL, or a compiler; visibly opinionated about saying no; has run model evals |
 | 3 | **Product Engineer — Conversational Surface** | Activation and TTFRU live here, and WhatsApp is a specialist domain (24-hour window, template approval, BSP economics). | Chat creation flow, PWA, onboarding, notifications | Shipped a production messaging product; can explain template rejection and per-conversation pricing unprompted |
 | 4 | **Head of Tool Health (Support Operations Lead)** | The non-obvious hire, and deliberately ahead of security. Every escalation is raw material for a component or a heal rule. This role converts support cost into product. | Human-touches-per-tool, ticket termination discipline, escalation taxonomy | Ran support at a technical product **and** personally built the automation that cut their own ticket volume — ask for the chart and who built it |
-| 5 | **Product Security Engineer** | Hire 5, not 8. "AI never writes your security" is a claim we will publish; 62% of AI-generated code ships with vulnerabilities and 72% of AI apps contain a hardcoded secret. One Moltbook-class incident ends the company. | Component review gate, secrets handling, tenant isolation proofs, pen-test program | Has *broken* multi-tenant systems; can design a review process, not just run a scanner |
+| 5 | **Product Security Engineer** | Hire 5, not 8. "AI never writes your security" is a claim we will publish; 45–65% of vibe-coded apps ship with vulnerabilities and ~45% contain a hardcoded secret (ShipSafe). One Moltbook-class incident ends the company. | Component review gate, secrets handling, tenant isolation proofs, pen-test program | Has *broken* multi-tenant systems; can design a review process, not just run a scanner |
 | 6 | **Growth Engineer — Distribution** | Base44's lesson: the product got 40x bigger by attaching to distribution. Distribution capability cannot arrive in Phase 4. | CAC, K-factor, invite loop, partner integration surface | Built loops, not campaigns; can name a specific K they moved and how |
 | 7 | **Data / Cost Engineer** | Flat pricing is only survivable with per-tool attribution to ±3%. Operators underestimate token cost by 2–5x. | Cost ledger, margin reporting, pricing model, metric warehouse and its audit trail | Built usage metering or billing at scale; understands reconciliation, not just dashboards |
 | 8 | **Designer — Non-technical HCI** | Our user never says "app." Comprehension is the conversion bottleneck. | Tool UX defaults, permissions legibility, failure/repair communication | Portfolio with non-technical, non-Western, low-digital-literacy users; has done field research in a shop or clinic |
@@ -1390,7 +1391,7 @@ The product is a managed service. Operations is therefore a **product function**
 | Tier 0 | Automated heal loop | Automated heal loop |
 | Tier 1 | In-thread agent with full tool telemetry | Same |
 | Tier 2 | Human, class-level only | Human, class-level only |
-| Blast-radius rule | Any change touching >5% of the fleet is canaried at 1% for 60 min | Canary 0.5%, 24h, auto-rollback on health regression |
+| Blast-radius rule | Registry `arch.canary_rings` governs: internal → 1% for 72h → 10% → 50% → GA, automatic halt on cross-tenant telemetry anomaly | Same rings; auto-rollback on health regression |
 
 Page count must be **flat in tool count**. If it is not, constrained generation has failed, because a bounded component library implies a bounded failure taxonomy.
 
@@ -1418,13 +1419,13 @@ Page count must be **flat in tool count**. If it is not, constrained generation 
 
 | # | Kill criterion | Threshold | Date | Reasoning |
 |---|---|---|---|---|
-| K1 | **Tools do not stay alive** | D90AR <35% at ≥2,000 living tools with no identified fixable cause | Jun 30 2027 | The entire company is one claim. Below 35% we are only marginally better than the category we mocked. |
-| K2 | **Constrained generation cannot cover the work** | Live Coverage <55% | Mar 31 2027 | Without constraint there is no self-healing, no flat pricing, and no compliance claim. What remains is an undifferentiated builder against Replit at $525M ARR. |
-| K3 | **Self-healing does not scale** | Auto-Heal <55% frequency-weighted | Sep 30 2027 | Support cost then grows linearly and the managed promise is unfundable at any plausible price. |
-| K4 | **Neither habit nor utility** | Third-Tool <15% **and** D90AR <45% | Dec 15 2026 | Not a subscription business and not a utility business. Fastest, cheapest kill in the plan — five months in. |
-| K5 | **The tail eats the price** | CM/LT negative at ≥10,000 living tools, with p95 cost >100% of price and no pricing fix that survives V2/V3 | Dec 31 2027 | AI-native margins are already 50–60%; below zero at scale there is no version of this that compounds. |
-| K6 | **Trust failure** | Any cross-tenant data breach, **or** a second material security incident within 90 days of the first | Any time | We are selling "we protect your data because AI doesn't write that part." One recoverable, two fatal. |
-| K7 | **No channel** | No acquisition arm with CAC payback <18 months at ≥5,000 living tools | Jun 30 2027 | Base44's lesson inverted: great product with no distribution is a $3.5M ARR company. |
+| K1 | **Tools do not stay alive** | D90AR <35% at ≥2,000 living tools with no identified fixable cause | T+11 mo | The entire company is one claim. Below 35% we are only marginally better than the category we mocked. |
+| K2 | **Constrained generation cannot cover the work** | Live Coverage <55% | T+8 mo | Without constraint there is no self-healing, no flat pricing, and no compliance claim. What remains is an undifferentiated builder against Replit at $525M ARR. |
+| K3 | **Self-healing does not scale** | Auto-Heal <55% frequency-weighted | T+14 mo | Support cost then grows linearly and the managed promise is unfundable at any plausible price. |
+| K4 | **Neither habit nor utility** | Third-Tool <15% **and** D90AR <45% | T+7 mo | Not a subscription business and not a utility business. Fastest, cheapest kill in the plan — five months in. |
+| K5 | **The tail eats the price** | CM/LT negative at ≥10,000 living tools, with p95 cost >100% of price and no pricing fix that survives V2/V3 | T+17 mo | AI-native margins are already 50–60%; below zero at scale there is no version of this that compounds. |
+| K6 | **Trust failure** | Any cross-tenant data breach **in any tier — guaranteed fleet or any future Workshop app; customers and counsel will not parse a brand boundary inside one corporate entity** — or a second material security incident within 90 days of the first | Any time | We are selling "we protect your data because AI doesn't write that part." One recoverable, two fatal. |
+| K7 | **No channel** | No acquisition arm with CAC payback <18 months at ≥5,000 living tools | T+11 mo | Base44's lesson inverted: great product with no distribution is a $3.5M ARR company. |
 | K8 | **Platform owners close the gap** | Google Opal / OpenAI Apps ship managed persistence + multi-user permissions + managed uptime at free or parity price, and our D90AR advantage is <10 points | 12 months after their ship date | Free bundled distribution beats a better product at a 10-point delta. |
 | K9 | **Channel deplatforming** | WhatsApp policy blocks proactive maintenance messaging **and** PWA/SMS fallback cohort retention <60% of the chat cohort | 90-day clock from the policy change | The proactive "we fixed it" message is the product; if it cannot be delivered, the promise is invisible. |
 
@@ -1434,7 +1435,7 @@ Page count must be **flat in tool count**. If it is not, constrained generation 
 
 # 5. The Market Model Behind Pricing
 
-> **DECISION UPDATE (post-review):** the derivation below recommended **$19/tool/month flat**. The adversarial review moved the offer to **$29 first tool / $19 additional / $12 at 5+ with a 20-change monthly allowance** (repairs always free), annual billing default, plus an underwriting rule. Rationale: the correct comparable for a maintained, warranted tool is not a $16 builder subscription but the $75–150/month a small business pays for a managed WordPress care plan; and an unlimited free-change promise is an unpriced warranty. The sizing arithmetic below (pool, attach, tools/customer, the two worlds, the LTV-vs-D90AR table) is unchanged and binding — realized blended price rises ~20–30%, which lifts SAM/SOM proportionally.
+> **DECISION UPDATE (post-review; the superseded derivation is retained for the record):** the derivation below recommended **$19/tool/month flat**. The adversarial review moved the offer to **$29 first tool / $19 additional / $12 at 5+ with a 20-change monthly allowance** (repairs always free), annual billing default, plus an underwriting rule. Rationale: the correct comparable for a maintained, warranted tool is not a $16 builder subscription but the $75–150/month a small business pays for a managed WordPress care plan; and an unlimited free-change promise is an unpriced warranty. The sizing arithmetic below (pool, attach, tools/customer, the two worlds, the LTV-vs-D90AR table) is unchanged and binding — realized blended price rises ~20–30%, which lifts SAM/SOM proportionally.
 
 
 ## 1. Audit of the Original Sizing: What Survives, What Doesn't
@@ -1495,7 +1496,7 @@ Note this is *half* the raw 39M universe and roughly double the old "8–12M ser
 
 **Observed paying-ARPU band:** $42–63/mo for prosumer/SMB builders (Base44, Lovable), $175/mo for the developer/business builder (Replit).
 
-**Our base case = 2.6 tools × $19 = $49.40/month = $593/yr.** That lands squarely inside the observed prosumer band. The bottom-up number is plausible against the top-down.
+**Our base case at the current ladder = $29 + 1.6 × $19 ≈ $59.40/month = $713/yr.** (Superseded text, retained for the record: the $19-flat draft computed $49.40/$593.) That lands squarely inside the observed prosumer band. The bottom-up number is plausible against the top-down.
 
 **Where our ARPU should differ, and why:**
 - **Lower ceiling, by design.** Flat per-tool pricing deliberately truncates the right tail. Replit's $175/mo average is a power-law artifact of consumption billing — GitHub moved Copilot to usage-based in 2026 precisely because flat pricing was negative on the heaviest 10%. We accept a lower mean in exchange for a tighter distribution and no credit-rage churn.
@@ -1520,7 +1521,7 @@ Note this is *half* the raw 39M universe and roughly double the old "8–12M ser
 **Recommended beachhead order: B → A → C, but with a specific role for each.**
 
 1. **B is the learning engine, not the business.** Cheapest to reach, fastest to instrument, and it produces the Day-90 Alive Rate data 6–9 months earlier than any other segment. But its LTV is the weakest and its churn is contaminated by business failure we cannot fix. **Do not build the financial model on B.**
-2. **A is the commercial core.** 60% higher revenue per customer, structurally better retention, and it is the only segment where E4 (multi-user from birth) is actually exercised — every tool shared with 2–4 staff is zero-CAC exposure with a role and a daily reason to return.
+2. **A is the commercial core.** 60% higher revenue per customer, structurally better retention, and it is the only segment where multi-user-from-birth is actually exercised — every tool shared with 2–4 staff is zero-CAC exposure with a role and a daily reason to return.
 3. **C is the distribution unlock, and it should move earlier than instinct suggests.** The Base44 lesson (standalone $3.5M → $150M inside Wix, on the *same product*) says distribution is the multiplier. Segment C is the only one with pre-aggregated buyers: one relationship with a diocese, a nonprofit association, or an HOA management company is hundreds of accounts. **Recommendation: run a C partnership pilot in parallel with the B launch, not after it.**
 
 ---
@@ -1547,13 +1548,13 @@ At $19: gross margin **88% efficient / 61% heavy**. At $15 with heavy generation
 
 **(c) Competitive anchoring.** Base44 $16 / $40 / $80. Lovable & Replit ~$25 entry. **Glide charges $19/month for one published app** — the closest structural analog in existence, and it validates both the per-unit mental model and the number.
 
-### Recommendation: **$19/month per living tool.**
+### Recommendation — SUPERSEDED (retained for the record): the review moved the offer to **$29 first / $19 additional / $12 from the fifth** with the 20-change allowance; the original $19-flat derivation below is historical context only.
 
 **Packaging:**
 - **Per-tool mental model, bundled invoice.** SUPERSEDED BY MASTER PLAN v3 §8. The original copy here — *"Each tool you keep costs $19/month. Building is free. Fixing is free. Changing is free."* — is verbatim the sentence the investor panel named the weakest part of the entire plan. Current offer: **$29 first tool / $19 additional / $12 at tools 5+, with a 20-change monthly allowance; repairs free within a monthly repair-compute budget.** Billed as one line: *"3 tools — $67/month."*
 - **People are free. Tools are paid.** Unlimited viewers/members at ~$0.10–0.30/mo incremental cost. This is the cheapest possible differentiator against per-seat SaaS and it directly powers the E4 growth loop.
 - **30-day free first tool, not free-forever.** Free-forever math fails: $2.20/mo × 14 months = $31 subsidy per free tool; at 15% conversion that is a $205 effective CAC against a $140 CAC ceiling (§7). Cap the giveaway at time, not capability.
-- **Volume taper:** tools 1–2 at $19, tools 3–5 at $15, tools 6+ at $12. Blended effective ≈ $18/tool at 2.6 tools. Protects the World-1 expansion case without reintroducing credit complexity.
+- **Volume taper (SUPERSEDED, retained for the record):** the shipped ladder is $29 / $19 / $12-from-the-fifth; blended ≈ $22.85/tool at 2.6 tools. The taper principle (protect World-1 expansion without credit complexity) survives; the old numbers do not.
 
 ---
 
@@ -1596,7 +1597,7 @@ Note the SAM difference between worlds is only 30%. **The world you are in chang
 | **0.70 (base plan)** | 11.2% | **14.2** | **$420** | **$140** | 4.7 mo | 58% |
 | 0.85 (best case) | 5.3% | 34.1 | **$1,011** | $337 | 11.4 mo | 33% |
 
-**The spread from D=0.35 to D=0.85 is a 9.4x swing in LTV on identical pricing.** This is the single most important table in the deck: it proves E1 (uptime as the product) is not a positioning choice, it is the valuation.
+**The spread from D=0.35 to D=0.85 is a 9.4x swing in LTV on identical pricing.** This is the single most important table in the deck: it proves maintenance-as-product is not a positioning choice, it is the valuation.
 
 **CAC reality check:**
 - Paid web for SMB self-serve: **$200–500 median CAC**; PLG target $150–250; blended benchmark ~$273 (organic $205 / paid $341). **SOURCE.**
@@ -1806,7 +1807,7 @@ Binding rules:
 
 | Rule | Why |
 |---|---|
-| **No secret can appear in a ToolSpec** — there is no field for one. Specs carry `secret_ref`; values live in AWS Secrets Manager under KMS, injected at call time, never returned to the model, never logged | Structurally eliminates the "72% of AI apps contain a hardcoded secret, avg 5.1" class |
+| **No secret can appear in a ToolSpec** — there is no field for one. Specs carry `secret_ref`; values live in AWS Secrets Manager under KMS, injected at call time, never returned to the model, never logged | Structurally eliminates the hardcoded-secrets class (~45% of vibe-coded apps, ShipSafe; 2× leak rate in AI-assisted repos, GitGuardian) |
 | **Egress allowlist per connector**, enforced by a forward proxy | Closes SSRF (OWASP A10) by construction; a connector cannot reach a host it did not declare |
 | **OAuth brokered by the platform** (Nango), tokens held and refreshed centrally | The operator never handles an API key; we can monitor, refresh, and revoke fleet-wide |
 | **All external writes idempotency-keyed** on the external event id | Retries must never double-book a calendar or double-send an email |

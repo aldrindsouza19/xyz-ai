@@ -52,3 +52,23 @@ Coverage-gate reconciliation (62% forecast vs ≥70% gate, stated five ways) · 
 - **Coverage honesty:** the 62%-forecast-vs-70%-gate gap is now stated openly in §7 as the expand-and-remeasure branch.
 - All cold-read fixes carried: corrected cost table ($6.33 vs $1.77, 3.6×), scale-to-zero baseline, split OWASP claims, enforcement-layer split, sourced stats table, terms defined at first use.
 - `make_docx.js --compact`: no cover/TOC, tighter typography, 0.75" margins → 5 pages US Letter, schema-validated.
+
+## [2.1] — 2026-08-03 · CTO/CPO/investor review — all findings fixed
+
+Full review under an anti-confirmation-bias protocol (three executive lenses + Workshop red team + external fact-check; ~26/30 refutations confirmed, 4 discarded as reviewer error). Findings and fixes: [EXECUTIVE-REVIEW.md](EXECUTIVE-REVIEW.md).
+
+### Decided
+- **D1 revised → referral-first; Workshop = 5-condition gated contingency** (isolation model · K6 any-tier · unit economics · staffed owner · Phase-0 demand count). Of five claimed carried assets, one survived review. F1 rewritten; №16 annotated; customer copy stripped.
+- **D2 hardened:** undo time-boxed 24h (W11/W12 reconciled); W21 multi-intent decomposition; §4b router-classifies-by-lookup; adjudication minutes added to Phase-0 ledger; unmeasured tiebreak cost de-quantified.
+
+### Fixed
+- Invariant re-unified ("guaranteed fleet") across spec header + CLAUDE.md; unqualified phrasing now a stale pattern.
+- D3/D4 fully propagated (21 linter hits → 0): all gates T+N from funding close; market module at the $29/$19/$12 ladder ($713/yr base case); one canonical COGS decomposition; canary rings unified; Fixed-Before-Noticed → **Unattended Repair Rate (detectable classes)**; κ=0.75 everywhere.
+- Support cost transcription error: $0.80→$0.05 were touches; correct dollars **$7.20 → $0.45/tool-month**.
+- Runtime strawman removed: scale-to-zero is parity ($0.03–0.63 vs $0.12); moat restated as LLM line + patch topology; totals $5.73–6.33 vs $1.77 (~3.3–3.6×).
+- Security: SET LOCAL semantics + pooling mode + GUC non-persistence CI test; honest RLS scope; conformance suite extended to workspace grants; scope-statement-at-delivery added.
+- Correlated repair: defect-signature dedupe, global daily repair-spend breaker, surge-sized triage.
+- Fact-check propagated: Base44 Outlook claim (WRONG → packaging angle), 72%-secrets (misattributed → ShipSafe/GitGuardian), 24–36% (→ BaxBench ~38%), 84% (→ 63–80%), −76% re-dated H2 2025 + counter-trend, Base44 GM proof→evidence, Tea App repositioned, Replit 3-releases update, Base44 constraint-move counter-finding added.
+- CAC honesty: $183–219 is steady-state only; $67–98 at projected retention before month 24 → partner-first is a necessity.
+
+Linter: `--strict` CLEAN.
