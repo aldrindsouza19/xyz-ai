@@ -13,6 +13,16 @@ const {
 const SRC = process.argv[2] || 'MASTER-PLAN.md';
 const OUT = process.argv[3] || 'XYZ-AI-Master-Plan.docx';
 const COMPACT = process.argv.includes('--compact');
+function argOf(flag, dflt) {
+  const i = process.argv.indexOf(flag);
+  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : dflt;
+}
+const DOC_TITLE    = argOf('--title', 'The Small Software Company');
+const DOC_SUBTITLE = argOf('--subtitle', 'Master Plan');
+const DOC_TAGLINE  = argOf('--tagline', 'A small business owner describes a problem in plain language and ninety seconds later has a working tool, shared with her two staff, that she never has to maintain.');
+const DOC_AUDIENCE = argOf('--audience', 'For investors and the founding team');
+const DOC_FOOTER   = argOf('--footer', 'XYZ AI · Master Plan · Confidential');
+const WANT_TOC     = process.argv.includes('--toc');
 
 // ---------- page geometry (US Letter, 1" margins) ----------
 const PAGE_W = 12240, PAGE_H = 15840;
@@ -210,7 +220,8 @@ function buildTable(rows) {
     weights.push(Math.max(total / all.length, 4));
   }
   const sum = weights.reduce((a, b) => a + b, 0);
-  let widths = weights.map(w => Math.max(Math.round((w / sum) * USABLE), 1050));
+  const floorW = Math.min(1050, Math.floor(USABLE / nCols));
+  let widths = weights.map(w => Math.max(Math.round((w / sum) * USABLE), floorW));
   // normalise so widths sum exactly to USABLE
   let drift = USABLE - widths.reduce((a, b) => a + b, 0);
   let idx = widths.indexOf(Math.max(...widths));
@@ -353,23 +364,23 @@ const cover = [
   }),
   new Paragraph({
     spacing: { after: 140 },
-    children: [new TextRun({ text: 'The Small Software Company', font: HEAD_FONT, size: 56, bold: true, color: ACCENT })],
+    children: [new TextRun({ text: DOC_TITLE, font: HEAD_FONT, size: 56, bold: true, color: ACCENT })],
   }),
   new Paragraph({
     spacing: { after: 420 },
-    children: [new TextRun({ text: 'Master Plan', font: HEAD_FONT, size: 40, color: MUTED })],
+    children: [new TextRun({ text: DOC_SUBTITLE, font: HEAD_FONT, size: 40, color: MUTED })],
   }),
   new Paragraph({
     spacing: { after: 120, line: 300 },
     children: [new TextRun({
-      text: 'A small business owner describes a problem in plain language and ninety seconds later has a working tool, shared with her two staff, that she never has to maintain.',
+      text: DOC_TAGLINE,
       font: BODY_FONT, size: 24, italics: true, color: '2B3A42',
     })],
   }),
   ...gap(2),
   new Paragraph({
     spacing: { after: 60 },
-    children: [new TextRun({ text: 'For investors and the founding team', font: BODY_FONT, size: 22, bold: true, color: INK })],
+    children: [new TextRun({ text: DOC_AUDIENCE, font: BODY_FONT, size: 22, bold: true, color: INK })],
   }),
   new Paragraph({
     spacing: { after: 60 },
@@ -398,15 +409,24 @@ const compactHeader = [
   }),
 ];
 
-// TOC omitted: LibreOffice renders Word TOC fields empty in headless PDF
-// conversion, and the compact plan doesn't need one. Re-add behind a flag if
-// the long-form doc returns.
-const tocPage = [];
+// TOC behind --toc: useful for long docs opened in Word (populate with F9).
+// Headless LibreOffice PDF conversion renders the field empty, so PDF
+// pipelines should skip the flag.
+const tocPage = WANT_TOC ? [
+  new Paragraph({
+    spacing: { after: 200 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 10, color: ACCENT2, space: 8 } },
+    children: [new TextRun({ text: 'Contents', font: HEAD_FONT, size: 32, bold: true, color: ACCENT })],
+  }),
+  new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: 'In Microsoft Word: right-click → Update Field (or select all and press F9) to populate.', font: BODY_FONT, size: 17, italics: true, color: MUTED })] }),
+  new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-2' }),
+  new Paragraph({ children: [new PageBreak()] }),
+] : [];
 
 // ---------------------------------------------------------------- document
 const doc = new Document({
   creator: "Aldrin D'Souza",
-  title: 'XYZ AI — The Small Software Company — Master Plan',
+  title: 'XYZ AI — ' + DOC_TITLE + ' — ' + DOC_SUBTITLE,
   description: 'Master plan for investors and the founding team',
   styles: {
     default: {
@@ -448,7 +468,7 @@ const doc = new Document({
           alignment: AlignmentType.CENTER,
           spacing: { before: 120 },
           children: [
-            new TextRun({ text: 'XYZ AI · Master Plan · Confidential          ', font: BODY_FONT, size: 16, color: MUTED }),
+            new TextRun({ text: DOC_FOOTER + '          ', font: BODY_FONT, size: 16, color: MUTED }),
             new TextRun({ children: [PageNumber.CURRENT], font: BODY_FONT, size: 16, color: MUTED }),
           ],
         })],
