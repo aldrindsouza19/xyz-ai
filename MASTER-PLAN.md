@@ -98,33 +98,74 @@ Everything else is a consequence: fleet patchability (tools are manifests, not c
 
 ---
 
-## 7. The product, briefly
+## 7. The product — what the founding team is building
 
-**Creation is a conversation.** One clarifying question — about *people*, not fields, because multi-user cannot be retrofitted: `"stock at my cafe, we keep running out of oat milk"` → *"Who else needs to use it — just you, or staff too?"* → a working tool at a link in about a minute. Employees use it by texting (`"2 crates tomatoes, 40"` → logged, with one-tap undo). When something breaks, the fix arrives before the complaint, in the same thread.
+**Creation is a conversation.** One clarifying question — about *people*, not fields, because multi-user cannot be retrofitted: `"stock at my cafe, we keep running out of oat milk"` → *"Who else needs to use it — just you, or staff too?"* → a working tool at a link in about a minute. Employees use it by texting (`"2 crates tomatoes, 40"` → logged, with one-tap undo). When something breaks, the fix arrives in the same thread. The chat surface is for creating, changing, and fixing; the tool itself is a link/PWA her staff open daily — chat is not the tool.
 
-**Coverage comes from structure, not templates.** Demand over *vocabulary* ("ingredient," "client," "shift") is an infinite long tail; demand over *structure* ("record events, aggregate, alert on a threshold") is a power law with 12–30 heads — Glide needs 540 templates because four of its inventory templates are one structure. Our library: 34 components composing into 12 patterns — **78 distinct structural compositions** over unlimited vocabulary, with 40 pre-wired blueprints for the common jobs. **Stated plainly: our model forecasts ~62% of first requests served cleanly at launch (~74% with accepted degradations), against an architecture-freeze gate of 70% — the gap is 12–18 additional patterns and roughly a two-month delta, and the E1 coverage test (§11) decides which library ships.** When we can't build something, the user still leaves with something: the closest working version, a decomposition, a dated waitlist (only against a committed roadmap date), or an honest referral to Lovable or Replit with their data and tool definition exported free. Refusal rate — R5 refusals as a share of first requests, with per-phase bands derived from the coverage model — is a KPI, not a failure: near zero means we're shipping tools we can't keep alive.
+**Coverage comes from structure, not templates.** Demand over *vocabulary* ("ingredient," "client," "shift") is an infinite long tail; demand over *structure* ("record events, aggregate, alert on a threshold") is a power law with 12–30 heads — Glide needs 540 templates because four of its inventory templates are one structure. The library is four layers:
 
-**Tools know each other.** Shared workspace entities — Customers, Staff, Suppliers — live at the account level, referenced not copied: the Job Board and the Invoice Chaser see the same customer list. That is the consolidation wedge delivered (*"5–15 subscriptions that don't talk to each other"*), and it makes tool #3 cheaper and more valuable than tool #1 — our one concrete lever on purchase frequency. Free for us; impossible for codebase-per-user architectures without writing integrations.
+| Layer | v1 | What it is |
+|---|---|---|
+| **Primitives** | 20 | Field types: text, number, currency, date, enum, ref, file, signature… |
+| **Components** | 34 | Data (Collection, Ledger, Balance…) · Surface (List, Form, Board, Calendar…) · Logic (StatusMachine, ApprovalGate, ThresholdAlert…) · IO (Notify, Export, PaymentRequest…) · **Governance — always-on, never selectable by the AI** |
+| **Patterns** | 12 | Log-and-Report · Intake-and-Track · Request-and-Approve · Count-and-Alert · Schedule-and-Remind · Roster-and-Assign · Checklist-and-Verify · Directory-and-Lookup · Quote-and-Collect · Score-and-Rank · Match-and-Dispatch · Renew-and-Expire |
+| **Blueprints** | 40 | Pre-wired named jobs (Ingredient Restock, Shift Board, Client Intake…) — pure config, zero engineering |
 
-**Connectors:** Gmail *and Outlook/Microsoft 365*, both calendars, SMS, Stripe (the operator holds the account; we never touch funds), Sheets/CSV — **included at $29.** Base44 ships a comparable catalog but gates managed connectors behind its $50/month plan; for a trades or clinic owner on Microsoft 365, our packaging is the difference between a line item and a doubling. Connector auth expiry is the top cause of silent tool death in this category, so liveness is checked hourly with one-tap re-auth in chat.
+12 patterns + their pairs = **78 structural compositions** over unlimited vocabulary. **Stated plainly: the model forecasts ~62% of first requests served cleanly at launch (~74% with accepted degradations) against an architecture-freeze gate of 70% — the gap is 12–18 additional patterns, roughly a two-month delta, and the E1 coverage test (§11) decides which library ships.**
+
+**Never a dead end.** When we can't build it, the user still leaves with something — a designed ladder, not an apology: *reframe* (ambiguous intent → one question) → *nearest neighbor* ("I can build this today, minus card payments") → *decomposition* ("this is really two jobs — the stock tracker is ready in a minute") → *manual bridge* → *dated waitlist* (**only against a committed roadmap date** — a fake date converts churn into delayed distrust) → *honest referral* to Lovable or Replit **with their data and tool definition exported free**. Refusal rate — R5 refusals as a share of first requests, bands derived per phase from the coverage model — is a KPI, not a failure: near zero means we're shipping tools we can't keep alive.
+
+**Chat operations follow one principle:** *reads may be inferred; writes must be addressed; structure changes must be confirmed* — blast radius sets the bar, not model confidence. Addressing resolves in layers (identity & permissions first — an unauthorized tool's existence never even enters the model's context; then quoted replies/buttons, explicit naming, schema match, recency, a cheap classifier, and only then a question with buttons), and **cheap universal undo (24h, one tap) substitutes for confirmation** so it feels like texting, not software. Targets: <8% of messages need a clarifying question, <0.1% wrong-tool writes, zero cross-tool exposure — the only metric with no acceptable non-zero value.
+
+**Tools know each other, and people are governed.** Shared workspace entities — Customers, Staff, Suppliers — live at the account level, referenced not copied: the Job Board and the Invoice Chaser see the same customer list. That is the consolidation wedge delivered (*"5–15 subscriptions that don't talk to each other"*), it makes tool #3 cheaper and more valuable than tool #1 — our one concrete lever on purchase frequency — and it is nearly free for us and structurally unavailable to codebase-per-user architectures. Permissions are four roles (Owner · Manager · Member · Viewer) plus row-level ownership, granted like a Google Doc ("let Priya edit; Sam can only add entries") and **enforced beneath the generated layer** — the AI declares intent ("staff shouldn't see what I pay"), the platform compiles it, and a generation bug can never widen access.
+
+**The warranty is a designed experience, not a slogan.** *A repair restores what the tool already promised; a change makes it promise something new* — judged against the spec, the audit log, and the creation transcript, never the customer's wording, with a default-to-repair tiebreak and 21 worked examples in [the boundary policy](policies/repair-change-boundary.md). Repairs are always free; 20 changes/tool/month; hitting the cap starts a conversation, never a bill. **Connectors** — Gmail *and* Outlook/Microsoft 365, both calendars, SMS, Stripe (operator holds the account; we never touch funds), Sheets/CSV — are **included at $29** (Base44 gates its comparable catalog behind its $50/month plan). Connector auth expiry is the top cause of silent tool death in the category, so liveness is probed hourly with one-tap re-auth in chat.
 
 ---
 
-## 8. The technical decisions that matter
+## 8. The technical design — decision level
 
-*Decision-level only; the buildable detail is in the [technical specification](product-technical-spec.md).*
+*The buildable detail is in the [technical specification](product-technical-spec.md); this is the shape of the system and the seven decisions that matter.*
 
-1. **Tools are data.** The AI emits a declarative document (`ToolSpec`); a deterministic compiler turns it into database policies, schedules, and UI; one shared runtime interprets it. 100,000 tools are 100,000 rows. This single decision produces the $0.12 runtime cost, the fleet patch, and the finite failure taxonomy — and it is the wall: per-tool codegen anywhere voids all three.
+```
+CHANNEL        web PWA · SMS (WhatsApp at India entry)                [buy]
+CONVERSATION   router · intent classifier · slot-filling              [build]
+GENERATION     intent → pattern → schema → components → CEL rules
+               → permission matrix → validate → ToolSpec              [build]
+CONTROL PLANE  spec registry · compiler · component registry (semver,
+               rings) · health engine · failure taxonomy · recovery
+               ladder · cost ledger · fleet recompile in CI           [build] ← the moat
+DATA PLANE     shared spec interpreter · Data Gateway (the only path
+               to tenant data) · Postgres, hash-partitioned, RLS      [buy DB]
+IDENTITY       principal · membership · role · session (cross-cuts)   [build]
+```
 
-2. **The only expression surface is a non-Turing-complete language** (CEL — provably terminating, statically type-checked). There is no `code` field. The model cannot write a loop, a query, or a network call, because the language it writes in has no syntax for them.
+1. **Tools are data.** The AI emits a declarative document (`ToolSpec`); a deterministic compiler turns it into database policies, schedules, and UI; one shared runtime interprets it. 100,000 tools are 100,000 rows. This single decision produces the $0.12 runtime cost, the fleet patch, and the finite failure taxonomy — and it is the wall: per-tool codegen anywhere in the guaranteed fleet voids all three. A flavor of the IR — note there is no `code` field anywhere:
 
-3. **Authorization is layered, and we say which layer enforces what.** The tenant boundary — the failure that must never happen — is enforced *in the database* (row-level security, forced on from the first migration): cross-tenant leakage requires a Postgres bug, not an LLM bug. Fine-grained rules (per-role column masks) live in the one audited Data Gateway that is the only path to tenant data. Before any tool activates, an auto-generated suite attempts every *denied* action and asserts the denial — **a tool never proven to deny is never activated.**
+```jsonc
+{ "pattern": "count-and-alert",
+  "entities": [{ "key": "ingredient",
+    "fields": [{ "key": "on_hand", "type": "number", "min": 0 },
+               { "key": "par_level", "type": "number" }],
+    "computed": [{ "key": "needs_reorder", "cel": "on_hand < par_level" }] }],
+  "policies": [
+    { "entity": "ingredient", "role": "member", "verbs": ["r","u"],
+      "field_mask": { "u": ["on_hand"] } }   // staff may ONLY update the count
+    /* every unlisted (entity, role, verb) => DENY, filled by the compiler */ ],
+  "limits": { "max_rows": 50000, "max_members": 25 } }
+```
 
-4. **Security posture, honestly split.** Genuinely eliminated by construction: injection (no generated SQL) and supply chain (no dependency installation — the npm vector per-tool codegen inherits by design). *Concentrated, not eliminated*: auth, crypto, configuration — one platform flaw is every tenant at once, which is why component rollout runs through canary rings with automatic halt, and an independent tenancy penetration review is a seed-round condition. The honest claim is stronger than the inflated one: authorization exists in exactly one audited place, and that place can be patched fleet-wide in hours.
+2. **The only expression surface is a non-Turing-complete language** (CEL — provably terminating, statically type-checked). The model cannot write a loop, a query, or a network call, because the language it writes in has no syntax for them.
 
-5. **Self-healing, limits stated.** Health is checked on a cadence regardless of usage — a tool nobody opened in five days still gets compiled against the current fleet, so breakage is caught *before* the user touches it. Ten failure classes; a recovery ladder from retry to component rollback to human. The limits: code rolls back, six days of corrupted data does not (stateful tools are forward-fix only), and no health check sees a total that omits tax — so the primary defense is component *invariants* (the money component knows tax; the schedule component owns timezones; writes are idempotent), making whole error categories unrepresentable rather than detected. Alerts fire on classes, never instances: pages stay flat as tools grow 10×.
+3. **Authorization is layered, and we say which layer enforces what.** The tenant boundary — the failure that must never happen — is enforced *in the database* (row-level security, `FORCE`d on from the first migration; tenancy context via `SET LOCAL`, never session-scoped, with a CI test asserting non-persistence across pooled transactions). Fine-grained rules (per-role column masks) live in the one audited Data Gateway that is the only path to tenant data. Before any tool activates, an auto-generated conformance suite attempts every *denied* action and asserts the denial — **a tool never proven to deny is never activated.** Identity is an internal principal ID; the phone number is an entry point, never the key.
 
-6. **We buy everything a vendor does better** — sandboxing, models, database, telemetry, payments — and build only the four things that cannot be bought: the spec compiler, the permission compiler, the Data Gateway, and the health/repair engine.
+4. **Security posture, honestly split.** Genuinely eliminated by construction: injection (no generated SQL) and supply chain (no dependency installation). *Concentrated, not eliminated*: auth, crypto, configuration — one platform flaw is every tenant at once, which is why component rollout runs through canary rings (internal → 1% for 72h → 10% → 50% → GA, auto-halt on cross-tenant anomaly) and an independent tenancy penetration review is a seed-round condition.
+
+5. **Self-healing, limits stated.** Health is a six-dimension vector computed on a cadence regardless of usage — a tool nobody opened in five days still gets compiled against the current component fleet, so breakage is caught early. Ten enumerable failure classes; a recovery ladder from retry through component rollback to human, with **defect-signature dedupe** (a fleet-wide event is ONE repair applied as a component patch, never N per-tool loops) and a global daily repair-spend breaker. The limits, owned: code rolls back, six days of corrupted data does not (stateful tools are forward-fix only), and no health check sees a total that omits tax — so the primary defense is component *invariants* (the money component knows tax; the schedule component owns timezones; writes are idempotent), making whole error categories unrepresentable rather than detected. **Alerts fire on classes, never instances** — one broken tool opens a heal job, only class/provider/region failures page, and pages must stay flat as tools grow 10×. Support output is code: a defect class seen three times becomes an automation ticket, which is how $7.20/tool-month of support becomes $0.45.
+
+6. **The metric system is adversarial by design.** North star: **Net Living Accounts** — accounts with ≥1 tool receiving a *human, non-owner* session in the trailing 7 days (owner-only and automated traffic excluded; that exclusion closes the gaming vector). Published truth metric: **Day-90 Alive Rate**, cohort frozen at day 14 in a hash-chained manifest, deleted-after-activation counts dead, third-party attested, natural ceiling ~70–75% stated up front — against a category baseline of month-two abandonment. The trust metric is **Unattended Repair Rate on detectable classes**, with the semantically-invisible class excluded from the denominator and its estimated share published beside it. Involuntary-vs-voluntary tool death is instrumented from user one — the involuntary share *is* the measured size of the maintenance wedge.
+
+7. **We buy everything a vendor does better** — sandboxing, models, database, telemetry, payments, OAuth brokerage — and build only the four things that cannot be bought: the spec compiler, the permission compiler, the Data Gateway, and the health/repair engine. Cost intelligence is not a product; it is underwriting — the per-tool ledger (generation, changes, repair, support minutes) that makes a flat price chargeable and tells us when to invoke the re-tier rule.
 
 ---
 

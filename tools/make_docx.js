@@ -210,7 +210,7 @@ function buildTable(rows) {
     weights.push(Math.max(total / all.length, 4));
   }
   const sum = weights.reduce((a, b) => a + b, 0);
-  let widths = weights.map(w => Math.max(Math.round((w / sum) * USABLE), 620));
+  let widths = weights.map(w => Math.max(Math.round((w / sum) * USABLE), 1050));
   // normalise so widths sum exactly to USABLE
   let drift = USABLE - widths.reduce((a, b) => a + b, 0);
   let idx = widths.indexOf(Math.max(...widths));
