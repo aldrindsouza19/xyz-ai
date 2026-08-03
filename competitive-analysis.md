@@ -325,3 +325,21 @@ Adjacent: [Gumloop $50M Series B](https://mlq.ai/news/gumloop-raises-50m-for-ai-
 Channel: [India business messaging platforms 2026](https://www.openpr.com/news/4535326/india-s-leading-business-messaging-platforms-in-2026)
 
 **Confidence notes:** Funding, acquisition and product facts are high-confidence (primary press, company sources). ARR and user figures for private companies are medium-confidence — several derive from aggregators (getlatka, shipper.now) and should be treated as directional. Retention and traffic-decline figures come from industry analyses, not audited platform data; the *direction* is corroborated across independent sources, the precise magnitudes are not.
+
+
+---
+
+# ADDENDUM (2026-08-03) — The Operation Layer
+
+*From the market-signals research ([MARKET-SIGNALS.md](MARKET-SIGNALS.md)): the layer we occupy, previously absent from this analysis.*
+
+| Player | Position | Status | Note |
+|---|---|---|---|
+| **8090 Labs / Software Factory** | Enterprise build-and-operate; "we take the call" | $135M Series A (Salesforce Ventures, Jun 2026); Chamath full-time CEO; $20M+ claimed 2025 bookings | **Segment-disjoint control group**: accountability without fleet homogeneity → forced to $1M+ ACV. Down-market threat LOW as constituted; realistic vector is acquiring a low-end player |
+| **Autonoma** | Auto-maintained tests for vibe-coded apps | Pre-seed (SF) | Closest stated thesis to our wedge; heterogeneous-artifact, dev-facing |
+| **Autessa** | "Maintenance layer" for internal AI apps; month-six drift | Early | |
+| **Redwerk / Fora Soft** | Agencies productizing vibe-code rescue | Services | "Lovable App Bug Fixing," auth/payments/race-condition cleanups |
+| **Rescue-gig economy** | Upwork/Fiverr from $30 | — | Demand signal for the layer, not a competitor |
+| **Verification wave** | CodeRabbit ($60M B) · Antithesis ($105M A) · Braintrust ($80M B) · Greptile ($25M A) · Graphite | Funded fast | Adjacent, dev-facing — evidence capital is moving toward our end of the stack |
+
+**Tripwires:** Autonoma/Autessa institutional round · Lovable/Replit "we maintain it" language (Lovable Cloud and Replit deployments are hosting absorption *without* operational accountability — an accountability move by either is the trigger) · any 8090 SMB motion or low-end acquisition.
