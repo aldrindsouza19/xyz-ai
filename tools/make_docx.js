@@ -398,15 +398,10 @@ const compactHeader = [
   }),
 ];
 
-const tocPage = [
-  new Paragraph({
-    spacing: { after: 200 },
-    border: { bottom: { style: BorderStyle.SINGLE, size: 10, color: ACCENT2, space: 8 } },
-    children: [new TextRun({ text: 'Contents', font: HEAD_FONT, size: 32, bold: true, color: ACCENT })],
-  }),
-  new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-3' }),
-  new Paragraph({ children: [new PageBreak()] }),
-];
+// TOC omitted: LibreOffice renders Word TOC fields empty in headless PDF
+// conversion, and the compact plan doesn't need one. Re-add behind a flag if
+// the long-form doc returns.
+const tocPage = [];
 
 // ---------------------------------------------------------------- document
 const doc = new Document({
