@@ -72,8 +72,8 @@ facts:
     note: "Master plan says tools 5+; an earlier taper said 6+. 5+ is canonical."
 
   - id: price.allowance
-    value: "20 changes per tool per month; repairs free within a monthly repair-compute budget"
-    note: OPEN DECISION D2 — the repair side needs a monthly budget, not the current daily 3/24h breaker.
+    value: "RESOLVED 2026-08-02 (D2 = Option C): 20 changes/tool/month; repairs always free to the customer within a monthly per-tool repair-compute budget that degrades to HUMAN TRIAGE, never to a bill; written fix-vs-change boundary with worked examples and a default-to-repair tiebreak lives in policies/repair-change-boundary.md; marginal change cost measured on 10 concierge tools in Phase 0."
+    note: Replaces the old daily 3/24h breaker (daily breaker permitted ~90 loops/month).
     stale: ['unlimited repairs', 'Building is free\. Fixing is free\. Changing is free', 'Max 3 regenerations per tool per 24 h']
     propagates_to: [econ.cogs_constrained]
 
@@ -188,7 +188,7 @@ facts:
 
   # ---------- ARCHITECTURE ----------
   - id: arch.invariant
-    value: "No tool ever executes code outside the fleet-patchable component library"
+    value: "RESOLVED 2026-08-02 (D1 = Option B): No tool in the GUARANTEED fleet ever executes code outside the fleet-patchable component library. A separately-branded Workshop tier (open generation, no uptime warranty, no flat price, best-effort only) may exist as a graduation path and tail-catcher. The two tiers never share a brand promise, a price, or the fleet-patch pipeline; the Workshop is a satellite of the core, never the main product."
     stale: ['semi-open generation', 'escape hatch to M5', 'custom expression escape hatch', 'progressively open generation']
     note: >
       OPEN DECISION D1. The load-bearing wall. Tier-1 isolates run PLATFORM-AUTHORED

@@ -1,4 +1,11 @@
 # Open Decisions — Your Call, Not Mine
+
+> **STATUS UPDATE (2026-08-02): all four decisions are now made.**
+> - **D1 → Option B** (two product lines). The invariant governs the *guaranteed* fleet absolutely; a separately-branded **Workshop tier** (open generation, best-effort, no uptime warranty, no flat price) exists as the graduation path and tail-catcher. The strategic rationale — what we carry into the open tier and why it is a satellite, never a second front — is recorded in DECISION-LOG F1.
+> - **D2 → Option C** (both mechanisms). Monthly per-tool repair-compute budget degrading to human triage, never a bill, PLUS the written boundary: [policies/repair-change-boundary.md](policies/repair-change-boundary.md) — 20 worked examples, default-to-repair tiebreak, Phase 0 measurement obligation.
+> - **D3 → resolved earlier** (gates re-based to funding close).
+> - **D4 → resolved earlier** (economics recomputed at the $29 ladder).
+> The sections below are retained as the decision record.
 **After the adversarial verification pass, Aug 2026**
 
 Four things the verification surfaced that I deliberately did **not** decide, because they are strategy and pricing calls, not consistency fixes. Everything else from the audit is either already corrected or is mechanical cleanup listed in [consistency-audit.md](consistency-audit.md).

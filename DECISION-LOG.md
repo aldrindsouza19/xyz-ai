@@ -150,6 +150,24 @@ Raised by a reviewer, and it named a failure mode our experiment couldn't detect
 
 ---
 
+## F. Resolved founder decisions
+
+**F1 · D1 = Option B — and what we actually carry into the open tier (the user's question: "where's the edge when we go semi/open against Replit/Base44/Lovable?")**
+The Workshop tier is **not a second front against the build-anything players — it is a satellite of the constrained core**, and it must never be judged (or resourced) as a generation-quality competitor. What we carry that they cannot match:
+1. **The graduation funnel.** Their hardest problem is acquisition; ours arrives pre-acquired. Workshop users are constrained-core customers who outgrew a template — they graduate *inside* the account, with billing, identity, and trust already established. Lovable buys every user; ours walk upstairs.
+2. **Workspace gravity.** An open-tier app built with us starts with the customer's Customers/Staff/Suppliers entities, identity, roles, and connector auths already present. A Lovable app starts from an empty Supabase. The open tier generates code *on top of governed platform primitives* (auth, permissions, billing, connectors as a service) — the parts AI code fails at most (72% hardcoded secrets; both marquee breaches were access control).
+3. **The demand corpus.** By Workshop launch we hold structure signatures for every request we ever served or refused — the only empirical map of micro-business software demand in existence. Open generation scoped by that corpus builds the right thing more often than open generation scoped by a chat prompt.
+4. **The cost predictor + failure telemetry.** We can price open-tier work honestly (per-project estimate, not a credit trap) and ship best-effort monitoring ("we'll tell you when it breaks and what it'll cost to fix") — more than Lovable offers, honestly less than our core promise, priced accordingly.
+5. **The brand asymmetry.** "The company that keeps tools alive" selling a clearly-labeled workshop is credible; Replit selling "we promise nothing" is their default. Our tier separation is a feature; theirs is the product.
+**The discipline that keeps it from destroying the moat:** separate brand, separate price, no fleet-patch pipeline, no uptime language, and a hard resourcing rule — the Workshop never exceeds ~15% of engineering capacity, and if Workshop revenue ever exceeds core revenue, that is a strategy review trigger, not a success metric. If the Workshop becomes the product, we became Lovable with worse distribution — the exact outcome the invariant exists to prevent.
+→ OPEN-DECISIONS (status), canonical-facts `arch.invariant`, spec §2 R5 · **SETTLED**
+
+**F2 · D2 = Option C — the boundary is written, the budget is monthly.**
+[policies/repair-change-boundary.md](policies/repair-change-boundary.md): a repair restores what the tool already promised; a change makes it promise something new; evaluated against spec + audit log + creation transcript, never the customer's wording; default-to-repair tiebreak; 20 adversarial worked examples (W1–W20, including the transcript-outranks-spec case and the de-minimis case); monthly repair budget (12 attempts / $1.50, burst 3 per incident) degrading to human triage, never a bill; quarterly self-audit that binds us harder than the customer. Phase 0 measures marginal change cost on ten concierge tools and re-derives the "20" from observed p90 before billing launches.
+→ policies/, canonical-facts `price.allowance`, spec cost-intelligence section · **SETTLED**
+
+---
+
 ## Standing notes
 
 - ⚠️ **On B3:** the spec's own coverage forecast (62% clean) sits **below** its architecture-freeze gate (≥70%). As written, the plan expects to miss its own gate and doesn't say so. Not cosmetic — see OPEN-DECISIONS.
