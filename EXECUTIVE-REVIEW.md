@@ -109,4 +109,16 @@
 
 ---
 
-*Fix verification: every "done" above was applied registry-first per [CLAUDE.md](CLAUDE.md), and `tools/check_consistency.py --strict` passes clean as of this document's commit. A follow-up vetting pass (CTO + investor re-review of the fixes themselves) and the market-signal research (8090.ai / Chamath) are recorded separately in [MARKET-SIGNALS.md](MARKET-SIGNALS.md).*
+---
+
+## 6. Vetting pass — the fixes were themselves re-reviewed, and four were overclaimed
+
+A CTO + investor vetting pass re-verified every "Fix (done)" above against the operational files. **Adjudicated: 8 of 12 landed clean; 4 were PARTIAL — the corpus's named disease (narrative fixed, spec not) had recurred a third time, inside this very document.** What the vet caught, all since repaired and re-verified `--strict` clean:
+
+- **The spec's market chapter was a live fork:** the two-worlds, LTV/CAC, and path-to-$100M tables still ran on $19-flat / 60% GM under a banner declaring them "unchanged and binding," giving an external reader two answers on SAM, Y5 customers, the CAC ceiling, and the GTM rationale ("unaffordable" vs "viable-but-thin"). → All re-derived at the ladder at 65% loaded margin, superseded values marked.
+- **The one WRONG fact-check claim survived in the spec** (§6.15 still asserted Base44 had no Outlook connector, in bold) — shielded because the linter skipped any line naming a competitor. → Corrected to the packaging framing; **the linter itself was fixed** (competitor exemptions are now span-scoped, not line-scoped).
+- **Two guard regexes could never fire** (double-escaping made them structurally unmatchable) and the registry contradicted itself on the open-COGS number. → Patterns fixed; registry reconciled ($5.73–6.33 canonical); the linter now self-checks for unmatchable patterns and registry self-contradictions at startup.
+- **The Workshop sizing count existed only in master-plan prose** → now **V6** in the spec's validation program, with thresholds (≥15/100 with WTP ≥$99/mo → the design gate may open; <8/100 → the contingency closes and referral+export becomes permanent).
+- Sections §2.C, §2.D, §2.F and §2.J above originally said "done" for items that were master-plan-only; this addendum is the correction, and the per-item claims should be read together with it.
+
+*Every fix above is now verified landed in the operational documents; `tools/check_consistency.py --strict` passes clean with the upgraded linter. Market-signal research (8090.ai / Chamath): [MARKET-SIGNALS.md](MARKET-SIGNALS.md).*

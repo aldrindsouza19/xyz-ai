@@ -25,7 +25,7 @@ The *wedge* dies, not the company. The machinery is dual-use: the same telemetry
 → MASTER-PLAN §22 · **EVIDENCE (E0)**
 
 **A5 · Doesn't constrained generation mean we're betting against "build anything"?**
-We're betting it doesn't *reach this customer*. That market is solved, funded, and converging on free. The argument is cost and complexity: open generation COGS ~$7.35/tool-month vs ~$1.30–2.20 constrained — ~25% vs ~75% GM on a $29 product. **Base44's implied sub-30% standalone margin while charging metered is the public proof the open path doesn't clear.** Plus: at this end optionality is a tax, and the pattern (Photoshop→Instagram, HTML→Wix, Postgres→Airtable) says the constrained product is usually the bigger business. And as models improve, generation commoditizes — moving differentiation *to operation*.
+We're betting it doesn't *reach this customer*. That market is solved, funded, and converging on free. The argument is cost and complexity: open generation COGS $5.73–6.33/tool-month vs $1.77 constrained *(corrected 2026-08-03: registry `econ.cogs_open`)* — ~72–78% vs ~94% infra+inference GM at the ladder. **Base44's implied sub-30% standalone margin while charging metered is the public proof the open path doesn't clear.** Plus: at this end optionality is a tax, and the pattern (Photoshop→Instagram, HTML→Wix, Postgres→Airtable) says the constrained product is usually the bigger business. And as models improve, generation commoditizes — moving differentiation *to operation*.
 → MASTER-PLAN §5 · **SETTLED**
 
 **A6 · What if investors say models will get better at security, so the moat expires?**
@@ -45,7 +45,7 @@ The agency moved, it didn't disappear. Five genuinely hard agentic jobs remain: 
 → MASTER-PLAN §7–8 · **SETTLED**
 
 **B2 · How does the template/component framework guarantee coverage?**
-**Constrain structure, leave vocabulary free.** Vocabulary is an infinite long tail; structure is a power law with 12–30 heads. Glide needs 540 templates because four inventory templates are *one structure*. Four layers: 20 primitives → 34 components → 12 patterns → 40 blueprints ≈ **468 expressible structures**. Coverage derived from five weighted evidence streams (paid gig postings 2×, concierge intake 1.5×, galleries 1×, forums 0.5×).
+**Constrain structure, leave vocabulary free.** Vocabulary is an infinite long tail; structure is a power law with 12–30 heads. Glide needs 540 templates because four inventory templates are *one structure*. Four layers: 20 primitives → 34 components → 12 patterns → 40 blueprints — **78 structural compositions** *(corrected from a mode-multiplied 468: registry `count.structures`)*. Coverage derived from five weighted evidence streams (paid gig postings 2×, concierge intake 1.5×, galleries 1×, forums 0.5×).
 → product-technical-spec §2 · **SETTLED (design)** / **EVIDENCE (E1 coverage test)**
 
 **B3 · What is the 70% coverage gate and why is it a gate on the *architecture*?**
@@ -69,7 +69,7 @@ They didn't — "cross-tool" appeared *only* as threat F1. **We designed the wal
 → MASTER-PLAN §9, product-technical-spec §6.14 · **SETTLED (design)** / **EVIDENCE (E2 split-arm)**
 
 **B8 · What about connectors — Gmail, Outlook, calendars?**
-Was a real gap. Now P0 at launch: Gmail + **Microsoft 365/Outlook mail**, Google + **Outlook Calendar**, SMS, Stripe (Connect Standard — operator holds the relationship, we never touch funds), Sheets/CSV. **Base44 has no native Outlook/M365 connector** — and a large share of trades, clinics and professional services run Microsoft. Connectors are platform-authored components under the invariant: secrets never in a ToolSpec, egress allowlisted and proxy-enforced, OAuth brokered centrally. **Auth expiry (F4) is the single largest cause of silent tool death** — hence hourly liveness probing and one-tap re-auth in the chat thread.
+Was a real gap. Now P0 at launch: Gmail + **Microsoft 365/Outlook mail**, Google + **Outlook Calendar**, SMS, Stripe (Connect Standard — operator holds the relationship, we never touch funds), Sheets/CSV. **Base44's managed connectors (incl. Outlook/M365) are gated to its $50/mo plan; ours are included at $29** *(corrected 2026-08-03 — an earlier version claimed absence; that was wrong: registry `fact.base44_connectors`)* — and a large share of trades, clinics and professional services run Microsoft. Connectors are platform-authored components under the invariant: secrets never in a ToolSpec, egress allowlisted and proxy-enforced, OAuth brokered centrally. **Auth expiry (F4) is the single largest cause of silent tool death** — hence hourly liveness probing and one-tap re-auth in the chat thread.
 → MASTER-PLAN §11, product-technical-spec §6.15 · **SETTLED**
 
 **B9 · Is this local/small-scale, or production-ready scalable services?**
@@ -130,7 +130,7 @@ Half right, and the half that's right is a reason to prefer Segment A. A dry cle
 
 **D4 · Does the strategy change TAM/SAM/SOM?**
 Yes, dramatically. The $300–400B SMB-SaaS TAM is **retired** — it's a displacement number and we displace nobody. Rebuilt bottom-up in *revenue* terms: NA SAM ~$1.2B, global TAM ~$7B, SOM y5 ~$100M ARR. And the finding that matters more than the size: **LTV swings 9.4× on Day-90 Alive Rate alone.** Retention is the valuation.
-→ MASTER-PLAN §18–19 · **SETTLED (structure)** / **OPEN (recompute at the $29 ladder)**
+→ MASTER-PLAN §10 · **SETTLED — recomputed at the ladder 2026-08-03** (NA SAM ~$1.4B; ~140K customers for $100M ARR; registry `market.na_sam`, `market.som_y5`)
 
 **D5 · How do we prevent people spending all their time maintaining their custom tools?**
 Raised by a reviewer, and it named a failure mode our experiment couldn't detect: *"the tinkering cost more than it saved."* Distinct from breakage, from stopping needing it, and from coverage failure. Now **autopsy category (e)**, with its own gate: **(e) > 25% → the enemy is fiddling, not breakage**, and the roadmap prioritises *fewer decisions* over *faster repair*. Current answer: constrained composition means less to fiddle *with*, the change allowance is deliberate friction, and the target user doesn't *want* to tinker. Note the reviewer's observation was about **engineers** building internal tooling — the population most likely to tinker and least like our user, which is why E0 now splits the sample.

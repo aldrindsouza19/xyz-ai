@@ -43,10 +43,10 @@ Every strategic edge collapses into this decision:
 
 | Edge | Enabled by "tools are data" |
 |---|---|
-| E1 Uptime as product | Fleet-wide recompile of every spec in CI catches breakage before users see it. Repairs apply to cohorts, not individuals. |
-| E2 Constrained generation as trust | The model has no syntax in which to write an auth check, a SQL string, or a secret. Whole vulnerability classes are unreachable. |
+| Maintenance-as-product | Fleet-wide recompile of every spec in CI catches breakage before users see it. Repairs apply to cohorts, not individuals. |
+| Constrained generation as trust | The model has no syntax in which to write an auth check, a SQL string, or a secret. Whole vulnerability classes are unreachable. |
 | Flat price per living tool | Runtime is near-parity across architectures ($0.03–0.63 scale-to-zero vs our $0.12); the flat price is carried by the LLM line (5×) and patch topology O(classes) vs O(customers), not by runtime. |
-| E4 Multi-user from birth | Permissions compile to Postgres RLS beneath the tool. Generation cannot bypass what it never writes. |
+| Multi-user from birth | Permissions compile to Postgres RLS beneath the tool. Generation cannot bypass what it never writes. |
 
 If we ever ship per-tool codegen, we become Lovable with worse distribution. This is the load-bearing wall.
 
@@ -347,7 +347,7 @@ They are built for *few large* workloads — a coding agent session, a data job 
 
 | Model | Cost per idle tool-month | Notes |
 |---|---|---|
-| Always-on 0.125 vCPU microVM @ $0.0504/vCPU-hr | **~$4.53** | Fatal against a $9 price point |
+| Always-on 0.125 vCPU microVM @ $0.0504/vCPU-hr | **~$4.53** | Fatal against a sub-$30 price ladder |
 | Scale-to-zero microVM, 20 activations/day × 30 s billed | ~$0.63 + snapshot storage ~$0.10–0.30 | Plus 150 ms–2 s cold start on every first touch of the day |
 | **Shared spec-interpreter runtime (recommended)** | **~$0.12** | Rows + amortized shared compute |
 
@@ -410,7 +410,7 @@ Open codegen has no such table. Its failure space is "any bug in any program," w
 | 2 | Reroute to healthy runtime instance / drain node | 30 s–2 min | — |
 | 3 | **Spec rollback** to last known-good version | 2–5 min | Additive-only schema delta |
 | 4 | Component version pin/rollback for the affected cohort | 5–15 min | Ring metadata |
-| 5 | Targeted fragment regeneration (LLM), gated by the conformance suite | 15–60 min | Intent provenance; circuit breaker (max 3/tool/24h) |
+| 5 | Targeted fragment regeneration (LLM), gated by the conformance suite | 15–60 min | Intent provenance; budget-capped (monthly repair budget, burst 3 per incident — policy §5) |
 | 6 | Human on-call | SLO breach | Runbook per taxonomy code |
 
 **Rollback semantics with data in flight.** Spec versions are immutable and carry a schema epoch. The compiler enforces that field removal is never destructive — fields are soft-deprecated and their jsonb keys retained 30 days. Therefore rollback to vN-1 is always safe: rows written under vN keep extra keys, and vN-1 ignores unknown keys. Genuinely destructive changes require explicit owner confirmation, take a snapshot first, and are marked non-rollbackable. All mutations pass through an idempotency-keyed outbox before apply, so no write is lost across a rollback boundary.
@@ -645,7 +645,7 @@ Templates alone: N templates → N problems. Free-form components alone: combina
 | **IO (10)** | Notify (WhatsApp/SMS/email), Digest, PublicIntakeLink, FileStore, Export (CSV/PDF), PaymentRequest (Stripe), Import (CSV), PhotoCapture, CalendarSync, SheetsSync |
 | **Governance (always-on, not composable)** | Roles (Owner/Manager/Member/Viewer), RowOwnership, AuditLog, Retention, RateLimit |
 
-Governance components are **beneath** the generated manifest and cannot be selected, configured, or bypassed by the generator. This is the literal implementation of "the AI decides WHAT your tool does, never HOW your data is protected" (Edge 2), and it is the implementation of Edge 4 (multi-user from birth).
+Governance components are **beneath** the generated manifest and cannot be selected, configured, or bypassed by the generator. This is the literal implementation of "the AI decides WHAT your tool does, never HOW your data is protected", and of multi-user-from-birth.
 
 **L2 patterns (v1 = 12):**
 
@@ -751,7 +751,7 @@ Rule: **never a dead end, never a bare "no," always an offer plus a date.** Prod
 | **R4 Queued component + date** | Uncovered, clustered with ≥5 other requests | "Card payments inside tools go live **October 14th**. I've put you on the list and I'll message you the day it's ready. Until then, want me to build the rest?" |
 | **R5 Honest refusal + redirect** | Structurally inexpressible (§8) | "I'm not the right fit for this one — that's a build, not a tool. I'll export everything you've made (your data and the tool's definition, free) and Lovable or Replit will get you further. If you ever need something small for you and your team, I'm here." *(D1: referral + export is the operative graduation path; a Workshop tier is a gated contingency and appears in no customer copy until its opening gate passes.)* |
 
-**R4 is only allowed to state a date the roadmap has actually committed.** A fake date is worse than a refusal — it converts a churn event into a trust event with a delayed detonation. **R5 is a KPI, not a failure.** Target refusal rate 8–15%. A refusal rate near zero means we are shipping tools we cannot keep alive, which directly attacks Day-90 alive rate — the north star.
+**R4 is only allowed to state a date the roadmap has actually committed.** A fake date is worse than a refusal — it converts a churn event into a trust event with a delayed detonation. **R5 is a KPI, not a failure.** Refusal-rate bands are derived per phase from the coverage model (registry `kpi.refusal`), never set by feel. A refusal rate near zero means we are shipping tools we cannot keep alive, which directly attacks Day-90 alive rate — the north star.
 
 ---
 
@@ -761,7 +761,7 @@ The component library is the company's manufacturing line. It gets a formal life
 
 **Lifecycle:** `Proposed → Specced → Built → Security Review (GATE) → Rings (internal → 1% for 72h → 10% → 50% → GA, auto-halt on cross-tenant anomaly) → Deprecated → Removed`
 
-**Security review gate** (Edge 2 is only true if this gate is real). A component does not pass without: written threat model; authz test suite proving RowOwnership and Roles are enforced on every read/write path; zero dynamic code evaluation; secrets only via platform vault (never in manifest, never in generated config); SBOM + dependency CVE scan; documented rate limits and quota behavior; documented data retention and deletion path. Reviewer is not the author. Given the published evidence — 45–65% of vibe-coded apps carrying vulnerabilities (Veracode; OX; Escape.tech), ~45% with hardcoded secrets (ShipSafe) — this gate is the difference between our claim and Moltbook.
+**Security review gate** (constrained-generation-as-trust is only true if this gate is real). A component does not pass without: written threat model; authz test suite proving RowOwnership and Roles are enforced on every read/write path; zero dynamic code evaluation; secrets only via platform vault (never in manifest, never in generated config); SBOM + dependency CVE scan; documented rate limits and quota behavior; documented data retention and deletion path. Reviewer is not the author. Given the published evidence — 45–65% of vibe-coded apps carrying vulnerabilities (Veracode; OX; Escape.tech), ~45% with hardcoded secrets (ShipSafe) — this gate is the difference between our claim and Moltbook.
 
 **Versioning — the critical policy.** The stored artifact for a user's tool is a **declarative manifest** (`component@major`, config, schema, roles), never generated source. This makes "patch one component, fix every customer" a deployment property rather than a migration project — the thing Lovable structurally cannot do because every user owns a snowflake codebase.
 
@@ -1282,7 +1282,7 @@ Us     Done. New entries will ask who paid.
 
 Baseline to beat: month-two abandonment is the category norm; the implied competitor D90AR on non-technical cohorts is **10–15%**. That is the number we are attacking.
 
-| Metric | Month 6 (Feb 27) | Month 12 (Aug 27) | Month 24 (Aug 28) | Justification |
+| Metric | M6 (T+6) | M12 (T+12) | M24 (T+24) | Justification |
 |---|---|---|---|---|
 | D90AR | 45% | 55% | 65% | 3–4x category baseline at M6 is achievable only because early cohorts are concierge-supported; the M24 number must survive automation. |
 | **Net Living Accounts** | **380** | **5,700** | **26,000** | The declared north star. Derived from the tool line below at ~2.1 tools/owner. |
@@ -1292,7 +1292,7 @@ Baseline to beat: month-two abandonment is the category norm; the implied compet
 | Auto-Heal Rate | 40% | 70% | 85% | Precondition for flat pages at 100K tools. |
 | Share Rate (2+ users, d30) | 30% | 45% | 55% | E4 is also the growth loop; below 30% there is no zero-CAC engine. |
 | Third-Tool Rate (90d) | 22% | 32% | 40% | ≥30% is the habit gate. |
-| CM/LT @ $19 price | −$4.10 | +$6.40 (34%) | +$13.10 (69%) | Must clear the AI-native 50–60% band, because our whole claim is that constrained generation costs less. |
+| CM/LT at the blended ladder (≈$22.85) | −$1.35 | +$9.90 (43%) | +$16.60 (73%) | Must clear the AI-native 50–60% band, because our whole claim is that constrained generation costs less. |
 | Human touches / living tool-month | 0.80 | 0.25 | 0.05 | See §5. |
 | Unattended Repair Rate (detectable classes) | 35% | 65% | 85% | The operational promise, quantified — on the honest denominator. |
 | Cross-tenant incidents | 0 | 0 | 0 | Non-negotiable. |
@@ -1314,9 +1314,10 @@ Watch these long before the 90-day third-tool gate resolves:
 | # | Question | Design | n / duration | Instrumentation | Gate (date) | If pass | If fail |
 |---|---|---|---|---|---|---|---|
 | **V1** | Does the third tool happen? | Concierge cohort, beachhead A+B only, recruited via local operator channels. Wizard-of-Oz build permitted; the *experience* is the treatment, not the tech. **The cohort pays the real price ladder via manual invoicing — unpaid pilots inflate every retention number.** | 120 recruited → ≥100 activated owners, 90-day window | Full event log from day 1; weekly qualitative call with 15 owners | **≥30% build a 3rd tool by T+7 months** | Fund subscription GTM, land-and-expand | If <15% **and** D90AR <45% → kill (§6). If <30% but D90AR >55% → **mandatory model change**: per-tool utility pricing, acquisition-dominant GTM, no expansion assumptions in the plan |
-| **V2** | Does constrained generation cover ≥70% of intents? | Two-stage. (a) Corpus: 500 verbatim intents harvested from concierge sessions, paid panel of 60 operators, and public forums; two independent coders classify against a draft component library, κ≥0.75 required. (b) Live: measured escalation rate in production. | Corpus by Oct 15 2026; live over ≥1,500 tools | Every generation logs: components used, escalations, manual interventions | **Corpus ≥70% covered — single gate, strict definition (T+3 mo); live Coverage ≥70% (T+8 mo)** | Build the library; sell constraint as trust | 55–70%: narrow the beachhead to the covered verticals and re-run. <55%: constrained thesis dead → kill/pivot |
+| **V2** | Does constrained generation cover ≥70% of intents? | Two-stage. (a) Corpus: 500 verbatim intents harvested from concierge sessions, paid panel of 60 operators, and public forums; two independent coders classify against a draft component library, κ≥0.75 required. (b) Live: measured escalation rate in production. | Corpus by T+2.5 mo; live over ≥1,500 tools | Every generation logs: components used, escalations, manual interventions | **Corpus ≥70% covered — single gate, strict definition (T+3 mo); live Coverage ≥70% (T+8 mo)** | Build the library; sell constraint as trust | 55–70%: narrow the beachhead to the covered verticals and re-run. <55%: constrained thesis dead → kill/pivot |
 | **V3** | Can self-healing carry ≥80% of failure classes? | Build failure taxonomy from live ops (60 days), then continuous chaos injection across every class + measurement on organic incidents. | ≥2,000 living tools, 60-day measurement window | Per-incident: class, detection source, resolution path, human minutes, user-visible? | **≥80% of incidents (frequency-weighted) resolved with zero human touch and zero user-visible error, by T+11 mo** | Publish the SLA; open Phase 3 | 55–80%: freeze feature work, one quarter on heal coverage only. <55% by T+14 mo → kill |
 | **V4** | Does flat pricing survive the cost tail? | Shadow billing from day 1 — every tool carries a full ledger (generation tokens, edit tokens, runtime seconds, storage, messaging, support minutes) even while pricing is manual. | ≥1,500 living tools, 3 consecutive months | Per-tool cost ledger, reconciled monthly to vendor invoices ±3% | **p95 fully-loaded monthly cost ≤45% of price; p99 ≤100% of price; top decile ≤30% of total cost — by T+8 mo** | Ship flat pricing publicly | Tail breach → add a fair-use ceiling *on rebuild frequency, not on usage* (never charge for our own model's retries — that is the whole differentiator), or reprice by tool class |
+| **V6** | Is there real Workshop demand (D1 gate condition e)? | Instrument every R5 refusal from day 1: structure signature, stated willingness-to-pay (asked in-flow: "if we *could* build this as a best-effort project, what would it be worth monthly?"), and post-refusal outcome (stayed / churned / went to competitor, checked at day 30/90). | Full Phase-0 cohort (≥100 activated owners) | R5 log + WTP field + outcome tracker | **Report at T+7 mo: R5-with-WTP per 100 activated owners, and core-account retention of refused-then-referred vs refused-only** | Count ≥15/100 with WTP ≥$99/mo → the Workshop design gate MAY open (4 other conditions still required) | Count <8/100 → Workshop contingency closes; referral+export becomes permanent policy |
 | **V5** | Is chat a real acquisition channel? | Three arms: (1) paid social → WhatsApp deep link; (2) in-tool invite loop; (3) one distribution partner (POS, accounting, or franchise/association). Measure separately. | 8 weeks per arm, ≥300 activations/arm | Attribution to first message; CAC by arm; invite→activation K | **CAC payback ≤9 months on ≥1 arm, by T+9 mo** (invite K reported as a diagnostic, not a gate) | Fund the winning arm hard | K<0.2 → E4 growth loop is broken, re-architect sharing UX. No arm under 18-month payback at ≥5K tools by T+11 mo → kill |
 
 ---
@@ -1328,7 +1329,7 @@ Distribution and maintenance move to the front. Creation surface widens last.
 ### Phase 0 — **Concierge Uptime** (T+0 → T+5)
 - **Goal:** prove people will hand a real business process to a tool they did not build, and that it survives 90 days.
 - **Ships:** chat number (SMS/web) + web PWA; human-in-the-loop build against a thin (12–18 component) library; real auth, real per-tool data isolation (schema-per-tool on pooled Postgres), real permissions; full telemetry and shadow cost ledger; manual health watch with proactive in-thread notification.
-- **Exit criteria:** ≥100 activated owners; D90AR (first cohorts, measured Nov–Dec) ≥45%; V1 and V2-corpus resolved; intent corpus of 500 complete.
+- **Exit criteria:** ≥100 activated owners; D90AR (first cohorts, measured T+4→T+5) ≥45%; V1 and V2-corpus resolved; intent corpus of 500 complete.
 - **Explicitly NOT built:** self-service generation, automated billing, sandbox infrastructure of our own (rent E2B/Cloudflare), cost-observability tooling (rent it), any developer-facing surface, iOS/Android apps.
 - **Risk:** concierge success masks that the automated version cannot reproduce it. Mitigation: every manual intervention is logged as a future automation ticket with an estimated automation cost.
 
@@ -1397,7 +1398,7 @@ Page count must be **flat in tool count**. If it is not, constrained generation 
 
 **Human escalation budget and support cost curve** (loaded cost $45/hr; average touch 12 min ≈ $9):
 
-| Milestone | Touches / living tool-month | Support cost / tool-month | % of $19 price |
+| Milestone | Touches / living tool-month | Support cost / tool-month | % of blended price (≈$22.85) |
 |---|---|---|---|
 | Month 6 | 0.80 | $7.20 | 38% |
 | Month 12 | 0.25 | $2.25 | 12% |
@@ -1435,7 +1436,7 @@ Page count must be **flat in tool count**. If it is not, constrained generation 
 
 # 5. The Market Model Behind Pricing
 
-> **DECISION UPDATE (post-review; the superseded derivation is retained for the record):** the derivation below recommended **$19/tool/month flat**. The adversarial review moved the offer to **$29 first tool / $19 additional / $12 at 5+ with a 20-change monthly allowance** (repairs always free), annual billing default, plus an underwriting rule. Rationale: the correct comparable for a maintained, warranted tool is not a $16 builder subscription but the $75–150/month a small business pays for a managed WordPress care plan; and an unlimited free-change promise is an unpriced warranty. The sizing arithmetic below (pool, attach, tools/customer, the two worlds, the LTV-vs-D90AR table) is unchanged and binding — realized blended price rises ~20–30%, which lifts SAM/SOM proportionally.
+> **DECISION UPDATE (post-review; the superseded derivation is retained for the record):** the derivation below recommended **$19/tool/month flat**. The adversarial review moved the offer to **$29 first tool / $19 additional / $12 at 5+ with a 20-change monthly allowance** (repairs always free), annual billing default, plus an underwriting rule. Rationale: the correct comparable for a maintained, warranted tool is not a $16 builder subscription but the $75–150/month a small business pays for a managed WordPress care plan; and an unlimited free-change promise is an unpriced warranty. The pool/attach/tools structure below remains the model; **every dollar figure computed at $19 flat or 60% GM is SUPERSEDED and re-derived at the ladder here and in MASTER-PLAN §10** (blended realized price +20.2%: $49.40 → $59.40/customer-month; LTV at 65% *loaded* margin). Where a table below is retained for the record, the current number is stated beside it.
 
 
 ## 1. Audit of the Original Sizing: What Survives, What Doesn't
@@ -1475,13 +1476,13 @@ Note this is *half* the raw 39M universe and roughly double the old "8–12M ser
 | NA qualifying pool | 20.0M | **20.0M** | 20.0M | Above |
 | Category attach at maturity | 5% | **10%** | 18% | ASSUMPTION anchored on JPMCI 17.7% measured AI-vendor payment rate; our category is a fraction of all AI spend |
 | Tools per paying customer | 1.8 | **2.6** | 4.0 | ASSUMPTION; Glide's ladder (1 app / 3 apps / unlimited) implies most no-code customers sit at 1–3 apps |
-| Price per living tool/month | $15 | **$19** | $29 | Derived in §5 |
-| **NA SAM (annual revenue)** | **$324M** | **$1.19B** | **$5.01B** | 20.0M × attach × tools × price × 12 |
-| **Our SOM (yr 5)** | 45K cust → **$14.6M** | 169K cust → **$100.2M** | 500K cust → **$696M** | 4.5% / 8.4% / 13.9% share of SAM |
+| Price per living tool/month (blended, at the $29/$19/$12 ladder) | $18 | **$22.85** | $29+ | Registry `price.ladder`; superseded flat-$19 column retained for the record below |
+| **NA SAM (annual revenue)** | **$389M** | **$1.4B** | **$5.0B+** | 20.0M × attach × tools × blended price × 12 (Superseded text, retained for the record: $324M / $1.19B / $5.01B at $19 flat) |
+| **Our SOM (yr 5)** | 45K cust → **$17.5M** | **~140K cust → $100M** | 500K cust → **$835M** | share of SAM at the ladder (Superseded text, retained for the record: 169K customers for $100M at $19 flat) |
 
-**Global TAM.** Extend to formal SMEs with digital payment rails and a supported channel: ~120M globally (ASSUMPTION, range 90–160M; of ~420M SMEs worldwide). At 10% attach, 2.5 tools, $19: **$6.8B**. Range across the case spread: **$2.5B – $23B**.
+**Global TAM.** Extend to formal SMEs with digital payment rails and a supported channel: ~120M globally (ASSUMPTION, range 90–160M; of ~420M SMEs worldwide). At 10% attach, 2.5 tools, blended $22.85: **~$8.2B**. Range across the case spread: **$3B – $27B**. (Superseded text, retained for the record: $6.8B at $19.)
 
-**This is the honest headline: the global revenue TAM is ~$7B, not $300–400B.** That is roughly 2% of the old number and it is the number that will survive diligence.
+**This is the honest headline: the global revenue TAM is ~$8B, not $300–400B.** That is roughly 2% of the old number and it is the number that will survive diligence.
 
 ---
 
@@ -1514,7 +1515,7 @@ Note this is *half* the raw 39M universe and roughly double the old "8–12M ser
 | WTP evidence | Already pays $49/mo (Jobber Core) to $59/mo (Housecall Pro Basic) entry; $329–468/mo fully loaded for a 6-person team (SOURCE: 2026 pricing comparisons) | Solopreneur stacks documented at $9–50/mo total fixed cost; consolidating 5–15 subs; all-in-one tools price at $19/mo (Plutio) | Church/nonprofit admin software routinely $20–100/mo; budget exists but is approval-gated |
 | Tools per customer | **3.2** | **2.0** | **3.0** |
 | Retention | Highest — load-bearing daily ops + multi-user switching cost | Lowest — the *business* churns; nonemployer firm mortality is high; no colleagues create lock-in | Very high — institutional, survives the individual admin |
-| Revenue/customer/yr @ $19 | **$730** | **$456** | **$684** |
+| Revenue/customer/yr at the ladder | **$878** | **$548** | **$822** | (Superseded text, retained for the record: $730/$456/$684 at $19) |
 | Est. CAC | $250–400 (offline, trade-specific, hard to reach) | $80–200 (already online, searches for tools) | $100–250 via association/network partnerships |
 | **Revenue per unit of GTM effort (yr-1 rev ÷ CAC)** | **1.8–2.9x** | **2.3–5.7x** | **2.7–6.8x** |
 
@@ -1532,28 +1533,28 @@ Note this is *half* the raw 39M universe and roughly double the old "8–12M ser
 
 **(b) Cost floor.** Per living tool, per month (ASSUMPTION, ranges shown):
 
-| Line | Efficient (constrained generation) | Heavy (open generation) |
+*(This table is rendered from registry `econ.cogs_decomposition` and `econ.cogs_open_detail` — the canonical build. An earlier draft's $2.20/$7.35 table is superseded and retained only in git history.)*
+
+| Line | Constrained assembly | Open generation |
 |---|---|---|
-| Sandbox/runtime (E2B/Daytona/Cloudflare ~$0.0504/vCPU-hr, SOURCE) | $0.50 | $1.50 |
-| Managed Postgres share | $0.50 | $1.50 |
-| Storage / CDN / monitoring / health checks | $0.20 | $0.60 |
-| Messaging (WhatsApp utility templates; service-window replies free since Nov 2024, SOURCE) | $0.05 | $0.15 |
-| **LLM inference for changes + self-healing** | **$0.60** | **$3.00** |
-| Amortized initial generation + human support exceptions | $0.35 | $0.60 |
-| **Total COGS** | **~$2.20** | **~$7.35** |
+| Generation, amortized incl. failed retries | $0.35 | $0.60 |
+| **LLM for changes + repair loops** | **$0.60** | **$3.00** |
+| Runtime | $0.12 (shared interpreter) | $0.03–0.63 (scale-to-zero — near-parity) |
+| Database / storage / monitoring | $0.70 | $2.10 |
+| **Total (infra + inference)** | **$1.77** | **$5.73–6.33** ($10.23 if always-on containers) |
 
-At $19: gross margin **88% efficient / 61% heavy**. At $15 with heavy generation: **51%** — right at the AI-native floor (ICONIQ avg 52%, Bessemer 50–60%).
+At the blended ladder price (≈$22.85/tool): **~92% constrained vs ~72–75% open, on infrastructure and inference**; the binding gate is *fully-loaded* median GM ≥65% (E3), where human support ($7.20 → $0.45/tool-month as fleet patching bends the curve) is the swing.
 
-**This quantifies E2.** Constrained generation is not only a trust story — it moves the LLM line from $3.00 to $0.60, which is the difference between 61% and 88% gross margin on the marginal tool. It is the *precondition* for flat pricing being solvent.
+**This quantifies the constrained-generation bet.** It moves the LLM line from $3.00 to $0.60 and bounds the failure taxonomy — the *precondition* for flat pricing being solvent. Runtime is deliberately not claimed: it is near-parity across architectures, and the durable advantage is patch topology, O(defect classes) vs O(customers).
 
 **(c) Competitive anchoring.** Base44 $16 / $40 / $80. Lovable & Replit ~$25 entry. **Glide charges $19/month for one published app** — the closest structural analog in existence, and it validates both the per-unit mental model and the number.
 
 ### Recommendation — SUPERSEDED (retained for the record): the review moved the offer to **$29 first / $19 additional / $12 from the fifth** with the 20-change allowance; the original $19-flat derivation below is historical context only.
 
 **Packaging:**
-- **Per-tool mental model, bundled invoice.** SUPERSEDED BY MASTER PLAN v3 §8. The original copy here — *"Each tool you keep costs $19/month. Building is free. Fixing is free. Changing is free."* — is verbatim the sentence the investor panel named the weakest part of the entire plan. Current offer: **$29 first tool / $19 additional / $12 at tools 5+, with a 20-change monthly allowance; repairs free within a monthly repair-compute budget.** Billed as one line: *"3 tools — $67/month."*
+- **Per-tool mental model, bundled invoice.** SUPERSEDED BY MASTER-PLAN.md §9. The original copy here — *"Each tool you keep costs $19/month. Building is free. Fixing is free. Changing is free."* — is verbatim the sentence the investor panel named the weakest part of the entire plan. Current offer: **$29 first tool / $19 additional / $12 at tools 5+, with a 20-change monthly allowance; repairs free within a monthly repair-compute budget.** Billed as one line: *"3 tools — $67/month."*
 - **People are free. Tools are paid.** Unlimited viewers/members at ~$0.10–0.30/mo incremental cost. This is the cheapest possible differentiator against per-seat SaaS and it directly powers the E4 growth loop.
-- **30-day free first tool, not free-forever.** Free-forever math fails: $2.20/mo × 14 months = $31 subsidy per free tool; at 15% conversion that is a $205 effective CAC against a $140 CAC ceiling (§7). Cap the giveaway at time, not capability.
+- **30-day free first tool, not free-forever.** Free-forever math fails: $1.77/mo × 14 months ≈ $25 subsidy per free tool; at 15% conversion that is a ~$165 effective CAC against the $67–98 pre-month-24 ceiling (§7). Cap the giveaway at time, not capability.
 - **Volume taper (SUPERSEDED, retained for the record):** the shipped ladder is $29 / $19 / $12-from-the-fifth; blended ≈ $22.85/tool at 2.6 tools. The taper principle (protect World-1 expansion without credit complexity) survives; the old numbers do not.
 
 ---
@@ -1563,12 +1564,13 @@ At $19: gross margin **88% efficient / 61% heavy**. At $15 with heavy generation
 | | **World 1 — Platform** (≥30% build a 3rd tool) | **World 2 — Utility** (2–3 tools forever) |
 |---|---|---|
 | Tools per customer (time-weighted) | 3.0 | 2.1 |
-| Revenue/customer/yr @ $19 | $684 | $479 |
-| NA SAM | **$1.37B** | **$958M** |
-| Global TAM | ~$8.2B | ~$5.7B |
-| LTV @ D=0.70, 60% GM | **$485** | **$339** |
-| Max CAC at 3:1 | $162 | $113 |
-| **Customers needed for $100M ARR** | **146,000** | **209,000** |
+| Revenue/customer/yr at the ladder (blended ≈$22.85/tool) | **$822** | **$576** |
+| NA SAM | **$1.6B** | **$1.15B** |
+| Global TAM | ~$9.9B | ~$6.9B |
+| LTV @ D=0.70, **65% loaded GM** | **$632** | **$443** |
+| Max CAC at 3:1 | **$211** | **$148** |
+| **Customers needed for $100M ARR** | **~122,000** | **~174,000** |
+| *(Superseded text, retained for the record: at $19 flat / 60% GM these were $684/$479 · $1.37B/$958M · $485/$339 · $162/$113 · 146K/209K)* | | |
 | NDR | 105–120% | 85–95% |
 | Growth mechanics | New logos + expansion | **New logos only, forever** |
 | Likely valuation multiple | 8–12x ARR | 4–6x ARR |
@@ -1589,20 +1591,22 @@ Note the SAM difference between worlds is only 30%. **The world you are in chang
 
 **Months-alive model.** Let D = Day-90 Alive Rate. Monthly survival for months 1–3: s = D^(1/3). Months 4+: hazard halves (retention curves flatten). Expected months alive = Σ survival.
 
-| Day-90 Alive Rate | Monthly churn (mo 1–3) | **Expected months alive** | LTV (2.6 tools × $19 × 60% GM = $29.64/mo GP) | **Max CAC @ 3:1** | Payback | Implied annual logo churn |
+| Day-90 Alive Rate | Monthly churn (mo 1–3) | **Expected months alive** | LTV (blended $59.40/customer-month × **65% loaded GM** = $38.61/mo GP) | **Max CAC @ 3:1** | Payback | Implied annual logo churn |
 |---|---|---|---|---|---|---|
-| 0.35 *(category baseline)* | 29.5% | 3.6 | **$107** | $36 | 1.2 mo | 88% |
-| 0.45 | 23.4% | 5.2 | **$154** | $51 | 1.7 mo | 84% |
-| 0.55 | 18.1% | 7.6 | **$225** | $75 | 2.5 mo | 77% |
-| **0.70 (base plan)** | 11.2% | **14.2** | **$420** | **$140** | 4.7 mo | 58% |
-| 0.85 (best case) | 5.3% | 34.1 | **$1,011** | $337 | 11.4 mo | 33% |
+| 0.35 *(category baseline)* | 29.5% | 3.6 | **$139** | $46 | 1.2 mo | 88% |
+| 0.45 | 23.4% | 5.2 | **$201** | **$67** | 1.7 mo | 84% |
+| 0.55 | 18.1% | 7.6 | **$293** | **$98** | 2.5 mo | 77% |
+| **0.70 (steady-state target)** | 11.2% | **14.2** | **$548** | **$183** | 4.7 mo | 58% |
+| 0.85 (best case) | 5.3% | 34.1 | **$1,317** | $439 | 11.4 mo | 33% |
+
+*(Superseded text, retained for the record: the $19-flat/60%-GM table gave $107→$1,011 with a $140 base-plan ceiling.)*
 
 **The spread from D=0.35 to D=0.85 is a 9.4x swing in LTV on identical pricing.** This is the single most important table in the deck: it proves maintenance-as-product is not a positioning choice, it is the valuation.
 
 **CAC reality check:**
 - Paid web for SMB self-serve: **$200–500 median CAC**; PLG target $150–250; blended benchmark ~$273 (organic $205 / paid $341). **SOURCE.**
 - Chat-channel organic: each tool shared with 2–4 coworkers; if 5% of exposed viewers become owners, k ≈ 0.13–0.20, cutting blended CAC by 12–17%.
-- **Verdict: paid acquisition is unaffordable below D=0.70.** At D=0.55 the ceiling is $75 against a $200–500 market rate. Until Day-90 Alive Rate is proven above ~65%, go-to-market must be **distribution partnerships, community, and the share loop — not paid.** This is the same conclusion the Base44/Wix lesson forces, arriving independently from the unit economics.
+- **Verdict (per registry `econ.max_cac`): at steady-state retention (D=0.70) paid is viable but thin — a $183–219 ceiling against a $200–500 market rate.** At the retention the plan actually projects before month 24 (D=0.45–0.65) the ceiling is **$67–98**, which is unaffordable — so for the entire funded period go-to-market must be **distribution partnerships, community, and the share loop — not paid**. Same conclusion the Base44/Wix lesson forces, arriving independently from the unit economics.
 
 ---
 
@@ -1610,11 +1614,13 @@ Note the SAM difference between worlds is only 30%. **The world you are in chang
 
 | | Paying customers | Tools/cust | Price | **ARR** | YoY | Required Day-90 Alive | Gross adds needed | S&M @ CAC |
 |---|---|---|---|---|---|---|---|---|
-| **Y1** | 4,000 | 2.0 | $19 | **$1.8M** | — | ≥0.45 | 4,000 | $0.4M @ $100 |
-| **Y2** | 22,000 | 2.2 | $19 | **$11.0M** | 6.0x | ≥0.55 | 25,400 | $2.5M @ $100 |
-| **Y3** | 65,000 | 2.4 | $19 | **$35.6M** | 3.2x | ≥0.65 | 60,000 | $7.2M @ $120 |
-| **Y4** | 120,000 | 2.5 | $19 | **$68.4M** | 1.9x | ≥0.70 | 92,900 | $13.0M @ $140 |
-| **Y5** | 169,000 | 2.6 | $19 | **$100.2M** | 1.5x | ≥0.70 | 118,960 | $16.7M @ $140 |
+| **Y1** | 4,000 | 2.0 | ladder (blended ≈$24.00) | **$2.3M** | — | ≥0.45 | 4,000 | $0.4M @ $100 |
+| **Y2** | 22,000 | 2.2 | ladder (≈$23.50) | **$13.6M** | 5.9x | ≥0.55 | 25,400 | $2.5M @ $100 |
+| **Y3** | 60,000 | 2.4 | ladder (≈$23.20) | **$40.1M** | 2.9x | ≥0.65 | 55,000 | $6.6M @ $120 |
+| **Y4** | 105,000 | 2.5 | ladder (≈$23.00) | **$72.5M** | 1.8x | ≥0.70 | 80,000 | $12.0M @ $150 |
+| **Y5** | **~140,000** | 2.6 | ladder (≈$22.85) | **$100.4M** | 1.4x | ≥0.70 | 97,000 | $15.5M @ $160 |
+
+*(Superseded text, retained for the record: the $19-flat path required 169K customers at Y5.)*
 
 Y5 S&M = 20% of average-year revenue. Feasible but tight; at D=0.85 gross adds fall to ~79,000 and S&M to $11M.
 
@@ -1690,7 +1696,7 @@ Internal principal ID as primary key; phone/channel as entry point. Step-up veri
 
 ## 6.9 The "no" experience (Phase 0)
 
-At month 6 coverage targets, ~4 in 10 requests are refused or degraded at peak intent. Refusal is a designed flow (the R0–R5 ladder in §2), never a dead end: nearest-neighbor offer, decomposition, manual bridge, dated waitlist (only against a committed roadmap date), or honest redirect to Lovable/Replit. Refusal rate is a KPI (target 8–15%) — near-zero means we are shipping tools we cannot keep alive.
+At month 6 coverage targets, ~4 in 10 requests are refused or degraded at peak intent. Refusal is a designed flow (the R0–R5 ladder in §2), never a dead end: nearest-neighbor offer, decomposition, manual bridge, dated waitlist (only against a committed roadmap date), or honest redirect to Lovable/Replit. Refusal rate is a KPI with per-phase bands derived from the coverage model (registry `kpi.refusal`; denominator = R5 share of first requests) — near-zero means we are shipping tools we cannot keep alive.
 
 ## 6.10 The rival hypothesis: data entry (Phase 0 A/B)
 
@@ -1782,7 +1788,7 @@ ACCOUNT
 | **P1** | Slack · WhatsApp notify | Team surfaces |
 | **P2 (demand-led)** | Jobber · Housecall Pro · Calendly · Zapier egress | Coexistence with incumbent vertical SaaS |
 
-**Competitive note.** Base44 ships one-click connectors for Gmail, Google Calendar/Drive/Sheets/Docs, Slack, HubSpot, Salesforce, Notion, LinkedIn, Discord, with Stripe/Twilio/Resend via manual API and per-app credentials. **It has no native Outlook or Microsoft 365 connector.** A large share of trades, clinics, and professional-services micro-businesses — our Segment A commercial core — run Microsoft 365. Shipping Outlook mail + calendar as first-class one-click connectors at launch is a concrete, demoable differentiator against the closest competitor in the exact segment we have chosen.
+**Competitive note (corrected 2026-08-03, registry `fact.base44_connectors`).** Base44 ships 60+ managed connectors — including Outlook mail/calendar, Teams, and SharePoint — **gated to its $50/month Builder plan.** The differentiator is therefore *packaging*, not absence: our P0 catalog, including Outlook/Microsoft 365, is **included at $29**. For the trades, clinics, and professional-services micro-businesses of Segment A running Microsoft 365, that is the difference between a line item and a doubling. (Superseded text, retained for the record: an earlier draft claimed Base44 had no native Outlook connector; that was wrong.)
 
 ### Architecture — connectors under the invariant
 

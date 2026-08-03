@@ -180,14 +180,23 @@ def scan(doc_path: Path, facts: list[Fact], markers: list[str]) -> list[Hit]:
         if in_fence:
             continue
         low = line.lower()
-        if any(m in low for m in lowered_markers):
+        # Supersession-class markers exempt the whole line; competitor names only
+        # exempt matches NEAR the name (span-scoped) so corrections about
+        # competitors remain lintable.
+        SPAN_MARKERS = {"base44", "lovable", "replit", "competitor"}
+        line_markers = [m for m in lowered_markers if m in low]
+        if any(m not in SPAN_MARKERS for m in line_markers):
             continue
+        span_positions = [low.find(m) for m in line_markers if m in SPAN_MARKERS]
         for f in facts:
             for pat in f.stale:
                 if not pat:
                     continue
                 try:
-                    if re.search(pat, line, flags=re.IGNORECASE):
+                    m_ = re.search(pat, line, flags=re.IGNORECASE)
+                    if m_ and span_positions and any(abs(m_.start() - sp) <= 60 for sp in span_positions):
+                        continue          # stale value is ABOUT the competitor mention
+                    if m_:
                         key = (doc_path.name, i, f.id)
                         if key in seen:
                             break          # one hit per (doc, line, fact)
@@ -214,6 +223,24 @@ def main() -> int:
     if not facts:
         print(f"{RED}error:{OFF} no facts parsed from {FACTS_FILE}", file=sys.stderr)
         return 2
+
+    # Self-check: flag stale patterns that are structurally unable to match
+    # (double-escaped '\\$' becomes literal backslash + anchor; '$' mid-pattern).
+    for f in facts:
+        for pat in f.stale:
+            if "\\\\$" in pat or re.search(r"\$(?!$)[^)\]]", pat.replace("\\$", "")):
+                print(f"{YEL}warn:{OFF} fact '{f.id}' has a stale pattern that likely cannot match: {pat!r}", file=sys.stderr)
+    # Registry self-consistency: a fact's own VALUE must not contain another fact's stale value
+    for f in facts:
+        for g in facts:
+            if f.id == g.id:
+                continue
+            for pat in g.stale:
+                try:
+                    if pat and re.search(pat, f.value or "", flags=re.IGNORECASE):
+                        print(f"{YEL}warn:{OFF} registry self-contradiction: fact '{f.id}' value matches stale pattern of '{g.id}': {pat!r}", file=sys.stderr)
+                except re.error:
+                    pass
 
     if args.unresolved:
         blocked = [f for f in facts if f.unresolved]

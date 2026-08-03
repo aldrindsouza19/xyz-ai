@@ -72,7 +72,7 @@ facts:
 
   - id: econ.runtime_parity
     value: "Per-tool runtime is CHEAP FOR EVERYONE: honest scale-to-zero competitor runtime is $0.03-0.63 vs our $0.12 -- parity, not advantage. The durable cost advantage is the LLM line (5x, Phase-0 measurand) and patch topology O(classes) vs O(customers). Total ratio ~3.3-3.6x."
-    stale: ['\$0\.63.*survives their best case', 'two orders of magnitude', '3–6× less', '5\.8× against always-on']
+    stale: ['\$0\.63.*survives their best case', 'two orders of magnitude', '3–6× less', '5\.8[×x] against always-on', 'max 3/tool/24h', '\$140 CAC ceiling', '% of \$19 price', '\$9 price point', 'yr @ \$19', '× \$19 × 60% GM', 'target 8–15%']
     note: The $0.63 row failed re-derivation (stated params give $0.03-0.26). Never claim runtime as the moat.
 
   - id: count.structures
@@ -153,15 +153,15 @@ facts:
     note: Constrained assembly all-in COGS. Must include a payment-processing line — currently missing from both COGS tables.
 
   - id: econ.cogs_open
-    value: "~$7.35 per tool-month"
-    stale: []
-    note: Open-generation comparator. The load-bearing number in the cost argument.
+    value: "$5.73–6.33 per tool-month (scale-to-zero runtime baseline); $10.23 if always-on containers. See econ.cogs_open_detail."
+    stale: ['\$7\.35', '~\$2\.20.*~\$7\.35']
+    note: CORRECTED 2026-08-03 (was ~$7.35 — a total from a different line-item set that never summed).
 
   - id: econ.gross_margin
     value: "RESOLVED 2026-08-02: 78% open vs 94% constrained on infrastructure+inference at $29; fully-loaded gate >=65% (E3). LTV computed at 65% loaded."
     stale: []
     note: >
-      OPEN DECISION D4. The 60% figure drives every LTV, CAC-ceiling and GTM conclusion;
+      (Resolved; history) The 60% figure drives every LTV, CAC-ceiling and GTM conclusion;
       the 85-88% figures drive the pricing story. These cannot coexist. Resolve before any
       external reader sees the docs. BLOCKING.
 
@@ -174,7 +174,7 @@ facts:
     value: "RESOLVED 2026-08-02: $183 (65% loaded GM) to $219 (78%) at D90AR 0.70, 3:1 LTV/CAC. Paid acquisition viable-but-thin; partner-first stands, no longer as 'unaffordable' but as 'better'."
     stale: ['\$75–140 CAC ceiling', 'max CAC.*\$140']
     note: >
-      OPEN DECISION D4. If max CAC clears $200, the conclusion "paid acquisition is
+      (Resolved; history) If max CAC clears $200, the conclusion "paid acquisition is
       unaffordable below D90AR 0.70" — the stated reason GTM is partner-first — no longer holds.
 
   - id: econ.ltv_swing
@@ -185,7 +185,7 @@ facts:
 
   - id: econ.cogs_open_detail
     value: "$6.33/tool-month (scale-to-zero runtime baseline); $10.23 if the competitor runs always-on containers"
-    stale: ['~\\$7\\.35', 'Total COGS \\| \\*\\*~\\$7\\.35']
+    stale: ['~\$7\.35 per tool-month']
     note: >
       CORRECTED 2026-08-02. The old $7.35 total came from a different table with different
       line items and did not sum against the rows shown beside it (those summed to $10.23).
@@ -193,13 +193,13 @@ facts:
       actually runs -- the advantage should survive their best case, not only their worst.
 
   - id: econ.cost_ratio
-    value: "3.6x on infrastructure + inference ($6.33 vs $1.77); 5.8x against always-on containers; LLM line alone is 5x"
+    value: "~3.3–3.6x on infrastructure + inference ($5.73–6.33 vs $1.77); LLM line alone is 5x; runtime is near-parity and never claimed (see econ.runtime_parity)"
     stale: ['roughly 5× lower than anyone', 'two orders of magnitude']
     note: Headline ratio in section 1 must match this. Previously overstated via an always-on-container strawman.
 
   - id: econ.margin_basis
     value: "78% open vs 94% constrained on INFRASTRUCTURE + INFERENCE at $29. Fully-loaded (incl. human support) is the E3 gate at >=65%."
-    stale: ['roughly \\*\\*~25% versus ~75% gross margin']
+    stale: ['25% versus ~75%', '~25% vs ~75%']
     note: >
       CORRECTED. The old '25% vs 75%' stated the SAME column two ways (COGS-as-%-of-revenue
       and gross margin) and presented it as a two-column comparison. Always state margin on
@@ -213,7 +213,7 @@ facts:
 
   - id: library.patterns
     value: "12 patterns"
-    stale: ['8 patterns']
+    stale: ['by 8 patterns', 'servable by 8 ']
     note: Spec risk 1 said "servable by 8 patterns". Canonical is 12.
 
   - id: library.blueprints
@@ -224,7 +224,7 @@ facts:
     value: "62% clean / ~74% servable forecast vs >=70% gate — NOW STATED OPENLY in MASTER-PLAN section 7 (the forecast band = the expand-and-remeasure branch, 12-18 patterns, ~2-month delta)"
     stale: []
     note: >
-      BLOCKING CONTRADICTION: the forecast (62% clean) is BELOW the architecture-freeze
+      (Resolved by open disclosure) the forecast (62% clean) is BELOW the architecture-freeze
       gate (>=70% covered). As written the plan expects to miss its own gate and does not
       say so. Either the gate moves, the forecast moves, or state it openly.
 
@@ -305,7 +305,7 @@ facts:
     value: ">=30% build a 3rd tool by T+7 months from funding close (dates re-based per D3; calendar dates retired)"
     stale: []
     note: >
-      OPEN DECISION D3 — this date requires a 90-day window opening ~Sep 16 2026, pre-seed
+      (Resolved via D3; history) this date required a 90-day window opening ~Sep 16 2026, pre-seed
       unraised, founder part-time. Re-date from funding close or shrink the cohort.
 
   - id: naming.experiment_namespace

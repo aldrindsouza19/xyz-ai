@@ -72,3 +72,14 @@ Full review under an anti-confirmation-bias protocol (three executive lenses + W
 - CAC honesty: $183–219 is steady-state only; $67–98 at projected retention before month 24 → partner-first is a necessity.
 
 Linter: `--strict` CLEAN.
+
+## [2.2] — 2026-08-03 · Vetting pass: fork repaired, linter hardened
+
+The CTO+investor vet of the fixes found 4 of 12 PARTIAL — the narrative-vs-spec disease recurring inside the fix record itself. Repaired:
+- Spec market chapter re-derived at the ladder/65% loaded (two-worlds, LTV/CAC $67–98→$183–219 curve, path to $100M at ~140K customers); "unchanged and binding" banner deleted; "paid unaffordable" verdict restated per `econ.max_cac`.
+- Base44/Outlook falsehood removed from spec §6.15 (packaging framing); DECISION-LOG B8/B1/B2/A5/D4 annotated.
+- **Linter hardened:** competitor exemptions span-scoped (corrections about competitors are now lintable); startup self-check for unmatchable stale patterns; registry self-consistency check. Registry reconciled ($5.73–6.33 canonical open-COGS; ratio ~3.3–3.6×).
+- Workshop sizing count added to the spec validation program as **V6** with open/close thresholds; canonical COGS table now rendered in the spec's price-derivation section; strategic edges de-numbered.
+- MARKET-SIGNALS.md added (8090/Chamath research; five bets STRONGLY ALIGNED, zero contradicted; 8090 reframed as segment-disjoint control group; operation-layer competitors + tripwires added to competitive-analysis.md).
+
+Linter: `--strict` CLEAN under the hardened linter.
