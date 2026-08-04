@@ -104,3 +104,38 @@ What the research **cannot** confirm is the two-sided empirical core: that 1–9
 - *"A product replicable in weeks is not a moat."* — Chamath, 2025 letter. **Why ours is a homogeneous fleet plus a public trust record, not a feature list.**
 - *Making apps is table stakes; keeping them alive is the open problem.* — the 2026 consensus phrase.
 - Seat-based NRR **95%** vs usage-based **108%** (Benchmarkit) · Salesforce repricing to **completed work units** · maintenance costs balloon **~300%** in 18 months · 63% of developers report debugging AI code takes longer than writing it would have.
+
+
+---
+
+## 9. The Lassie signal — vertical labor agents (added 2026-08-03)
+
+**What Lassie is** ([a16z Series A memo](https://www.a16z.news/p/investing-in-lassie), [Sacra](https://sacra.com/c/lassie/)): AI agents that autonomously run dental back-office — ingest insurer remittances, match payments to claims, apply contractual adjustments, post into Dentrix/Eaglesoft/Open Dental, reconcile via Plaid — **98% of posting autonomous**, staff touch only exceptions. $47M total (a16z-led $35M A, Jun 2026; Rampell + Olivia Moore), 700+ practices in 49 states, $10M+ annualized revenue, ~250K hours of labor/year. **Usage/workflow-priced, not per-seat.** Grew through dental study groups and peer referrals — hundreds of customers before the first sales hire. Expansion thesis: dental → broader medical admin → "the small business that runs itself."
+
+**The a16z frame:** *"AI agents change the unit of value from software to labor."* Vertical depth is the moat — payer edges, EHR integrations, HIPAA, "a knowledge layer that is difficult to recreate."
+
+### What transfers to us — three things, all of them GTM and architecture we already have
+
+1. **Vertical trust networks are how micro-businesses buy.** Study groups, conferences, practitioner dinners, referrals — zero paid acquisition to hundreds of customers. This is our partner-first conclusion proven in an adjacent segment, and our franchise-systems channel is the same mechanism (a franchisor broadcast = a study group with a mandate).
+2. **The blueprint layer IS our verticalization surface.** Our architecture already separates structure (12 horizontal patterns — the fleet) from vocabulary (blueprints — the vertical). A "Lassie-style" vertical motion for us is **vertical blueprint packs + vertical distribution + vertical proof (published per-vertical alive rate)** — serial verticals on ONE homogeneous fleet, never per-vertical codebases.
+3. **Per-vertical demand is steeper than horizontal demand.** The Zipf exponent inside one vertical (a trades crew's jobs look like other trades crews') is higher than across all SMB — which means **verticalizing Phase 0 is the most credible route to closing the 62%-vs-70% coverage gap.** E1 should be sampled and gated per-vertical, with the freeze decision per-vertical.
+
+### What does NOT transfer — the trap to name before an investor does
+
+- **Lassie automates a vertical's STANDARDIZED core workflow** — the one process (insurance remittance) that is identical across 200K practices, high-value, compliance-laden. That homogeneity is why months-embedded domain depth pays. **Our territory is the opposite end: the idiosyncratic residual** — the lab-case tracker, the equipment log, the training checklist — different in every business, which no vertical agent will ever build because each instance is worthless to their model. **Complementary layers, not competitors: Lassie replaces the back office; we replace the whiteboard.** A dental practice can run both.
+- **Verticalizing the PRODUCT would kill us.** Lassie's depth = local Windows agents, per-payer edges, per-EHR integrations, HIPAA — each vertical is close to a new company. That is O(verticals) cost, the same disease as O(customers) codebases; our economics exist because the fleet is one. Verticalize distribution and vocabulary; never the runtime.
+- **Their wedge is excluded from ours by design.** Dental/PHI is on our regulated-exclusion list. The Lassie playbook for us runs in unregulated verticals: trades, salons, cafés, field services.
+
+### What it validates
+
+- **Autonomous-not-copilot wins the SMB UX** (98% autonomous posting ≈ our autonomous fleet patching vs Replit's review-and-republish).
+- **Outcome pricing over seats** (usage/workflow-priced labor ≈ our per-living-tool warranty). The per-seat collapse arrives from both ends.
+- **The squeeze:** vertical agents eat the standardized workflows from above; we serve the unstandardizable tail from below; horizontal per-seat SMB SaaS is caught in the middle — which is exactly Chamath's "low end is finished," now with a mechanism.
+
+### The watch-item
+
+If a Lassie-class company (or its salon/restaurant/home-services clones — Olivia Moore names those verticals explicitly) ships a **general custom-tools builder** as a feature, it reaches our segment carrying vertical trust. Their economics push against it (bespoke long-tail tools don't fit usage-priced labor, and they lack fleet machinery — the same force that pushed 8090 up-market), but it is the sharpest convergence vector yet named. **Tripwire added:** any vertical labor agent announcing "build your own tools/apps" or a marketplace of practice-specific mini-apps.
+
+### Chamath cluster (early-Jul → Aug 2026), reconstructed from verified posts
+
+Token costs doubling every ~45 days for ~5% gains; his own benchmark that a governed harness around an open model ran **16.4× cheaper** than a frontier model alone; "vibing isn't tolerated" on systems that run banking/power/healthcare. Read together: **model quality is asymptoting while cost compounds → value migrates to the governed harness, the knowledge layer, and the operator** — the side of the stack both Lassie (workflow knowledge) and we (fleet operation) occupy. His enterprise focus and Lassie's regulated-vertical focus leave our unregulated micro-business layer exactly as open as the layer map (§1) showed.

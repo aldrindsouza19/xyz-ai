@@ -36,6 +36,10 @@ Concede the trend outright. Separate three conflated claims: *the model writes s
 Stated openly rather than argued away. World 1: $250–450M ARR / $2–5B EV. World 2 (utility): $60–120M ARR / $250–700M — an excellent founder outcome, below a fund's bar. Most probable on adequate execution: strategic acquisition. The large second act: selling the fleet-reliability layer as infrastructure *beneath* other builders.
 → MASTER-PLAN §23 · **SETTLED (disclosed)**
 
+**A8 · Does the Lassie playbook (vertical-first, like dental) change our positioning?**
+Adopt the *playbook*, refuse the *product shape*. Lassie proves vertical trust networks + autonomous outcomes + usage pricing win SMB — all of which we already hold (franchise channel, fleet patching, per-living-tool warranty). But Lassie's depth targets a vertical's ONE standardized workflow (homogeneous across 200K practices); ours targets the idiosyncratic residual no vertical agent will build. **Complementary: they replace the back office, we replace the whiteboard.** Execution consequences: (1) verticalize *distribution and blueprints*, never the runtime — serial vertical packs on one fleet; (2) run E1 coverage *per-vertical* (in-vertical Zipf is steeper — the credible route past the 62%-vs-70% gap); (3) unregulated verticals only (their dental wedge is on our exclusion list); (4) tripwire on any vertical agent shipping a general tools builder.
+→ MARKET-SIGNALS §9, competitive-analysis addendum, MASTER-PLAN §10–11 · **SETTLED (positioning) / EVIDENCE (per-vertical E1)**
+
 ---
 
 ## B. Product design
