@@ -1,25 +1,40 @@
-# DojoOS — Concept Brief
-**Drafted 2026-08-04 from founder dialogue. NOTE: the founder references a prior DojoOS write-up that is not in this repo (searched: repo incl. archive, ~/Personal, ~/Downloads, ~/Documents, ~/Desktop — no file found). This brief reconstructs the concept from the conversation; supersede it with the original text when located.**
+# DojoOS — The Real One
+**Updated 2026-08-04 after locating the original at `~/CodeNinjas/DojoOS/` (built March–April 2026 — four months BEFORE the xyz-ai master plan existed). This supersedes the reconstructed brief; the reconstruction is in git history.**
 
-## The idea in one sentence
-The vertical pack + context flywheel + graduated autonomy, applied to **one franchise system** (CodeNinjas, ~800 locations per founder): the pack is derived from the franchise operations manual, agents execute the documented SOPs through the tools, and the franchisor is simultaneously the SOP source and the broadcast channel.
+## What actually exists
 
-## Why a franchise is the cheat code
-The scarce ingredient in every automation play is **context** (Lassie: months embedded; Town: email exhaust; us: the tool-usage flywheel). A franchise system skips the acquisition problem: **the ops manual IS the context — pre-written, standardized, contractually enforced across every location.** In the standardization × context grid, a franchise collapses the entire business into the automatable quadrant. The graduated-autonomy ladder (record → suggest → autopilot) starts at "suggest" because the workflow doesn't need to be learned, only executed in a governed action space.
+A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director ($55–75K/yr) at CodeNinjas Coquitlam (#15 of 67 nationally; $32K/mo revenue; the diagnosed problem: 91st-percentile lead generation, 34th-percentile conversion — "the best marketer and worst closer in the network").
 
-## The pack (from the CodeNinjas operating reality)
-Enrollment/trial-lead tracker with follow-up chasing · class & instructor scheduling (incl. agent filling gaps by texting senseis) · belt/curriculum progress · parent communications (reminders, milestone notes) · belt & merch inventory (Count-and-Alert → reorder autopilot) · royalty/franchise report prep · staff onboarding checklists. The horizontal trio (bookkeeping-lite feed-the-accountant, staffing, inventory) is the spine; dojo-specific workflows are the differentiators.
+**Architecture as built:** 8 planned agents (Sales, Student Experience, Marketing, KPI, Operations, Communications, Research, Finance Orchestrator — five implemented in code), running on a Mac Mini at ~$65/mo opex. Three knowledge layers: **5,200+ ChromaDB passages from 15 franchise playbooks + IMPACT curriculum + 20 CD knowledge-transfer files** (the SOP layer); a structured data cache (51 months of KPIs, 1,450 student records, 963 attrition records with causes, ads history); and per-agent memory. Governance that independently converges on xyz-ai's instincts: **every factual claim must cite a playbook page; every recommendation carries a confidence score; every action is logged; owner approval gates output; a conflict hierarchy (Finance wins) resolves inter-agent disputes.** Learning: corrections become permanent rules; overrides and quick-approvals are implicit signals; insights propagate cross-agent; weekly self-review.
 
-## Why it is the Phase 0 vehicle
-**Customer #0 is the founder's own dojo.** Zero recruitment cost, real SOPs, real staff, real invoices — the entire E-set (abandonment/trust boundaries, coverage vs the pack, third-tool/pack depth, cost & touch, labor-service WTP via the concierge arm) runs against a business the founder controls. Cohort #1 = peer franchisees (the Lassie study-group motion). The franchisor conversation then happens with working locations as evidence.
+## Why this matters to xyz-ai — the two projects converge from opposite directions
 
-## The three gates before it leaves the founder's dojo
-1. **Franchisor politics:** approved-vendor rules and mandated software are real. Sequence: own dojo → individual peer franchisees → franchisor blessing → system-wide. Complement the mandated stack (the Lassie/Dentrix move), never replace it — DojoOS fills what the mandated systems don't do.
-2. **IP hygiene:** the ops manual is the franchisor's IP. The packs encode OUR tools around the SOPs, never a reproduction of the manual. One paragraph of legal review before anything ships to a peer.
-3. **Generalization proof:** one system proves the mechanism, not the market. The business case needs system #2 and #3 (the ~800K-unit US franchise universe) — the standing LOI milestone.
+**DojoOS built the agent layer over OTHER PEOPLE'S substrates — and its own "Data Quality Gaps" table is the empirical case for the xyz-ai substrate thesis.** Every gap it documents exists because the system of record is someone else's: MyStudio = manual weekly CSV export, no real-time events; LineLeader = **email-notification parsing** (no API), polled via MS Graph every 60s; Grasshopper phones = no API at all; attribution = blank; NPS = quarterly manual. DojoOS pays the integration tax that Lassie pays (Dentrix agents) and that xyz-ai tools eliminate by construction: on the tool substrate, those same events are **typed, real-time, permissioned, native**.
 
-## The scale path it anchors
-DojoOS (one system, self as customer #0) → **FranchiseOS** (replicate per system: each new system = pack derivation + broadcast channel, not a new company) → **vertical packs for independents**, sold as *"the operating system franchises get from their franchisor — for businesses that don't have one."* The trio spine amortizes across all packs; vertical workflows differentiate each; the context flywheel fills what no manual exists for.
+| DojoOS (Mar 2026, empirical) | xyz-ai (Aug 2026, derived) | Verdict |
+|---|---|---|
+| SOP layer: 15 playbooks → 5,200 passages, citations mandatory | "The franchise ops manual IS the pre-written context" | Same claim — one built, one argued |
+| Corrections → permanent rules; override/approval signals | The context flywheel; W-table corrections; trust-boundary log | Same mechanism |
+| Recommendations gated on owner approval | Graduated autonomy L1 ("suggest; nothing external without the tap") | DojoOS is L1 in production design |
+| Confidence scores, audit trail, conflict hierarchy | Invariants, audit log, deterministic gates | Convergent governance |
+| CSV parsing, email scraping, no-API workarounds | Tools as native substrate: typed events, real-time | **The gap table = the substrate thesis, proven by pain** |
+| Bespoke to one location — configs, prompts, pipelines hand-fit | Fleet homogeneity: pack once, deploy per location | **The productization gap DojoOS cannot cross alone** |
+
+**The synthesis — DojoOS v2:** the eight agents re-grounded on the xyz-ai tool substrate. The dojo's tools (enrollment tracker, trial-lead chaser, class scheduler, belt progress, inventory, parent comms) become the typed action space; the playbook layer + per-location memory becomes the context; the approval ladder becomes graduated autonomy; and the fleet makes it deployable to franchisee #2 without hand-porting — the exact O(customers)→O(classes) move. **DojoOS proved the demand and the mechanism at n=1; xyz-ai is the architecture that makes it a product.**
+
+## What DojoOS adds to the evidence base (things no deck can fake)
+
+- **Customer #0 already exists and predates the strategy** — the founder built and specced this for his own P&L before the master plan was written. Phase 0 is not a plan; it partially already happened.
+- **Real context corpus:** the Knowledge-Extraction Questionnaire + 20 CD-transfer files = the manual trust-boundary/SOP capture the tools would automate; 963 attrition records with causes = a native E0-adjacent dataset for THIS business.
+- **The ROI frame franchisees understand:** $780/yr system vs $55–75K/yr director-replacement — the wages anchor, stated in a franchisee's own language.
+- **PII discipline already present** (.pii-vault, anonymized data symlink) — the posture xyz-ai's DPA requires.
+
+## Honest tensions to resolve before DojoOS v2 ships beyond the founder's dojo
+
+1. **The framing:** DojoOS says "replaces the center director." xyz-ai's line is "tool the operator, not replace her." Owner-automating-a-vacancy is fine at n=1; productized, the frame must be *"fill the vacancy, augment the owner"* — or it drifts onto the Polsia axis the strategy explicitly rejected.
+2. **Franchisor + vendor ToS:** email-parsing LineLeader and automating MyStudio flows live in ToS gray zones, and system-wide deployment crosses approved-vendor rules. Own dojo → peers → blessing, unchanged.
+3. **Agent-heaviness vs the ladder:** 8 agents + orchestrator is ahead of the L1-first discipline; v2 should re-enter through the ladder (suggest → earned autopilot per workflow), not port the full orchestra.
+4. **Deployment status unknown:** the repo's activity ends April 7, 2026. Whether DojoOS ran in production April→August — approval rates, corrections, KPI movement, what the owners overrode — is the single most valuable unharvested dataset in the company. **Open question for the founder.**
 
 ## Status
-Concept, pre-decision. Feeds OPEN-DECISIONS D5 (pack-first, agents gated). Not yet in the master plan; enters via the D5 propagation when the founder calls it.
+Feeds D5 as its strongest evidence. Not yet merged into the master plan (pending the D5 call). The original strategy docs remain canonical at `~/CodeNinjas/DojoOS/{DojoOS-Product-Strategy.md, BUSINESS-STRATEGY.md}`.
