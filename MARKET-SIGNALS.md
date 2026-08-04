@@ -192,3 +192,26 @@ Token costs doubling every ~45 days for ~5% gains; his own benchmark that a gove
 **The same skepticism applied (no cheerleading):** (1) the two-sided race — a Lassie-clone can bolt tools onto its agent, funded 20× faster per customer; our asymmetry is that the governed substrate is month-1 architecture for us and a rewrite for them, but it is a second front; (2) agent work has non-undoable external side effects (a wrong supplier order is not a wrong row) — a new failure class, needing draft-for-approval and spend caps before any promise; (3) "trained to work on this" must mean per-workflow replayable evals and Lassie's ≥95% ship gate, or it is agent-washing; (4) two SKUs reintroduce pricing complexity against the flat-bill story; (5) scope for 3–6 people — only sequenced entry is honest; (6) evidence: zero — but the concierge IS the agent (manual fulfilment of 2–3 workflows through the tools, really invoiced) measures flavour-2 WTP with no engineering.
 
 **Disposition: OPEN-DECISIONS D5** (tools-only · committed two-flavour · gated two-flavour). Recommendation on file: gated two-flavour — spine unchanged, blueprint pack doubles as agent action space and eval set, concierge labor-service arm added to Phase 0.
+
+
+---
+
+## 12. The context flywheel — four more comps complete the D5 mechanism (added 2026-08-03)
+
+**The founder's question:** *"if we have tools and we understand the context of the business, can't we just automate the workflow — where the tools are called, and the system has already learned?"* Four companies, read together, supply the mechanism and the failure mode:
+
+| Company | Proof |
+|---|---|
+| **Rillet** (a16z; AI-native ERP, "system of action not record") | The substrate thesis at mid-market: **automation follows from owning the system of record** — their agents work because the ledger is theirs. Our tools are the system of record for businesses that never had one |
+| **Probook** ($40M, Sequoia + a16z; AI dispatch for home services, 90% of interactions automated, dispatchers 22→10, in-person deployment, "came up in the trades") | The Lassie playbook running **in our vertical family** — today at "America's largest home service brands" (170+ technicians), not 1–9 crews, but the direction of travel is down. **Named-company tripwire** |
+| **Town** ($73M; pivoted from SMB tax service → "the AI assistant that learns how you work" over email/calendar/desktop) | The context-learning pitch verbatim — and the warning: **context without an owned workflow substrate** forces you onto exhaust (ambiguous) and platforms you don't own (Google/Microsoft). Our context arrives through our own typed substrate |
+| **11x** (a16z; AI SDRs — TechCrunch 3/2025: 70–80% churn, disputed logos, demo-vs-production gap, CEO out) | **Proof by failure:** agent-first + no owned substrate + open action space + no ground truth = production collapse. The anti-pattern our sequencing exists to avoid |
+
+**"Understanding," de-mystified — five artifacts that accumulate as a byproduct of tool use:** the schema (what the business runs on) · the creation transcript (what she said she wanted) · the audit log (who does what, when — process mining on typed events) · corrections (every undo is a labeled error) · the trust-boundary log (what she declined to delegate). Lassie assembled this by sitting in offices; Town infers it from email; **we get it typed, labeled, and permissioned as data exhaust from flavour 1.** A tool action is a labeled event; an email is a guess.
+
+**The graduated-autonomy ladder (the safe mechanism, per workflow, per customer):**
+`L0 RECORD` (tool tracks, humans act — context accumulates) → `L1 SUGGEST` ("It's Tuesday — usual reorder is 6 cartons. Send?" — one tap; nothing external without it; every approval is labeled data) → `L2 AUTOPILOT` (offered only after N clean approvals for THIS workflow in THIS account; spend caps, draft-for-approval on external sends, undo where undo exists). The ≥95% gate becomes empirical per account, not only a benchmark; the agent can only ever call **declared tool actions** — the bounded action space 11x never had.
+
+**Constraint discovered:** our data posture commits "no training on tenant data." Reconciliation required in writing before flavour 2: **per-account personalization** (this business's patterns, serving this business) ≠ model training; **cross-customer learning is structural/aggregate only** (which workflow *types* automate; component-level priors) — never content. A DPA sentence to write now.
+
+**Tripwires updated:** Probook (or peers) moving below ~20-technician operations · Town-class context assistants adding structured workflow tools · unchanged: Lassie-clone tools-builders, MSP-autopilot descent.
