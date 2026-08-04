@@ -44,6 +44,9 @@ Adopt the *playbook*, refuse the *product shape*. Lassie proves vertical trust n
 Three-layer answer: (1) our customer's work was never outsourced — no budget line exists for the oat-milk count, and Sequoia's own priority map has no row for micro-business tooling (fourth independent unclaimed-layer confirmation); (2) **we are an autopilot for exactly one service — software-keeping**: "the MSP autopilot for businesses too small to have ever had an MSP" (IT managed services is on their map at $100B+; MSPs stop at mid-market) — adopt this language; (3) the labor budget arrives through **automations as micro-autopilots** (the reorder digest replaces the morning check), component-by-component, architecture unchanged — the honest second act. Watch: MSP autopilots descending (Edra/Serval).
 → MARKET-SIGNALS §10, MASTER-PLAN §11 ceilings · **SETTLED (positioning)**
 
+**A10 · Are tools the product, or the substrate for agent labor? (founder, 2026-08-03)**
+The unbiased pass conceded three instances of motivated reasoning in prior analysis and validated the connection: per-vertical, tools converge via blueprint packs → agents calling the tools automate the reps → labor pricing (~20× the tool anchor) → K4's expansion gap closes. Architecture extends without codegen (agents invoke declared actions only). Six risks named, incl. the two-sided race and non-undoable external side effects. → **OPEN as D5**; MARKET-SIGNALS §11 · **OPEN (D5)**
+
 ---
 
 ## B. Product design

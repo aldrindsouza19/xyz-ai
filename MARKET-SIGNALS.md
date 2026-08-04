@@ -177,3 +177,18 @@ Token costs doubling every ~45 days for ~5% gains; his own benchmark that a gove
 ### Watch items (added to tripwires)
 - **MSP autopilots descending** — Edra/Serval-class companies moving below the mid-market would arrive with the same outcome grammar; same tripwire class as Lassie clones.
 - Any vertical autopilot expanding from *doing a workflow* into *shipping general tools* beside it.
+
+
+---
+
+## 11. The founder's connection — tools as substrate, agents as the product (added 2026-08-03; unbiased pass)
+
+**The critique that landed:** tools-for-outcomes appeals to the masses but the value anchor is a whiteboard, not wages — our own corpus prices the ceiling ($60–120M World-2; ~$599–713/customer/yr) while Lassie earns ~$14K/practice/yr, a ~20× gap that is a value-anchor difference, not execution. Three pieces of prior analysis are hereby flagged as motivated reasoning: "never-outsourced" answered why autopilots skip the residual, not whether the residual carries venture dollars; "automations as micro-autopilots" was buried as a year-five second act; the "five of six lessons structural" scorecard graded playbook, not business model.
+
+**The thesis (founder's):** the tool is the substrate — state, permissions, action space. The product on top is labor: **agents that get work done by calling the tools**, converging per-vertical because the blueprint pack gives every customer's tools the same shape.
+
+**Why it is architecturally ours:** zero new codegen; the invariant extends verbatim (the agent decides WHICH declared action, never what an action may do — typed, CEL-guarded, audited, undoable); the tool IS the written-down knowledge Lassie had to excavate per practice, on our own native substrate with no integration tax; and it repairs K4 — labor revenue is an expansion path that does not depend on the third-tool rate.
+
+**The same skepticism applied (no cheerleading):** (1) the two-sided race — a Lassie-clone can bolt tools onto its agent, funded 20× faster per customer; our asymmetry is that the governed substrate is month-1 architecture for us and a rewrite for them, but it is a second front; (2) agent work has non-undoable external side effects (a wrong supplier order is not a wrong row) — a new failure class, needing draft-for-approval and spend caps before any promise; (3) "trained to work on this" must mean per-workflow replayable evals and Lassie's ≥95% ship gate, or it is agent-washing; (4) two SKUs reintroduce pricing complexity against the flat-bill story; (5) scope for 3–6 people — only sequenced entry is honest; (6) evidence: zero — but the concierge IS the agent (manual fulfilment of 2–3 workflows through the tools, really invoiced) measures flavour-2 WTP with no engineering.
+
+**Disposition: OPEN-DECISIONS D5** (tools-only · committed two-flavour · gated two-flavour). Recommendation on file: gated two-flavour — spine unchanged, blueprint pack doubles as agent action space and eval set, concierge labor-service arm added to Phase 0.
