@@ -45,7 +45,7 @@ Three-layer answer: (1) our customer's work was never outsourced — no budget l
 → MARKET-SIGNALS §10, MASTER-PLAN §11 ceilings · **SETTLED (positioning)**
 
 **A10 · Are tools the product, or the substrate for agent labor? (founder, 2026-08-03)**
-The unbiased pass conceded three instances of motivated reasoning in prior analysis and validated the connection: per-vertical, tools converge via blueprint packs → agents calling the tools automate the reps → labor pricing (~20× the tool anchor) → K4's expansion gap closes. Architecture extends without codegen (agents invoke declared actions only). Six risks named, incl. the two-sided race and non-undoable external side effects. → **OPEN as D5**; MARKET-SIGNALS §11; refined 2026-08-03 to **pack-first** (vertical pack as front door → agents on pack workflows → bespoke tail behind the door; standardized-first forced by agent evaluability) · **OPEN (D5)**
+The unbiased pass conceded three instances of motivated reasoning in prior analysis and validated the connection: per-vertical, tools converge via blueprint packs → agents calling the tools automate the reps → labor pricing (~20× the tool anchor) → K4's expansion gap closes. Architecture extends without codegen (agents invoke declared actions only). Six risks named, incl. the two-sided race and non-undoable external side effects. → **OPEN as D5**; MARKET-SIGNALS §11–12; refined 2026-08-03 to **pack-first**, concretized 2026-08-04 as **DojoOS** (franchise system as maximum-standardization venue; founder's dojo = customer #0; see dojo-os.md) (vertical pack as front door → agents on pack workflows → bespoke tail behind the door; standardized-first forced by agent evaluability) · **OPEN (D5)**
 
 ---
 
