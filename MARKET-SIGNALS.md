@@ -136,6 +136,19 @@ What the research **cannot** confirm is the two-sided empirical core: that 1–9
 
 If a Lassie-class company (or its salon/restaurant/home-services clones — Olivia Moore names those verticals explicitly) ships a **general custom-tools builder** as a feature, it reaches our segment carrying vertical trust. Their economics push against it (bespoke long-tail tools don't fit usage-priced labor, and they lack fleet machinery — the same force that pushed 8090 up-market), but it is the sharpest convergence vector yet named. **Tripwire added:** any vertical labor agent announcing "build your own tools/apps" or a marketplace of practice-specific mini-apps.
 
+### The six lessons from the thread (verbatim source: founder-shared screenshot), mapped
+
+| # | Lassie lesson | Our position | Status |
+|---|---|---|---|
+| 1 | Humans-in-the-loop don't scale, but teach you what should become software (founders processed billing themselves) | Phase 0 concierge — now also logging **what owners refuse to delegate** (the trust map), not just automation cost | ✅ Structural, upgraded |
+| 2 | Ship at ≥95% of a workflow; don't over-invest in the last 2%; better models pick up the tail | Refusal ladder + auto-heal trajectory + trend-inversion; **adopted as a shipping rule: a blueprint reaches GA only when the tool does the whole daily job without a human** | ✅ Structural, rule promoted |
+| 3 | Onboard only where the agent takes a meaningful share day-one; poor fit → humans, one-offs, offboarding | The underwriting rule + escalation valve — Lassie is this mechanism proven at $10M ARR; Phase 0 qualification tightened from "did they use it" to **"does the tool own a daily rep?"** | ✅ Structural, qualifier tightened |
+| 4 | SMB onboarding must feel like Stripe/Coinbase, not enterprise software | Chat-to-tool-in-a-minute + brokered OAuth + one-tap F4 re-auth + TTFRU metric — designed, unproven; **setup-completion-rate per connector added as a Phase 0 metric** | ⚠️ Designed, needs proof |
+| 5 | Models don't know the work — SOPs + historical data + staff corrections form the knowledge layer | Maps 1:1: **blueprints-from-SOPs + workspace history + W-table corrections**; franchise systems hand us formal SOPs at broadcast scale (the asset Lassie assembled practice-by-practice) | ✅ Structural — and the anti-build-anything argument |
+| 6 | Main Street has no LinkedIn: build the customer data layer (owners, systems, intent signals) before the sales motion; peers are the only proof | Franchisor = a pre-built customer data layer; beyond franchises, **the vertical account map is a named Phase 1 GTM deliverable** (owner + current systems + intent signals — a job posting for an office manager is the intent signal); peer proof = published per-vertical alive rate | ✅ Aligned, deliverable named |
+
+**Five of six are already structural in our plan; the sixth is designed but unproven** — notable because Lassie learned these empirically at $10M ARR while ours came from adversarial review. Convergent evolution across segments is the strongest form of playbook validation.
+
 ### Chamath cluster (early-Jul → Aug 2026), reconstructed from verified posts
 
 Token costs doubling every ~45 days for ~5% gains; his own benchmark that a governed harness around an open model ran **16.4× cheaper** than a frontier model alone; "vibing isn't tolerated" on systems that run banking/power/healthcare. Read together: **model quality is asymptoting while cost compounds → value migrates to the governed harness, the knowledge layer, and the operator** — the side of the stack both Lassie (workflow knowledge) and we (fleet operation) occupy. His enterprise focus and Lassie's regulated-vertical focus leave our unregulated micro-business layer exactly as open as the layer map (§1) showed.

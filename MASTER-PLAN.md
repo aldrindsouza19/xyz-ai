@@ -193,7 +193,7 @@ Sized bottom-up in revenue terms at the actual price ladder — not addressable-
 
 The four tests that decide whether this is a company run **before** the irreversible engineering. All dates are relative to funding close (T+0); direct experiment cost is ~$40K inside a funded phase that also carries salaries, rented infrastructure, and the legal perimeter.
 
-**Phase 0 — Concierge (T+0 → T+5, ~$350–500K).** No platform: tools hand-assembled behind a chat thread on rented infrastructure with real isolation and permissions; every manual intervention logged with an estimated automation cost — the concierge *is* the platform's requirements spec. It measures abandonment cause, coverage, third-tool rate, and generation/support cost directly; runtime cost and heal rates it only estimates, and the Phase 0 report says so.
+**Phase 0 — Concierge (T+0 → T+5, ~$350–500K).** No platform: tools hand-assembled behind a chat thread on rented infrastructure with real isolation and permissions; every manual intervention logged with an estimated automation cost — the concierge *is* the platform's requirements spec. It qualifies activation on ownership of a daily rep (not mere usage), tracks per-connector setup completion as a first-class metric (SMB onboarding must feel like a consumer product — the Lassie lesson we have designed but not yet proven), and measures abandonment cause, coverage, third-tool rate, and generation/support cost directly; runtime cost and heal rates it only estimates, and the Phase 0 report says so.
 
 | Gate | Test | Threshold | When |
 |---|---|---|---|
