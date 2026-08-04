@@ -40,6 +40,10 @@ Stated openly rather than argued away. World 1: $250–450M ARR / $2–5B EV. Wo
 Adopt the *playbook*, refuse the *product shape*. Lassie proves vertical trust networks + autonomous outcomes + usage pricing win SMB — all of which we already hold (franchise channel, fleet patching, per-living-tool warranty). But Lassie's depth targets a vertical's ONE standardized workflow (homogeneous across 200K practices); ours targets the idiosyncratic residual no vertical agent will build. **Complementary: they replace the back office, we replace the whiteboard.** Execution consequences: (1) verticalize *distribution and blueprints*, never the runtime — serial vertical packs on one fleet; (2) run E1 coverage *per-vertical* (in-vertical Zipf is steeper — the credible route past the 62%-vs-70% gap); (3) unregulated verticals only (their dental wedge is on our exclusion list); (4) tripwire on any vertical agent shipping a general tools builder.
 → MARKET-SIGNALS §9, competitive-analysis addendum, MASTER-PLAN §10–11 · **SETTLED (positioning) / EVIDENCE (per-vertical E1)**
 
+**A9 · Where do we sit in Sequoia's copilot/autopilot frame — and the 6:1 services-budget question?**
+Three-layer answer: (1) our customer's work was never outsourced — no budget line exists for the oat-milk count, and Sequoia's own priority map has no row for micro-business tooling (fourth independent unclaimed-layer confirmation); (2) **we are an autopilot for exactly one service — software-keeping**: "the MSP autopilot for businesses too small to have ever had an MSP" (IT managed services is on their map at $100B+; MSPs stop at mid-market) — adopt this language; (3) the labor budget arrives through **automations as micro-autopilots** (the reorder digest replaces the morning check), component-by-component, architecture unchanged — the honest second act. Watch: MSP autopilots descending (Edra/Serval).
+→ MARKET-SIGNALS §10, MASTER-PLAN §11 ceilings · **SETTLED (positioning)**
+
 ---
 
 ## B. Product design

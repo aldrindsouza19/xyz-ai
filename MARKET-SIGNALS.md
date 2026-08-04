@@ -152,3 +152,28 @@ If a Lassie-class company (or its salon/restaurant/home-services clones — Oliv
 ### Chamath cluster (early-Jul → Aug 2026), reconstructed from verified posts
 
 Token costs doubling every ~45 days for ~5% gains; his own benchmark that a governed harness around an open model ran **16.4× cheaper** than a frontier model alone; "vibing isn't tolerated" on systems that run banking/power/healthcare. Read together: **model quality is asymptoting while cost compounds → value migrates to the governed harness, the knowledge layer, and the operator** — the side of the stack both Lassie (workflow knowledge) and we (fleet operation) occupy. His enterprise focus and Lassie's regulated-vertical focus leave our unregulated micro-business layer exactly as open as the layer map (§1) showed.
+
+
+---
+
+## 10. The Sequoia frame — "Services: The New Software" (added 2026-08-03)
+
+**The thesis** ([Sequoia](https://sequoiacap.com/article/services-the-new-software/)): *"The next $1T company will be a software company masquerading as a services firm."* **Copilots** sell tools to professionals; **autopilots** sell outcomes and capture the services budget — *"for every dollar spent on software, six are spent on services."* Playbook: wedge into **outsourced** work (budget line + outcome-buying habit exist) → nail distribution → expand toward insourced work as *"today's judgement becomes tomorrow's intelligence."* Moat: accumulated proprietary outcome data. Lassie is the model autopilot; their priority map spans insurance brokerage ($140–200B) through **IT Managed Services ($100B+ — Edra, Serval)**.
+
+### Where we sit — the question this forces, answered in three layers
+
+**The investor question: "you sell $29 tools; Sequoia says the money is the 6× labor budget — why are you on the wrong side of the ratio?"**
+
+1. **Our customer's work was never outsourced.** The playbook wedges into outsourced work precisely because a budget line exists. Nobody outsources the oat-milk count or the shift board — too small, too idiosyncratic, entangled with the owner's day. Sequoia's map has **no row for micro-business operational tooling** — the same unclaimed-layer finding, from a fourth independent source.
+2. **We ARE an autopilot — for exactly one service: software-keeping.** In their grammar we sell the *outcome* "your tool keeps working," flat-priced. The substituted service is software maintenance itself — today bought from rescue gigs, agencies, or not at all (month-two death). IT Managed Services is on their own map at $100B+; MSPs stop at the mid-market. **Our position in their coordinates: the MSP autopilot for businesses too small to have ever had an MSP** — outsourced-work wedge, outcome pricing, fragmented un-consolidatable market. Stronger language than "we sell small software"; adopt it.
+3. **The labor budget arrives through automations, not codegen.** "The outsourced task is the wedge; the insourced work is the long-term TAM" maps onto the library: **automations are micro-autopilots** — the reorder digest *replaces* the morning stock check, not just records it. The migration from tool budget to labor budget happens component-by-component (ThresholdAlert → RecurrenceTrigger → AssignmentRouter → invoice chasing), fleet-patchable, architecture unchanged. This is the honest second act for the ceilings section.
+
+### Confirmations
+- The copilot→autopilot **innovator's dilemma** (*"selling the work means cutting their own customers out of doing it"*) is our Replit argument in Sequoia's words — build-anything sells the ability to build-and-maintain; becoming the maintainer means owning the liability their model avoids.
+- **"Every additional jurisdiction deepens the data moat"** names what the failure taxonomy is: each defect class learned once, applied fleet-wide — O(classes) IS the compounding-outcomes moat, alongside the refusal-labeled corpus and the trust-boundary log.
+- **Outcome pricing over seats** — third independent confirmation (Salesforce price book, Lassie usage pricing, now Sequoia).
+- **"Today's judgement becomes tomorrow's intelligence"** — the models-improve objection restated; our concession-plus-pivot (remediation topology is model-invariant) stands and should borrow this phrasing when conceding.
+
+### Watch items (added to tripwires)
+- **MSP autopilots descending** — Edra/Serval-class companies moving below the mid-market would arrive with the same outcome grammar; same tripwire class as Lassie clones.
+- Any vertical autopilot expanding from *doing a workflow* into *shipping general tools* beside it.
