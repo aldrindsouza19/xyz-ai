@@ -1331,7 +1331,7 @@ Distribution and maintenance move to the front. Creation surface widens last.
 - **Ships:** chat number (SMS/web) + web PWA; human-in-the-loop build against a thin (12–18 component) library; real auth, real per-tool data isolation (schema-per-tool on pooled Postgres), real permissions; full telemetry and shadow cost ledger; manual health watch with proactive in-thread notification.
 - **Exit criteria:** ≥100 activated owners; D90AR (first cohorts, measured T+4→T+5) ≥45%; V1 and V2-corpus resolved; intent corpus of 500 complete.
 - **Explicitly NOT built:** self-service generation, automated billing, sandbox infrastructure of our own (rent E2B/Cloudflare), cost-observability tooling (rent it), any developer-facing surface, iOS/Android apps.
-- **Risk:** concierge success masks that the automated version cannot reproduce it. Mitigation: every manual intervention is logged as a future automation ticket with an estimated automation cost.
+- **Risk:** concierge success masks that the automated version cannot reproduce it. Mitigation: every manual intervention is logged as a future automation ticket with an estimated automation cost — and every task an owner *declines to delegate* is logged as a trust-boundary entry (Lassie lesson 1: what Main Street will not yet hand to software is data nobody else has).
 
 ### Phase 1 — **The Factory and the Survival Spine** (T+5 → T+12)
 - **Goal:** make survival a machine, not a person.
