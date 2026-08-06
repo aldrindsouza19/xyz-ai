@@ -2,6 +2,23 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.5] — 2026-08-06 · Vertical selection given a technical criterion; context architecture written
+
+Founder input (structured vs unstructured segmentation; the Code Ninjas–HubSpot context page; Sapiom Studio) turned into [context-architecture.md](context-architecture.md).
+
+### Added
+- `market.vertical_criterion` — **"structured" now has a testable definition**: a counterparty has already (1) authored and maintained the spec, (2) adjudicates correctness transaction by transaction, and (3) imposes the same spec on every firm in the vertical. Verified externally-authored specs behind the five: ACORD forms and CSIO standards (brokers), Xactimate plus Contractor Connection/Alacrity/Code Blue program rules (restoration), CWELCC funding guidelines with verified monthly enrolment submissions (Canadian daycares), the RESO Data Dictionary — 1,700+ fields, 500+ certified MLSs (real estate), and the franchisor manual (franchises).
+- `metric.first_pass_acceptance` — in these verticals the headline accuracy metric becomes **first-pass acceptance by the counterparty**, not approval rate. Approval rate measures the owner's agreement; adjudication measures correctness and comes from a party with no incentive to flatter us. This is strictly stronger than `gate.clean_approval`, which stays where no adjudicator exists.
+- `arch.context_ladder` — seven layers ordered by contribution to correctness (L0 identity/voice → L1 entity & schema → L2 procedure → L3 decision policy → L4 exception boundary → L5 live state → L6 feedback trace), plus three engineering rules: retrieval context and authoritative context are separate systems and **no identifier, amount, date or status may reach the model as retrieved text**; context is assembled per *workflow* via a declared manifest, never per business; every layer carries a TTL and degrades to suggest-only when stale.
+- **context-architecture.md** — the full derivation, the per-vertical context-source table, the HubSpot Context page teardown, and the Sapiom Studio build-vs-buy split.
+
+### Changed
+- **MASTER-PLAN §4** — the structured-verticals paragraph replaced. Mortgage/bookkeeping as illustrative examples give way to the five that score against the criterion (insurance brokers, restoration, Canadian daycares, real estate, franchises), each with its externally-authored spec named. The unstructured tail's deferral is now justified technically (context cost and unmeasurability) rather than as a vague "every business is different."
+
+### Findings recorded, not yet decided
+- **HubSpot's Context page is L0 only.** Its taxonomy (Business: identity/classification, location/scale, business profile, market and ecosystem, tech stack, brand kit, products and services · Customers: ICPs, personas · Team & Processes: user profile, email personality · Custom · plus knowledge vaults, 50/account) answers *how should we sound* and *who do we sell to*. Nothing in it answers which record, what order, what rule, when to stop, what is true right now, or what the human changed last time. **Their own field list is the cleanest available exhibit for the §3 argument**, and the franchisor populating it hands us L0 for the whole system free.
+- **Sapiom Studio: buy the runtime, own the context.** Router + agent.studio + Runtime (typed step graphs, retries, signals, schedules, per-attempt traces, mandate-and-budget enforcement, decision trails; TypeScript on `@sapiom/agent` in our own repo; ~$50M raised) maps onto a large share of the "one engineer, permanently" wall named in §7. Three risks named before adoption: supplier concentration, metered capabilities putting our COGS under their price list while §6 claims bounded predictable cost, and — the strategic one — **if their capabilities are our connectors, the fleet-patchable O(defect-classes) advantage moves to their side of the line.** The runtime is commoditizing; the context is not.
+
 ## [1.4] — 2026-08-06 · Cold-read panel: the competitive section rebuilt on what is actually shipping
 
 Source: the "Jason test on V4" workflow — four zero-context cold readers (skeptical developer, seed investor, 12-person HVAC owner on Jobber, integration engineer who checked every named platform's developer docs), plus a fact-check pass and a competitor sweep. Verdict: **V4 passed the restatement test decisively** (four readers with nothing in common produced materially identical restatements, which V3 could not survive) and **failed on three checkable errors sitting exactly where a reader verifies first.**

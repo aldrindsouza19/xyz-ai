@@ -63,6 +63,49 @@ meta_documents:
 
 facts:
 
+  # ---------- CONTEXT ARCHITECTURE (2026-08-06, founder segmentation + technical derivation) ----------
+  - id: market.vertical_criterion
+    value: >
+      "Structured vertical" has a precise, testable meaning and is NOT "feels organized":
+      a COUNTERPARTY already (1) authored and maintains the specification, (2) adjudicates
+      correctness transaction by transaction, and (3) imposes the same spec on every firm in
+      the vertical. The five that score: insurance brokers (ACORD forms; CSIO standards in
+      Canada) - restoration contractors (Xactimate + program rules of Contractor Connection /
+      Alacrity / Code Blue; the SUPPLEMENT is the densest adjudication event) - daycares in
+      Canada (CWELCC funding guidelines, monthly enrolment/attendance submissions verified
+      before funding is released) - real estate (RESO Data Dictionary, 1,700+ fields, 500+
+      certified MLSs) - franchises (franchisor manual, contractually enforced). The
+      unstructured tail (restaurants, mom-and-pop) fails all three, which is a context-cost
+      and measurability statement, not a market-size one.
+    stale: []
+    note: Property 2 is the one that matters technically - external adjudication is a ground-truth signal, which is what almost no SMB workflow has and what makes an honest accuracy claim possible.
+
+  - id: metric.first_pass_acceptance
+    value: >
+      In the structured verticals the headline accuracy metric is FIRST-PASS ACCEPTANCE BY THE
+      COUNTERPARTY (claim bound, estimate/supplement approved, funding released, listing
+      accepted), not approval rate. Approval rate measures the owner's agreement; adjudication
+      measures correctness, and it comes from a party with no incentive to flatter us. Report
+      approval-rate gates (gate.clean_approval) where no adjudicator exists; report first-pass
+      acceptance wherever one does.
+    stale: []
+    depends_on: [gate.clean_approval, market.vertical_criterion]
+
+  - id: arch.context_ladder
+    value: >
+      Autonomous accuracy is a context-SPECIFICATION problem, in seven layers ordered by
+      contribution to correctness: L0 identity/voice (all of HubSpot's Context page) - L1
+      entity & schema + identity resolution (largest source of wrong action; not a model-quality
+      problem) - L2 procedure - L3 decision policy (highest value per token; the layer nobody
+      writes down) - L4 exception boundary - L5 live state (queried at act-time) - L6 feedback
+      trace with adjudication attached (the moat; the only layer no incumbent can assemble).
+      Engineering rules: retrieval context and AUTHORITATIVE context are separate systems, and
+      NO identifier, amount, date or status may reach the model as retrieved text; context is
+      assembled per WORKFLOW via a declared manifest, never per business; every layer carries a
+      TTL and degrades to suggest-only when stale.
+    stale: []
+    note: HubSpot's Context page (Business/Customers/Team & Processes/Custom + knowledge vaults) is entirely L0 - context for GENERATION, not for ACTION. Use their own field list as the exhibit for why a single-vendor context page cannot reach L1-L6.
+
   # ---------- COLD-READ PANEL FACTS (2026-08-06 V4 four-reader panel + fact-check) ----------
   # Source: workflow "Jason test on V4" — 4 zero-context readers (skeptical dev, seed
   # investor, 12-person HVAC owner, integration engineer) + fact-check + competitor sweep.
