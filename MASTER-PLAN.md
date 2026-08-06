@@ -22,7 +22,7 @@ The existing answer from the software industry is another app. Ours is the oppos
 
 **Fill the gaps.** Every business has needs its big systems don't cover — the café's waste tracker, the plumber's filter-usage-by-job, the dojo's belt-progress board. XYZ builds these as small tools assembled from our own reviewed components rather than freestyle generated code, so that when a flaw is found, one fix ships to every customer at once. They connect to the same shared picture of the business.
 
-**Automate.** The routine workflows that span those systems become automations with a human at every decision that matters. The assistant starts by *suggesting* ("It's Tuesday — usual oat-milk order is 6 cartons. Send it?"), earns *autopilot* per workflow only after weeks of clean approvals, and never acts outside its allowlisted, logged action set.
+**Automate.** The routine workflows that span those systems become automations with a human at every decision that matters. Nothing starts by acting. A workflow first runs in **shadow**: the assistant decides, we log what it *would* have done, the staff work exactly as before, and nothing external happens. Only when its shadow decisions match the humans' does it start *suggesting* ("It's Tuesday — usual oat-milk order is 6 cartons. Send it?"), and only after a run of clean approvals does it earn *autopilot* for that one workflow. It never acts outside its allowlisted, logged action set, and anything that touches a customer or money keeps the tap regardless of how much it has earned.
 
 What the staff experience: they message one assistant. *"2 crates tomatoes, $40"* logs inventory. A photo of a delivery slip files it. *"Who's on tomorrow?"* answers from the schedule. Nobody attends HubSpot training.
 
@@ -104,6 +104,8 @@ Costs are engineered, not hoped: the assistant's actions are templated and allow
 ## 7. Proof we owe, and real risks
 
 **Prove first (own dojo + one broker pilot):** measured hours freed per week per business, and the cost to replicate a package into the second business and then the second vertical.
+
+**And prove it before we touch anything.** In these verticals the customer already has history with known outcomes: the last two hundred supplements and whether each was approved, twelve months of funding submissions and which were held. We run the agent against that history first, on paper, and show the buyer how it would have done on their own past work. Then shadow mode on live work, still touching nothing. A customer sees real numbers on their real business before they are asked to trust anything — and for a new vertical, a failed backtest is the cheapest possible way to find out we are wrong.
 
 **The quality gate, defined so it can actually fail.** An approval rate measures agreement, not correctness — an owner who taps approve every Tuesday morning scores 100% and teaches us nothing. So the gate is split by blast radius. *Internal* actions (writing notes, moving data between systems) ship at ≥95% approved-with-no-edit, per workflow type, over its last 20 executions. *Customer-visible or money-touching* actions carry a higher bar plus a stated blast radius and an undo, and the standing promise to the buyer is that the assistant can never text a customer or send an invoice without a tap, in any mode. And the gate that can genuinely fail: of the cases a human overrode, what share did the agent flag as uncertain first. A workflow that is confidently wrong 5% of the time fails, at any approval rate.
 

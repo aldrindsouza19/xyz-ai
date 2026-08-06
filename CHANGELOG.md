@@ -2,6 +2,28 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.6] — 2026-08-06 · Agent architecture spec; shadow mode; backtest-first
+
+The product spec is rewritten for the agentic product in [agent-architecture.md](agent-architecture.md). Design references: **Oscilar** (agentic risk platform for financial institutions) and **Sapiom agent.studio** (runtime).
+
+### Why Oscilar is the right reference
+Banking has exactly the three properties `market.vertical_criterion` selects for — externally authored spec, external adjudication per transaction, identical across institutions — and Oscilar built this architecture there: **Agent Hub, 30+ narrow specialized agents on a unified data layer, "trained on your SOPs and risk context"**, 100+ institutions incl. SoFi/MoneyGram/Nuvei, tens of billions of decisions/yr. Their design position is ours (*the architecture is the problem, not the UI*) and their autonomy posture is the one this corpus already committed to: **"partial autonomy"** inside **"established parameters, data sources, and governance rules"**, with **"recommended change packages"** that are **"never enforced automatically."** They are the existence proof for our vertical criterion in the most regulated market there is.
+
+### Added
+- `arch.autonomy_ladder` — **FOUR rungs, not three.** R0 record → **R1 SHADOW** → R2 suggest → R3 autopilot. Shadow was the missing rung and it is the most valuable one: the agent decides, we log what it *would* have done, staff work normally, **zero external effect** — so we get real accuracy numbers on the customer's real work at zero risk to them, at customer #1 rather than after customer #10. Plus: the **flagging test** (of the cases a human overrode, what share did the agent flag first) as the gate that can actually fail; change packages never auto-enforced; auto-demotion on drift; a decision record on every autonomous action (inputs, resolved entities, policy version, manifest version, model, confidence, action taken, alternative not taken, undo handle) — which is what a CWELCC audit, an E&O question or a supplement dispute is answered with.
+- `arch.agent_hub` — **one surface, many bounded agents.** "Staff message one assistant" is true of the surface and false of the architecture. An agent is a manifest (id, vertical, workflow, mandate, context manifest version, escalation boundary, eval set, autonomy rung), not a personality. Named agent sets specified for restoration and for the dojo.
+- `arch.backtest_first` — the customer already has history with **known adjudicated outcomes**. Run the agent against it before it touches live work. Strongest available pre-sale demo, costs only compute, and for a new vertical it is the cheapest falsification of the thesis — which is why the week 9–12 sequence runs the restoration backtest **before** building the connector.
+- **agent-architecture.md** — the full spec: 10 layers (connectors → unified record → context → action space → runtime → agent hub → governance → case desk → evaluation → surface), the two-store rule (semantic vs authoritative), the connector data-class boundary (`owned` vs `mirrored`), assisted portal automation quarantined as its own connector class, build-vs-buy, a **weeks 1–12 build sequence**, and five open technical questions.
+- `agent-architecture.md` and `context-architecture.md` added to the linted `documents:` set (5 documents now scanned, strict-clean).
+
+### Changed
+- **MASTER-PLAN §2** — the automation ladder now leads with shadow: *"Nothing starts by acting."* And the standing rule made explicit: anything touching a customer or money keeps the tap regardless of how much autonomy a workflow has earned.
+- **MASTER-PLAN §7** — backtest-before-go-live added as a *proof* commitment, in the buyer's language.
+- **INVESTOR-MEMO** — the backtest → shadow → suggest → autopilot sequence stated as the defensible claim, with the reason it is only available in adjudicated verticals.
+
+### Note on the old spec
+`product-technical-spec.md` sections 1–3 (component library, compiler/IR, multi-tenancy, permissions, healing) **survive intact and remain the substrate reference.** Sections 4–5 are superseded. The architectural invariant is unchanged and now covers more surface: agents call declared, typed, allowlisted actions — tool actions *and* connector actions — and there is no path from an agent to a raw HTTP call.
+
 ## [1.5] — 2026-08-06 · Vertical selection given a technical criterion; context architecture written
 
 Founder input (structured vs unstructured segmentation; the Code Ninjas–HubSpot context page; Sapiom Studio) turned into [context-architecture.md](context-architecture.md).

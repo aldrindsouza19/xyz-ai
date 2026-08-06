@@ -45,6 +45,8 @@ documents:
   - MASTER-PLAN.md
   - INVESTOR-MEMO.md
   - product-technical-spec.md
+  - agent-architecture.md
+  - context-architecture.md
 
 # Meta documents — their job is to DISCUSS corrections, so they quote stale
 # values legitimately. Skipped by default; scan with --all.
@@ -62,6 +64,51 @@ meta_documents:
   - archive/master-plan-v3.md
 
 facts:
+
+  # ---------- AGENT ARCHITECTURE (2026-08-06, Oscilar + Sapiom design references) ----------
+  - id: arch.autonomy_ladder
+    value: >
+      FOUR rungs, not three. R0 record -> R1 SHADOW (agent decides and logs what it WOULD have
+      done; human works normally; ZERO external effect; exit on agreement + backtest above bar)
+      -> R2 suggest (one tap; exit on approved-with-no-edit over last 20 executions BY WORKFLOW
+      TYPE, plus the flagging test) -> R3 autopilot (capped, reversible, logged, auto-demotes on
+      drift). Shadow was the missing rung: it produces real accuracy numbers on the customer's
+      real work at zero risk to them, BEFORE anyone has to trust us, and it is how we get honest
+      gate data at customer #1 instead of after customer #10. Rules at every rung: customer-visible
+      and money-touching actions never reach R3 silently (preparation autonomous, release not);
+      the FLAGGING TEST (of the cases a human overrode, what share did the agent flag first) can
+      actually fail where an approval rate cannot; policy/threshold/prompt/manifest/action-set
+      changes ship as reviewable CHANGE PACKAGES, never auto-enforced; every autonomous action
+      writes a decision record (inputs, resolved entities, policy version, manifest version, model,
+      confidence, action taken, alternative not taken, undo handle).
+    stale: []
+    depends_on: [gate.clean_approval, arch.context_ladder]
+    note: Oscilar's shipped posture - "partial autonomy" within "established parameters, data sources, and governance rules"; rule-recommendation agent emits "recommended change packages" that are "never enforced automatically"; review pipeline covers bias/disparate impact, drift, approval authority, version control.
+
+  - id: arch.agent_hub
+    value: >
+      ONE SURFACE, MANY BOUNDED AGENTS. The master plan's "staff message one assistant" is true of
+      the SURFACE and false of the ARCHITECTURE. Oscilar's Agent Hub coordinates 30+ NARROW
+      specialized agents on a unified data layer, "trained on your SOPs and risk context", and
+      their results depend on that choice. An agent is a manifest, not a personality: id, vertical,
+      workflow, mandate (allowed actions, external-write permission, spend cap), context manifest
+      version, escalation boundary, eval set, autonomy rung. Agent-to-agent coordination is
+      explicit and logged; an agent needing something outside its mandate raises a case, it never
+      widens its own scope.
+    stale: []
+    note: Oscilar is the existence proof for our vertical criterion in the most regulated market there is - banking has all three properties (externally authored spec, external adjudication, identical across institutions). 100+ FIs incl. SoFi/MoneyGram/Nuvei, tens of billions of decisions/yr.
+
+  - id: arch.backtest_first
+    value: >
+      In the structured verticals the customer already has history with KNOWN ADJUDICATED OUTCOMES
+      (the last 200 supplements and whether each was approved; the last 500 submissions and whether
+      each bound; 12 months of funding submissions and which were held). Run the agent against that
+      history BEFORE it touches live work. This is the strongest pre-sale demo available to us, it
+      costs only compute, and for a new vertical it is the cheapest possible falsification of the
+      whole thesis - which is why the week 9-12 sequence runs the restoration backtest BEFORE
+      building the connector.
+    stale: []
+    depends_on: [market.vertical_criterion, metric.first_pass_acceptance]
 
   # ---------- CONTEXT ARCHITECTURE (2026-08-06, founder segmentation + technical derivation) ----------
   - id: market.vertical_criterion
