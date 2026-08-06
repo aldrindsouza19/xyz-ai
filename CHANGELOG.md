@@ -2,6 +2,41 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.4] — 2026-08-06 · Cold-read panel: the competitive section rebuilt on what is actually shipping
+
+Source: the "Jason test on V4" workflow — four zero-context cold readers (skeptical developer, seed investor, 12-person HVAC owner on Jobber, integration engineer who checked every named platform's developer docs), plus a fact-check pass and a competitor sweep. Verdict: **V4 passed the restatement test decisively** (four readers with nothing in common produced materially identical restatements, which V3 could not survive) and **failed on three checkable errors sitting exactly where a reader verifies first.**
+
+### Added
+- `fact.franchise_system_size` — Code Ninjas is **245 units (2026 FDD; 238 franchised)**, Entrepreneur lists 348 at −11%, and the system has contracted since 2021. The plan claimed **~800 locations**: wrong by 2–3×, and the one fact about our own business a stranger checks in a single search.
+- `fact.vertical_os_incumbents` — Lassie and Probook are **not** single-workflow agents. Lassie: "AI that can run small businesses, starting in dental," on top of existing practice-management software, 700+ practices, $10M+ ARR, $47M raised. Probook: "the AI operating system for home services," $40M from a16z and Sequoia. Plus autarc (YC), an agentic OS for energy installers run from WhatsApp. Our memo named a16z and Sequoia, so the reader's first click landed on a page contradicting our sentence.
+- `fact.incumbent_ai_shipped` — Square Managerbot (propose → approve → execute, ~1M businesses in open beta by Apr 2026, free with the subscription), Jobber Copilot (2024), Housecall Pro AI Team, Intuit's agent suite, HubSpot Breeze acting cross-stack via MCP, and **FranConnect "Frannie AI"** — franchise-specific agents inside the system that already holds franchisor SOPs, the most dangerous competitor to our specific wedge and absent from every prior draft.
+- `fact.platform_api_gating` — the per-platform access matrix. Brightwheel has no public developer program (**daycare is not enterable**); Boulevard is Premier/Enterprise-tier only; Vagaro requires per-merchant request, $10/mo and Vagaro card processing; Toast requires partner certification; **Jobber cuts draft apps off at 5 paying accounts**; QuickBooks requires an Intuit security assessment; HubSpot app installs need Super Admin — **which in a franchisor-run portal belongs to corporate.**
+- `fact.platform_tos_risk` — the Slack/Glean precedent (May 2025 Salesforce ToS revision barring persistent copies, indexes and LLM use). Context is now split into what is ours (SOPs, approval history, our own tool data) and what is a revocable mirror (contacts, appointments, transactions).
+- `fact.11x` and `fact.dojoos_evidence` — see Changed.
+- `gate.clean_approval` — the ≥95% gate, redefined so it can fail.
+- **MASTER-PLAN §3 platform access matrix** (8 platforms × write access / gate / our status) and a stated answer to "what happens when a platform says no."
+
+### Changed
+- **MASTER-PLAN §3 rebuilt.** "The incumbents' own AI is locked to its own silo" is deleted: it was refuted four lines earlier by our own §2 and by five shipped products. Replaced with the narrower true claim (an assistant inside one vendor runs only the part of the day inside that vendor) plus **the proof we owe: one workflow spanning two vendors that cannot be run from inside either.** Lassie/Probook reframed from "narrow, they validate us" to "the thesis is funded at $40M+ per vertical; what is open is the entry point." ServiceTitan and FranConnect added; Zapier rebuttal updated (Zapier Agents/Central and Airtable Omni exist now, so the argument is the owner's time, not capability).
+- `fact.11x` — "collapse on 70–80% churn" → **alleged**, first-quarter-specific, TechCrunch Mar 2025, **disputed by the company**, still operating (~86 employees), and the causal link to open-ended agent loops **dropped entirely** (it appears in no reporting). The COGS argument now stands on its own.
+- `fact.dojoos_evidence` — **"~17,000 lines" deleted.** LOC is a fortnight of agent output in 2026 and all four readers asked the same first question. Replaced with the capability-and-outcome table we owe (read vs write per system, auth mechanism, months in production, actions executed, actions overridden, hours freed and how measured), explicitly marked as not yet published rather than implied.
+- `gate.clean_approval` — split by blast radius. Internal actions ≥95% approved-with-no-edit over the last 20 executions; customer-visible and money-touching actions held higher with a stated blast radius and undo; standing promise that nothing texts a customer or sends an invoice without a tap. New opposing gate that can actually fail: **of the cases a human overrode, what share did the agent flag first.** A flat 95% gate passed by ignoring precisely the 5% §7 calls the place trust dies.
+- **§2 "One sentence: data consolidation + intelligence + tools + agents…" deleted** — unanimously nominated by all four readers as the worst line in either file and the same defect that got V3 called AI slop. Replaced with "Staff text one assistant instead of learning five systems."
+- **§2 mortgage flow** relabelled *target flow, unvalidated*, with the two things it exposes stated: lender criteria are weekly PDFs, not an API, and submission means assisted portal automation under the broker's credentials — which is why §7's old "we build on official APIs" claim had to go.
+- **§2 security line** — "never freestyle generated code, that is how AI apps leak data" was technically wrong (apps leak through bad auth, tenant isolation and secrets in logs) and cost a technical reader's trust. Replaced with the claim CLAUDE.md §4.5 already mandates: one fix ships to every customer at once.
+- **§4/§6 named internal critics stripped** ("Jason's generalizability objection", "as a friend put it while tearing our last draft apart"). The objections stay, the attributions go — three readers called it inside baseball, and one of them credited our sharpest business-model line to someone else.
+- **§4 $65/month recast as COGS, not price** — it was anchoring us at $65 while we argue value-based pricing, and it was where the HVAC owner stopped trusting the document.
+- **§4 sequence caveated** — if franchisee peers cannot install into the franchisor's HubSpot portal, cohort #1 is one enterprise sale and the order flips. Test scheduled in our own dojo.
+- **§7 no-code wall named** (per-tenant OAuth across 5–6 vendors, 30-day Square tokens, shared call quotas, at-least-once webhooks needing reconciliation, six independent deprecation clocks ≈ one permanent engineer) — the answer to "why not Airtable," which both prior drafts conceded and never closed.
+- **INVESTOR-MEMO** — same corrections, plus pilots recounted honestly (one internal deployment we own + two external pilots, not "two pilots"), and an explicit **[ask] placeholder**: the memo had no raise amount, runway, use of funds, price or market size, and two readers said it could not be modelled or forwarded.
+- Style: em-dash density halved (1.9 → 1.0 per 100 words in the master plan).
+
+### Not changed, deliberately
+- **"We do not compete with any of them. We operate them for the customer"** is retained verbatim. The HVAC owner named it the strongest line in either document: his first fear was being asked to leave Jobber after eight years of customer history, and nine words killed it. Only the universal "through their APIs" clause was removed. `fact.platform_api_gating`'s stale pattern was narrowed accordingly rather than the sentence being weakened.
+
+### Still owed (blocking, in OPEN-DECISIONS)
+D6 raise amount + runway + use of funds · D7 DojoOS outcome table from our own logs · D8 HubSpot install-rights test · D9 the third document (for the buyer: price range, one flow in the vertical's vocabulary, data/liability/kill-switch) · D10 the "XYZ" working name (it is Block's NYSE ticker, and Block owns Square).
+
 ## [1.0] — 2026-08-02 · Governance established
 
 ### Added

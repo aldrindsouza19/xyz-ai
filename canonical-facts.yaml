@@ -21,7 +21,7 @@
 # Never edit a number in a document without doing step 1.
 
 version: 1.0
-updated: 2026-08-05
+updated: 2026-08-06
 
 exemption_markers:
   - SUPERSEDED
@@ -62,6 +62,54 @@ meta_documents:
   - archive/master-plan-v3.md
 
 facts:
+
+  # ---------- COLD-READ PANEL FACTS (2026-08-06 V4 four-reader panel + fact-check) ----------
+  # Source: workflow "Jason test on V4" — 4 zero-context readers (skeptical dev, seed
+  # investor, 12-person HVAC owner, integration engineer) + fact-check + competitor sweep.
+  - id: fact.franchise_system_size
+    value: "Code Ninjas: 245 total units in the 2026 FDD (238 franchised, 7 company-owned). Entrepreneur's directory shows 348 with -11% growth; continuously-operating units fell 268 (2021) to 248 (2023). A CONTRACTING system. State it as ~250-350 with the source, and pre-empt the decline rather than let a franchise-literate reader find it."
+    stale: ['~?800[- ]location', '800 locations', '~800']
+    note: V3/V4 claimed "~800 locations" — wrong by 2-3x, and it is the one fact about our own business a stranger can check in one search.
+
+  - id: fact.vertical_os_incumbents
+    value: "Lassie and Probook are NOT single-workflow agents; they are this thesis, funded. Lassie (a16z, Jun 2026): 'AI that can run small businesses — starting in dental', sits ON TOP of existing practice-management software, 700+ practices across 49 states, $10M+ ARR, $47M raised, ~$250M valuation. Probook: 'the AI operating system for home services' — intake, scrubbing, messaging, outbound and dispatch as ONE integrated system, $40M ($34M a16z-led Series A + $6M Sequoia-led seed). Also autarc (YC): 'agentic OS for energy installers', run from WhatsApp/iMessage. Correct framing: the vertical-OS thesis is already funded at $40M+ per vertical; what is open is the ENTRY POINT."
+    stale: ['single-workflow vertical agents', 'each automates one deep workflow', 'excellent, narrow', 'dental billing', 'home-services dispatch']
+    note: Our memo names a16z and Sequoia, so a reader's first click lands on a page that says the opposite of our sentence.
+
+  - id: fact.incumbent_ai_shipped
+    value: "Incumbent SMB AI is shipped and cross-system, not 'to come' and not siloed. Square Managerbot (in Square Dashboard; monitors ops, drafts schedules, flags stock shortages; 'proposes an action, waits for the seller's approval and then executes'; ~1M businesses in open beta by Apr 2026; ChatGPT and Claude integrations Jul 2026; free with the subscription). Jobber Copilot (Oct 2024). Housecall Pro 'AI Team' including a booking CSR. Intuit's 'virtual team of AI agents' (and Intuit owns QuickBooks). HubSpot Breeze acts ACROSS the stack via the same MCP connectors we cite as our opening (remote MCP server GA Apr 2026). FranConnect 'Frannie AI': agents built for franchise and multi-location businesses, inside the system that already holds franchisor SOPs — the single most dangerous competitor to our specific wedge."
+    stale: ['locked to its own silo', 'equivalents to come', 'single-silo', 'their own AI beyond their silo']
+    note: "Locked to its own silo" was refuted four lines earlier by our own §2 in the same file.
+
+  - id: fact.platform_api_gating
+    value: "'We operate them through their APIs' is false as a universal present-tense claim. Brightwheel: no public developer program (bespoke partnerships only), so daycare is not enterable. Boulevard: API is a Premier/Enterprise-tier feature, so a base-plan salon is unreachable. Vagaro: per-merchant request, 5-7 business day wait, $10/month, and REQUIRES Vagaro card processing, so the customer's payment processor decides whether we can integrate; metered webhooks ($0.002/call over 5,000) put our chattiness on their bill. Toast: partner application plus certification, scoped to shared customers, documented history of moving integrators to revenue share. Jobber: Draft apps are cut off at 5 paying accounts, so the wall is customer #6. QuickBooks: production keys require Intuit legal/tech/security assessment including a third-party scan. HubSpot: installing a public app requires Super Admin or App Marketplace Access, re-requested on new scopes — and in a franchisor-run portal that permission belongs to CORPORATE. Roughly 2-3 of the 7 platforms we name are reachable self-serve."
+    stale: ['operate them for the customer, through their APIs', 'through their APIs\.', 'we build on official APIs and marketplaces']
+    note: >
+      The POSITIONING survives and must not be weakened — the HVAC cold reader named
+      "We do not compete with any of them. We operate them for the customer" the strongest
+      line in either document, because his first fear was being asked to leave Jobber after
+      eight years of history. What fails is the universal present-tense API clause attached
+      to it. Keep the sentence; delete "through their APIs"; carry the per-platform matrix
+      and a stated answer to "what happens when a platform says no".
+
+  - id: fact.platform_tos_risk
+    value: "Precedent for the terms-of-service kill: in May 2025 Salesforce rewrote the Slack API terms to bar bulk export, persistent copies, indexes and long-term stores, and to bar LLM use of Slack data; Glean lost the ability to index Slack overnight. Our stated moat (consolidated data plus context deepening weekly) is exactly that target. Split the context honestly: owner-authored SOPs, approval history and our own gap-tool data are ours and outside any platform's ToS; contacts, appointments and transactions are a REVOCABLE MIRROR."
+    stale: []
+
+  - id: fact.11x
+    value: "11x: the 70-80% churn figure is an ALLEGATION by former employees, specific to the first three months (TechCrunch, Mar 2025), and disputed by the company (self-reported 79% retention). 11x did not collapse; it operates with roughly 86 employees. No reporting attributes it to open-ended agent loops; the documented issues were product efficacy, revenue recognition on short trials, and unauthorized customer logos."
+    stale: ['collapse on 70–80% churn', 'collapse on 70-80% churn', '11x: 70–80% churn', '11x: 70-80% churn']
+    note: Churn is a retention failure; bounded per-customer AI cost is a COGS claim. Do not swap registers, and do not assert the causal link as fact.
+
+  - id: fact.dojoos_evidence
+    value: "Line count is not evidence. DojoOS is reported as capability plus OUTCOME: system / read or write / auth mechanism (sanctioned or not) / months in production / actions executed / actions overridden by a human / hours freed and how measured. Where the outcome numbers do not exist yet, say so explicitly — that is a stronger document than one that implies they do."
+    stale: ['~?17,000 lines', '17K lines', '17,000 lines']
+    note: All four cold readers asked the same first question. "Loaded" is not "used"; LOC in 2026 is a fortnight of agent output.
+
+  - id: gate.clean_approval
+    value: "The clean-approval gate is split by blast radius. INTERNAL actions (notes, moving data) ship at >=95%. CUSTOMER-VISIBLE or MONEY-TOUCHING actions carry a higher bar plus a stated blast radius and an undo. Denominator: approved with NO EDIT, per workflow type, over its last 20 executions. Opposing gate that can actually fail: of the cases a human overrode, what share did the agent flag first. Customer-facing promise: it can never text a customer or send an invoice without a tap, in any mode."
+    stale: ['≥95% clean-approval rate before it ships', 'at ≥95% clean-approval before it ships']
+    note: Approval rate measures agreement, not correctness. §7 names the 5% exception as where trust dies, and a flat 95% gate passes by ignoring exactly that.
 
   # ---------- POST-REVIEW FACTS (2026-08-03 CTO/CPO/investor review) ----------
   - id: workshop.status
