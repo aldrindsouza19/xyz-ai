@@ -65,6 +65,54 @@ meta_documents:
 
 facts:
 
+  # ---------- POSITIONING: LABOUR, NOT INTEGRATION (2026-08-06, Lassie + Probook teardown) ----------
+  - id: pitch.sell_labour
+    value: >
+      WE SELL LABOUR HOURS, NOT INTEGRATION. Integration is plumbing the buyer never sees and
+      never pays for; leading with it is an ENTERPRISE pitch aimed at a buyer who owns a systems
+      budget, and our buyer is the operator. The proof: Lassie's own message is "tens of hours of
+      labor you can't find", their competitive framing is "the incumbent was named Betty and she
+      quit two weeks ago", and their numbers are labour numbers (~200 admin hrs/practice/month,
+      80-100 of them insurance reconciliation, ~$200K/yr admin labour, ~160K US practices, 70%
+      still paid by paper check). Probook's numbers are the same from the other side: 22 dispatchers
+      to 10 at Del-Air on 15,000+ calls/month, 16 to 8 at Anthony with +20% average ticket, 10 to 22
+      techs per dispatcher, "operators add points to their EBITDA". Neither sells software.
+      "Integrate, don't compete" stays as an OBJECTION HANDLER (it kills the fear of being made to
+      leave Jobber) and must not be the lead.
+    stale: []
+    note: SMB is not a small enterprise. One person decides and also operates; they buy hours back and the end of a job they hate; deals die on onboarding effort, not on integration risk.
+
+  - id: pitch.one_block_first
+    value: >
+      EACH VERTICAL PACKAGE LEADS WITH ONE BLOCK OF WORK, NOT A SUITE. a16z's stated thesis for
+      Probook: vertical AI wins by "owning the hardest, most central decision in the business and
+      building outward from it." Probook took DISPATCH - which almost everyone building AI for the
+      trades skipped for three years because it is genuinely hard, producing "a stack of disconnected
+      point solutions, each owning a sliver of the customer, none of them talking to each other" -
+      and it is the decision that determines whether the operator makes money. Lassie took insurance
+      payment RECONCILIATION (80-100 of the 200 monthly hours), not "dental admin". Our §2
+      connect/fill-gaps/automate is a surface, not a decision. Which block leads per vertical is
+      empirical and is what customer-interviews.md exists to find; the test question is "what would
+      you hire someone to do tomorrow if you could find them?"
+    stale: []
+    depends_on: [pitch.sell_labour, market.vertical_criterion]
+
+  - id: gtm.do_the_job_first
+    value: >
+      VALIDATION IS DOING THE JOB, NOT INTERVIEWING ABOUT IT. Lassie's founders asked their first
+      customer to let them "come work for you 9-to-5 to actually do the job", then flew to ~100
+      practices in person to run implementations themselves. Probook's founder spent six summers in
+      the trades and time inside a $40M HVAC business; Sequoia's stated reason for backing him was
+      "most founders building for the trades have never worked in them. George has." We have this
+      for the dojo and NOWHERE ELSE - so every interview in a new vertical ends with the two-week
+      by-hand ask. Doing the work is also how the L1-L6 context corpus and the backtest files are
+      acquired. Two further transferable findings: resistance is BEHAVIOURAL (staff often prefer the
+      manual paper workflow, "simpler and more controllable"), and ONBOARDING is where the business
+      dies (Lassie: 1-2 weeks if already electronic, up to 8 WEEKS converting from paper checks).
+      Distribution is associations, study clubs and owner groups - these buyers are not on LinkedIn.
+    stale: []
+    note: Lassie charged their very first customer deliberately, to validate willingness to PAY rather than to complain - which is the honest counterweight to the "if it were free" interview question.
+
   # ---------- AGENT ARCHITECTURE (2026-08-06, Oscilar + Sapiom design references) ----------
   - id: arch.autonomy_ladder
     value: >

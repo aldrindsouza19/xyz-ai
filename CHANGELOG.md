@@ -2,6 +2,25 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.8] — 2026-08-06 · The pitch leads with labour, not integration; interview instrument written
+
+Founder correction: *"the pitch is more focused on integrating with tools, but we also need to focus on SMB — the customer is different from an enterprise."* Correct, and both proof-point companies confirm it. Teardown of [Lassie](https://www.lassie.ai/) and [Probook](https://www.probook.ai/) from their own materials, founder interviews and investor write-ups.
+
+### The finding
+**Neither company sells software.** Lassie's message is *"tens of hours of labor you can't find"*; their competitive framing is *"the incumbent was named Betty and she quit two weeks ago"*; their numbers are labour numbers (~200 admin hrs/practice/month, 80–100 of them insurance reconciliation, ~$200K/yr admin labour per practice, ~160K US practices, 70% still paid by paper check). Probook's are the same from the other side: Del-Air 22 dispatchers → 10 on 15,000+ calls/month; Anthony 16 → 8 with +20% average ticket; 10 → 22 techs per dispatcher; *"operators add points to their EBITDA."*
+
+### Added
+- `pitch.sell_labour` — we sell labour hours. Integration is plumbing the buyer never sees and never pays for; leading with it is an **enterprise** pitch aimed at a buyer who owns a systems budget, and ours is the operator. *Integrate-don't-compete stays as an objection handler* — it kills the fear of being made to leave Jobber — **and must not be the lead.**
+- `pitch.one_block_first` — **each package leads with one block of work, not a suite.** a16z's thesis for Probook, quoted: vertical AI wins by *"owning the hardest, most central decision in the business and building outward from it."* Probook took dispatch, which everyone skipped for three years because it is hard; Lassie took reconciliation, not "dental admin." Our §2 connect/fill-gaps/automate was a *surface*, not a decision.
+- `gtm.do_the_job_first` — Lassie's founders asked their first customer *"we need to come work for you 9-to-5 to actually do the job"*, then flew to ~100 practices in person. Probook's founder came up in the trades. **We have that for the dojo and nowhere else**, so every new-vertical interview ends with a two-week by-hand ask. Also captured: resistance is *behavioural* (staff often prefer the paper workflow, *"simpler and more controllable"*), onboarding is where the business dies (1–2 weeks electronic, **up to 8 weeks** converting from paper), and distribution is associations and study clubs, not LinkedIn.
+- **customer-interviews.md** — the instrument for this week's insurance broker, daycare and real estate conversations: the three-move sequence that converts the founder's *"if it were free, what would you outsource?"* into evidence; a 90-minute running order that forbids pitching until the last ten minutes; **the adjudication section, which is our own instrument and directly tests `market.vertical_criterion`** (a vertical whose owner cannot name a rejection event fails our criterion, and that is a valuable negative); the trust-boundary and system-ownership sections (D8 in every vertical); the two-week ask; a one-page walk-out sheet; and a falsifiable prior per vertical.
+
+### Changed
+- **MASTER-PLAN opening** — was *"software nobody has time to learn."* Now leads with the block of work nobody wants and nobody can hire for, named concretely in all three interview verticals, and with the consequence stated: the work does not pause when the seat empties, the owner absorbs it or the business does less.
+- **MASTER-PLAN §1** — reframed from a learning-burden problem to a **labour** problem, with Lassie's numbers and the Betty line as outside corroboration.
+- **MASTER-PLAN §2** — *"We take over a block of work, not a category of software."*
+- **MASTER-PLAN §4** — the one-block-first commitment added, with the a16z thesis and both companies' wedges named, and the choice of leading block flagged as empirical, pending the interviews.
+
 ## [1.7] — 2026-08-06 · Corpus staleness audit: the V3 residue found and quarantined
 
 Prompted by the founder's read that "we have stale specs and docs from V3." Measured rather than assumed: counted tools-era markers ($29, the 20-change allowance, Lovable/Base44/Replit, the Workshop tier, D90AR/living-tools) across every document.

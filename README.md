@@ -19,9 +19,10 @@
 | **2** | [INVESTOR-MEMO.md](INVESTOR-MEMO.md) | ~5 min | What an investor sees. Note the `[ask]` placeholder — that's D6, and it's yours |
 | **3** | [context-architecture.md](context-architecture.md) | ~20 min | **Why these verticals.** The counterparty criterion, the HubSpot Context teardown, the L0–L6 context ladder, Sapiom build-vs-buy |
 | **4** | [agent-architecture.md](agent-architecture.md) | ~30 min | **What we build.** Ten layers, the four-rung autonomy ladder with shadow mode, agent manifests, backtest-first, weeks 1–12 build sequence |
-| **5** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
-| **6** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D10 at the top — the five calls only you can make.** D1–D5 below are resolved and kept as record |
-| **7** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.6** are the current era, with the reasoning behind every change |
+| **5** | [customer-interviews.md](customer-interviews.md) | ~15 min | **The instrument for the broker/daycare/real-estate interviews.** What Lassie and Probook actually did, and the 90-minute running order |
+| **6** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
+| **7** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D10 at the top — the five calls only you can make.** D1–D5 below are resolved and kept as record |
+| **8** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.6** are the current era, with the reasoning behind every change |
 
 **If you have 25 minutes:** MASTER-PLAN only.
 **If you have an hour:** MASTER-PLAN → FEEDBACK-LOG F5 → OPEN-DECISIONS D6–D10.
@@ -66,6 +67,7 @@ MASTER-PLAN.md              ← the canonical plan (v4.1). Start here.
 INVESTOR-MEMO.md            ← the 2-page derivative for investors
 context-architecture.md     ← why these verticals; what an agent must know (L0-L6)
 agent-architecture.md       ← what we build: 10 layers, autonomy ladder, build sequence
+customer-interviews.md      ← the interview instrument (Lassie/Probook teardown + running order)
 dojo-os.md                  ← the prototype
 FEEDBACK-LOG.md             ← outside signal, verbatim (F5 = the cold-read panel)
 OPEN-DECISIONS.md           ← D6-D10 open; D1-D5 resolved, kept as record
