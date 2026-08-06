@@ -1,6 +1,14 @@
 # Competitive Analysis — The Small Software Platform
 **Prepared:** August 1, 2026 · **Basis:** the original master plan + primary market research
 
+> ⚠️ **AS OF 2026-08-06: superseded as the competitive reference.**
+> This analysis was written in the AI-builder era and maps the field against Lovable / Replit / Base44. The
+> current competitive picture — vertical AI operators (Lassie, Probook, autarc), the incumbents' shipped
+> assistants (Square Managerbot, Jobber Copilot, Housecall Pro, Intuit, Breeze), FranConnect's Frannie AI, and
+> the per-platform access matrix — lives in **[MASTER-PLAN §3](MASTER-PLAN.md)**, with the sweep recorded in
+> [FEEDBACK-LOG F5](FEEDBACK-LOG.md). Retained for the maintenance-layer and pricing-whitespace reasoning
+> (§6–§8), which still holds.
+
 > **CORRECTIONS (2026-08-03, post fact-check — the body below is otherwise preserved as the original analysis):**
 > **(1)** "84% non-technical" → **63–80%** (the 84% traced to an uncited blog). **(2)** "72% of AI apps contain hardcoded secrets" → misattributed; correct: **~45% (ShipSafe)**, 45–65% ship vulnerabilities (Escape.tech/Veracode/OX). **(3)** The −76% traffic swing is **H2 2025**, and Lovable's *ARR* grew $100M→$500M over the same window — cite both. **(4)** Base44 **added code export** and 60+ managed connectors (incl. Outlook/M365, gated at $50/mo) — the "no clean export / total lock-in" weakness below is outdated, and it also **deprecated custom backend functions** (moved *toward* constraint). **(5)** "Fix them before you notice" was retired as a promise (semantic failures are undetectable); the claim is now *autonomous fleet patching + component invariants*. **(6)** WhatsApp-first NA distribution was retired (D-decision: web PWA + SMS; WhatsApp at India entry). **(7)** The recommendations in §11 have all been executed; see MASTER-PLAN.md. **(8)** The operation layer (8090, Autonoma, Autessa, the verification wave) was absent from this map — see the Addendum and [MARKET-SIGNALS.md](MARKET-SIGNALS.md).
 **Audience:** Early investors, foundational team
