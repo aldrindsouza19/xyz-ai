@@ -1,8 +1,8 @@
 # XYZ
 
-**One assistant that runs the software a small business already pays for.** It connects to the systems they use, builds the small tools those systems don't cover, and automates the routine workflows across all of it — with the owner approving anything that matters.
+**We do the block of work a small business can't hire for.** One assistant — text, voice note, photo — takes over a defined block of a business's operations end to end: it works inside the systems they already use, builds the small tools those systems don't cover, and runs the routine workflows across all of it, with the owner approving anything that matters.
 
-> Staff text one assistant instead of learning five systems.
+> *"The incumbent was named Betty and she quit two weeks ago."* — Lassie's founder, on who this category actually competes with. We sell hours, not software.
 
 **Stage:** pre-seed. One prototype (DojoOS) running against our own dojo's real stack. Nothing else built.
 **Plan status:** MASTER-PLAN **v4.1** is current and cold-read tested. Five founder decisions (D6–D10) are open.
@@ -22,7 +22,7 @@
 | **5** | [customer-interviews.md](customer-interviews.md) | ~15 min | **The instrument for the broker/daycare/real-estate interviews.** What Lassie and Probook actually did, and the 90-minute running order |
 | **6** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
 | **7** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D10 at the top — the five calls only you can make.** D1–D5 below are resolved and kept as record |
-| **8** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.6** are the current era, with the reasoning behind every change |
+| **8** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.8** are the current era, with the reasoning behind every change |
 
 **If you have 25 minutes:** MASTER-PLAN only.
 **If you have an hour:** MASTER-PLAN → FEEDBACK-LOG F5 → OPEN-DECISIONS D6–D10.
@@ -84,7 +84,7 @@ canonical-facts.yaml        ← SOURCE OF TRUTH for every load-bearing number
 tools/check_consistency.py  ← the linter that enforces it (5 live documents scanned)
 tools/make_docx.js          ← markdown -> docx for the shareable deliverables
 CLAUDE.md                   ← change protocol. Read before editing anything
-CHANGELOG.md                ← version history (1.4-1.6 = current era)
+CHANGELOG.md                ← version history (1.4-1.8 = current era)
 archive/                    ← retired. Provenance only, do not cite
 ```
 
