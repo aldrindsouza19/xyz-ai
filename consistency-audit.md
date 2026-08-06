@@ -1,5 +1,9 @@
 > **RESOLVED — HISTORICAL ARTIFACT (2026-08-03).** Every finding in this audit has been repaired across three fix passes (see CHANGELOG 1.1–2.2 and EXECUTIVE-REVIEW.md §6); the linter now passes `--strict` clean with span-scoped exemptions and registry self-checks. File paths below reference the pre-repo location (`Personal/research/small-software-platform/`) and section numbers reference superseded document versions. Retained for provenance; do not fix from this list.
 
+
+> ⚠️ **AS OF 2026-08-06: HISTORICAL (tools era, Aug 2026).** This document is the raw contradiction sweep of the **tools-era** corpus. Historical output — it quotes superseded values by design.
+> Current documents: [MASTER-PLAN.md](MASTER-PLAN.md) (v4.1), [context-architecture.md](context-architecture.md), [agent-architecture.md](agent-architecture.md). See [README.md](README.md) for what is current and what is history.
+
 # Internal Consistency Audit — Three-Document Cross-Check
 
 Files audited (all read in full):

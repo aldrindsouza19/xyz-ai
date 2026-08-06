@@ -2,6 +2,29 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.7] — 2026-08-06 · Corpus staleness audit: the V3 residue found and quarantined
+
+Prompted by the founder's read that "we have stale specs and docs from V3." Measured rather than assumed: counted tools-era markers ($29, the 20-change allowance, Lovable/Base44/Replit, the Workshop tier, D90AR/living-tools) across every document.
+
+**Result: the four V4-era documents are clean (zero markers). Everything else is tools-era.**
+
+### The real finding — the registry, not the documents
+`price.first_tool` was correctly marked SUPERSEDED at the D5.2 pivot on 2026-08-05. **Its `propagates_to` was never discharged.** Thirteen facts still stood as canonical while describing the superseded $29-per-tool product: `price.ladder`, `price.allowance`, `econ.cogs_constrained`, `econ.cogs_open`, `econ.cogs_decomposition`, `econ.gross_margin`, `econ.arpu_customer_month`, `econ.max_cac`, `econ.ltv_swing`, `econ.cost_ratio`, `econ.margin_basis`, `econ.runtime_parity`, `metric.north_star`, `metric.d90ar`, `market.na_sam`, `market.som_y5`, `market.qualifying_pool`.
+
+This is precisely the failure [CLAUDE.md](CLAUDE.md) §2 step 4 was written to stop — *"you owe a recomputed SAM, SOM, LTV, max CAC, ARPU and gross margin; this is exactly the step that was skipped last time"* — repeated at the **pivot** rather than at a price change. **The linter could not catch it**: it detects stale *values* in prose, not superseded *concepts* in the registry. That limit is now stated in the README.
+
+### Added
+- `econ.v4_pricing_position` — the current canonical answer: suite per vertical priced against hours freed, points set in the first pilot, *"we will not publish numbers we haven't charged."* States explicitly that **no ARPU, LTV, max-CAC, SAM or gross-margin figure exists for this product yet** and that the tools-era numbers are not substitutes.
+- A quarantine banner in `canonical-facts.yaml` over the whole tools-era economics block, naming every quarantined id.
+- **D11** in OPEN-DECISIONS: leave the economics unquantified until pilot invoices exist (default, defensible, and consistent with what §6 already promises), or build a clearly-labelled assumption model because D6's ask needs arithmetic. What is not acceptable is the silent status quo.
+
+### Changed
+- **README.md rewritten.** It was entirely V3: wrong product description ("tools assembled from a component library… ninety seconds later"), wrong reading order, and it still listed D1–D4 as blocking four days after they were resolved. It is the front door and the first thing any new reader or AI session hits. Now carries a **what-is-current-vs-history table**, the D6–D10 blockers, the new reading order, and the linter's known limit.
+- **As-of banners** added to `EXECUTIVE-REVIEW.md`, `MARKET-SIGNALS.md`, `investor-panel-verdict.md`, `consistency-audit.md` — each stating what still applies (method, criticisms, mitigation-typing discipline, the D5/Lassie/context-flywheel reasoning) and what does not (product, prices, AI-builder competitors, Workshop tier).
+
+### Net position
+Current: MASTER-PLAN v4.1 · INVESTOR-MEMO · context-architecture · agent-architecture · the logs. Partly superseded: product-technical-spec §1–3 survive as substrate, §4–5 dead. Historical: five documents, all bannered. Linter strict-clean across 5 live documents.
+
 ## [1.6] — 2026-08-06 · Agent architecture spec; shadow mode; backtest-first
 
 The product spec is rewritten for the agentic product in [agent-architecture.md](agent-architecture.md). Design references: **Oscilar** (agentic risk platform for financial institutions) and **Sapiom agent.studio** (runtime).

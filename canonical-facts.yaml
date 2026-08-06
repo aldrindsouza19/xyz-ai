@@ -268,6 +268,40 @@ facts:
     value: "All gates are T+N from funding close: E0 T+2mo, E1 T+3mo, E2/E3 T+7mo, K-criteria re-based accordingly. Calendar dates from the Aug-2026 drafts are void."
     stale: ['by Dec 15,? 2026', 'Oct 31,? 2026', 'Mar 31,? 2027', 'by Jun 30,? 2027', 'Sep 30,? 2027', 'Dec 31,? 2027', '\(Aug – Dec 2026\)', 'Aug–Dec 2026']
 
+  # =====================================================================================
+  # ⚠️  TOOLS-ERA ECONOMICS (V3) — QUARANTINED 2026-08-06. NOT VALID FOR V4.1.
+  #
+  # Everything from here to the end of the market block was derived from the SUPERSEDED
+  # product: a self-serve fleet of tools at $29 / $19 / $12 with a 20-change allowance.
+  # `price.first_tool` was marked SUPERSEDED at the D5.2 pivot (2026-08-05) and its
+  # propagates_to was NEVER DISCHARGED — which is the precise failure CLAUDE.md §2 step 4
+  # was written to stop, repeated at the pivot instead of at a price change.
+  #
+  # These facts are retained because product-technical-spec.md §4-5 still references them
+  # and because the derivations are reusable. They MUST NOT be quoted, re-derived from, or
+  # put in front of an investor as current: price.ladder, price.allowance, econ.cogs_*,
+  # econ.gross_margin, econ.arpu_customer_month, econ.max_cac, econ.ltv_swing,
+  # econ.cost_ratio, econ.margin_basis, econ.runtime_parity, metric.north_star,
+  # metric.d90ar, market.na_sam, market.som_y5, market.qualifying_pool.
+  #
+  # The current position is `econ.v4_pricing_position` below. Re-derivation is D11.
+  # =====================================================================================
+
+  - id: econ.v4_pricing_position
+    value: >
+      CURRENT (V4.1). A suite per vertical, priced against HOURS FREED - never credits,
+      never per-seat, unlimited staff. Price points are set in the first pilot with real
+      invoices: "we will not publish numbers we haven't charged." The hypothesis to falsify
+      is hours freed x the buyer's own billed rate x capture rate. Pass-through admin fees
+      on payment flows only where a vertical's norms tolerate them. Costs are bounded by
+      design (templated, allowlisted actions rather than open-ended loops), and that COGS
+      claim must be re-modelled if metered third-party capabilities (Sapiom) are adopted.
+      NO ARPU, LTV, max-CAC, SAM or gross-margin figure exists for this product yet - the
+      tools-era numbers above are NOT substitutes. Re-derivation is blocked on D6 and on
+      first-pilot invoices.
+    stale: []
+    note: Quarantines the whole tools-era economics block. If someone asks "what's the ARPU", the honest answer is that we have not charged anyone yet, and that is the answer V4.1 commits to.
+
   # ---------- PRICING ----------
   - id: price.first_tool
     value: "SUPERSEDED by D5.2 (2026-08-05): suite-per-vertical priced against hours freed; points set in first pilot. Tool-era ladder ($29/$19/$12) retained for the record."

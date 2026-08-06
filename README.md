@@ -1,11 +1,13 @@
-# XYZ AI
+# XYZ
 
-**The Small Software Company** — managed small software for micro-businesses. Tools assembled from a platform-owned component library, never generated as code, run as a service that keeps them alive.
+**One assistant that runs the software a small business already pays for.** It connects to the systems they use, builds the small tools those systems don't cover, and automates the routine workflows across all of it — with the owner approving anything that matters.
 
-> A small business owner describes a problem in plain language and ninety seconds later has a working tool, shared with her two staff, that she never has to maintain.
+> Staff text one assistant instead of learning five systems.
 
-**Stage:** pre-seed, pre-Phase-0. Nothing is built. The plan is complete; the evidence is not.
-**Status:** ⚠️ 4 open decisions and 4 unrun experiments block the seed round. See below.
+**Stage:** pre-seed. One prototype (DojoOS) running against our own dojo's real stack. Nothing else built.
+**Plan status:** MASTER-PLAN **v4.1** is current and cold-read tested. Five founder decisions (D6–D10) are open.
+
+> ⚠️ **Read this before anything else.** This corpus pivoted twice. Documents written before **2026-08-06** describe a *different product* — a fleet of self-serve tools sold at $29/$19/$12 with a priced warranty, competing with Lovable and Replit. That product is superseded. The table under "What is current" tells you which documents survived. Do not quote a number or a claim from a superseded document.
 
 ---
 
@@ -13,63 +15,75 @@
 
 | # | Document | Time | Read it for |
 |---|---|---|---|
-| **1** | **[MASTER-PLAN.md](MASTER-PLAN.md)** | ~30 min | **The whole thing.** Self-contained: the case, the customer, the one bet, the cost argument, competitive differentiation, product design, technical architecture, business model, market, distribution, roadmap, risks, ask |
-| **2** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **The four calls that are yours.** Nothing else moves until these are made |
-| **3** | [investor-panel-verdict.md](investor-panel-verdict.md) | ~25 min | What five adversarial investor lenses found, all 21 objections, and the mitigation register with an honest scorecard |
-| **4** | [DECISION-LOG.md](DECISION-LOG.md) | ~15 min | Every question asked during development, the answer, and where it landed. **Use this as an index** — if you remember discussing something, it's here |
-| **5** | [product-technical-spec.md](product-technical-spec.md) | ~90 min | Buildable detail. For the founding engineer, not the first read |
-| **6** | [competitive-analysis.md](competitive-analysis.md) | ~20 min | The August 2026 landscape research the plan is built on |
+| **1** | **[MASTER-PLAN.md](MASTER-PLAN.md)** | ~25 min | **The whole thing.** The problem, what we sell, the competitive map with the platform access matrix, vertical selection, business model, proof owed, risks |
+| **2** | [INVESTOR-MEMO.md](INVESTOR-MEMO.md) | ~5 min | What an investor sees. Note the `[ask]` placeholder — that's D6, and it's yours |
+| **3** | [context-architecture.md](context-architecture.md) | ~20 min | **Why these verticals.** The counterparty criterion, the HubSpot Context teardown, the L0–L6 context ladder, Sapiom build-vs-buy |
+| **4** | [agent-architecture.md](agent-architecture.md) | ~30 min | **What we build.** Ten layers, the four-rung autonomy ladder with shadow mode, agent manifests, backtest-first, weeks 1–12 build sequence |
+| **5** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
+| **6** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D10 at the top — the five calls only you can make.** D1–D5 below are resolved and kept as record |
+| **7** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.6** are the current era, with the reasoning behind every change |
 
-**If you have 30 minutes:** MASTER-PLAN only.
-**If you have an hour:** MASTER-PLAN → OPEN-DECISIONS → the verdict's §2 and §3 (strongest and weakest part).
-**Before any external conversation:** all of 1–3, plus resolve D4.
+**If you have 25 minutes:** MASTER-PLAN only.
+**If you have an hour:** MASTER-PLAN → FEEDBACK-LOG F5 → OPEN-DECISIONS D6–D10.
+**Before you build anything:** add context-architecture and agent-architecture.
+**Before any external conversation:** resolve D6 (the ask) and D7 (the DojoOS outcome table). Both are gaps a reader will find in sixty seconds.
+
+---
+
+## What is current, what is history
+
+| Document | Status |
+|---|---|
+| MASTER-PLAN.md · INVESTOR-MEMO.md | **Current (v4.1).** Canonical |
+| context-architecture.md · agent-architecture.md | **Current (2026-08-06).** The spec set |
+| FEEDBACK-LOG.md · OPEN-DECISIONS.md · CHANGELOG.md · DECISION-LOG.md | **Current as records.** They quote superseded values on purpose |
+| dojo-os.md | **Current.** The prototype's own description |
+| product-technical-spec.md | ⚠️ **Partly superseded.** §1–3 (component library, compiler/IR, multi-tenancy, permissions, self-healing) survive as the substrate reference. §4–5 (product, GTM, market model, pricing) are dead. Carried forward, not maintained |
+| competitive-analysis.md | ⚠️ **Superseded as the competitive reference** by MASTER-PLAN §3. Kept for the whitespace and pricing reasoning in §6–8 |
+| investor-panel-verdict.md · EXECUTIVE-REVIEW.md · MARKET-SIGNALS.md · consistency-audit.md | ⚠️ **Historical (Aug 3–4, tools era).** Their reasoning is often still good; their product, prices and competitors are not |
+| archive/ | Provenance only. Do not cite |
 
 ---
 
 ## What's blocking
 
-### Four decisions — only you can make them ([OPEN-DECISIONS.md](OPEN-DECISIONS.md))
+**D1–D4 are resolved** (Aug 2–3) and **D5 is decided** (the pivot). The current blockers are **D6–D10**, all opened by the cold-read panel:
 
-| | Decision | Why it blocks |
-|---|---|---|
-| **D1** | Does the escape hatch exist? | The architectural invariant is the wall every other claim leans on. Provisionally enforced absolutely; the alternative is two visibly different product lines |
-| **D2** | Is the repair side capped? | The warranty caps *changes* and leaves *repairs* uncapped, customer-classified, with no boundary document |
-| **D3** | When does the clock start? | The Dec 15 gate needs a cohort window opening ~Sep 16 — pre-seed unraised, founder part-time. Unreachable as written |
-| **D4** | Re-run the money at $29 | **Do this first.** Nothing downstream was recomputed. Max CAC may now be ~$239, inside the PLG band — which would invalidate "paid acquisition is unaffordable," the stated reason GTM is partner-first |
-
-### Four experiments — only evidence closes them (MASTER-PLAN §20)
-
-| | Experiment | Gate | Date |
+| | Decision | Why it blocks | Effort |
 |---|---|---|---|
-| **E0** | Abandonment autopsy | "it broke" < 30% → the maintenance thesis is wrong | Sep 2026 |
-| **E1** | Coverage test | ≥70% → freeze architecture; <55% → thesis dead | Oct 31, 2026 |
-| **E2** | Third tool | ≥30% → platform business; <30% → utility pivot | Dec 15, 2026 |
-| **E3** | Cost & touch | Median GM ≥65%, p90-account GM ≥20% | Dec 2026 |
-
-Plus **one signed distribution LOI** — the panel's condition on the CAC objection, and the single highest-priority open item.
+| **D6** | The ask — amount, runway, use of funds | The memo cannot be modelled or forwarded without it | An hour of thinking |
+| **D7** | The DojoOS outcome table | Our only real evidence is reported in inputs, not outcomes. Every cold reader asked the same first question. **The credential question inside it is load-bearing** — if DojoOS reaches the franchisor's HubSpot via an unsanctioned token, the authorized-write thesis is unproven even at n=1 | You have the logs |
+| **D8** | HubSpot install-rights test | If a franchisee cannot install into the franchisor's portal, cohort #1 is one enterprise sale and the whole GTM sequence inverts. **Highest business consequence of anything open** | An afternoon |
+| **D9** | The buyer-facing third document | No price, no data/liability/kill-switch paragraph, no flow in a vertical's own vocabulary | A day |
+| **D10** | The name | "XYZ" is Block's NYSE ticker, and Block owns Square — now named as a direct competitor in §3 | A decision |
 
 ---
 
 ## Repo map
 
 ```
-MASTER-PLAN.md              ← the canonical plan. Start here.
-product-technical-spec.md   ← buildable spec (architecture, ToolSpec IR, components, chat model, metrics)
-investor-panel-verdict.md   ← adversarial review + mitigation register
-DECISION-LOG.md             ← every question, answer, and status
-OPEN-DECISIONS.md           ← the four founder calls
-competitive-analysis.md     ← Aug 2026 market research
-consistency-audit.md        ← raw output of the contradiction sweep
+MASTER-PLAN.md              ← the canonical plan (v4.1). Start here.
+INVESTOR-MEMO.md            ← the 2-page derivative for investors
+context-architecture.md     ← why these verticals; what an agent must know (L0-L6)
+agent-architecture.md       ← what we build: 10 layers, autonomy ladder, build sequence
+dojo-os.md                  ← the prototype
+FEEDBACK-LOG.md             ← outside signal, verbatim (F5 = the cold-read panel)
+OPEN-DECISIONS.md           ← D6-D10 open; D1-D5 resolved, kept as record
+DECISION-LOG.md             ← every question, answer and status. Use as an index
+
+product-technical-spec.md   ← ⚠️ tools-era. §1-3 survive as substrate; §4-5 dead
+competitive-analysis.md     ← ⚠️ superseded by MASTER-PLAN §3
+investor-panel-verdict.md   ← ⚠️ historical: adversarial review + mitigation register
+EXECUTIVE-REVIEW.md         ← ⚠️ historical
+MARKET-SIGNALS.md           ← ⚠️ historical, but the research method is reusable
+consistency-audit.md        ← ⚠️ historical: raw contradiction sweep
 
 canonical-facts.yaml        ← SOURCE OF TRUTH for every load-bearing number
-tools/check_consistency.py  ← linter that enforces it
-CLAUDE.md                   ← change protocol (read before editing anything)
-CHANGELOG.md                ← version history
-
-archive/                    ← retired. Provenance only, do not cite.
-  ORIGINAL_Master_Plan_Revised.docx   the document this all started from
-  THE-CASE.md                          consolidated into MASTER-PLAN.md
-  master-plan-v3.md                    consolidated into MASTER-PLAN.md
+tools/check_consistency.py  ← the linter that enforces it (5 live documents scanned)
+tools/make_docx.js          ← markdown -> docx for the shareable deliverables
+CLAUDE.md                   ← change protocol. Read before editing anything
+CHANGELOG.md                ← version history (1.4-1.6 = current era)
+archive/                    ← retired. Provenance only, do not cite
 ```
 
 ---
@@ -84,18 +98,20 @@ python3 tools/check_consistency.py --strict    # exit 1 on any hit
 python3 tools/check_consistency.py --unresolved   # what's blocked on a decision
 ```
 
-**Never edit a number in a document.** Edit it in `canonical-facts.yaml`, follow `propagates_to`, run the linter, fix every hit, log it in CHANGELOG. Full protocol in [CLAUDE.md](CLAUDE.md) — which future AI sessions in this directory pick up automatically.
+**Never edit a number in a document.** Edit it in `canonical-facts.yaml`, follow `propagates_to`, run the linter, fix every hit, log it in CHANGELOG. Full protocol in [CLAUDE.md](CLAUDE.md), which future AI sessions in this directory pick up automatically.
 
-**Current state:** 22 stale values (most downstream of D4) · 6 facts flagged UNRESOLVED/BLOCKING.
+**Current state:** strict-clean across all 5 live documents.
+
+**Known limit of the linter, stated plainly:** it catches stale *values*, not superseded *concepts*. The registry still carries the tools-era economics ($29/$19/$12 ladder, the 20-change allowance and everything derived from them) as canonical facts, because `product-technical-spec.md` still references them. **Those numbers describe the superseded product.** V4.1's position is a suite per vertical priced against hours freed, with no published price until we have charged one. See `econ.v4_pricing_position` in the registry.
 
 ---
 
 ## The one bet, for reference
 
-> A tool assembled from a platform-owned, security-reviewed component library — never from generated code — can cover enough of what micro-businesses need (≥70% of first requests) while staying homogeneous enough that **one patch fixes every customer's tool at once**, one failure taxonomy covers the whole fleet, one price can be honestly promised, and the AI never writes the security layer.
+> In verticals where a **counterparty has already written the specification, enforces it, and adjudicates every transaction** — insurance brokers on ACORD/CSIO, restoration contractors on Xactimate and carrier program rules, Canadian daycares on CWELCC funding rules, real estate on RESO, franchisees on the franchisor's manual — an agent can be given enough context to do the work correctly, and **the counterparty tells us whether it was right.** That external verdict is what makes autonomy measurable, sellable and safe, and almost no other small-business workflow has it.
 
-**The durable claim:** *"When a flaw is found — by anyone, in anything — we fix every customer in one push. They send a blog post."*
+**The durable claim:** *"We don't compete with the software you already run. We operate it for you."*
 
-**The claim a buyer repeats:** *"The AI decides WHAT your tool does. It never decides HOW your data is protected."*
+**The claim that closes:** *"We'll run it against your last two hundred files first, and show you how it would have done — before it touches anything."*
 
-**The structural difference:** they produce a codebase per user; we produce a row per user. Idle cost $4.53 → $0.12. Patch cost O(customers) → O(defect classes). They scale *up* — one app, many users. We scale *out* — many apps, few users each.
+**The structural difference:** the platforms' assistants each run the part of the day that happens inside their own system. A business's day crosses five. Nobody else sees across them, and nobody else has the record of what this owner approved, edited and overrode — with the counterparty's verdict attached to each one.

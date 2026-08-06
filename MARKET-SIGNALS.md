@@ -1,6 +1,9 @@
 # Market Signals — 8090, Chamath, and Where the Market Is Heading
 **2026-08-03 · Three research streams (8090.ai · Chamath's public record 2024–26 · the broader "AI eats SaaS" narrative), synthesized against our structural bets. Full stream reports in git history; every claim below carries its source in the streams.**
 
+> ⚠️ **AS OF 2026-08-06: HISTORICAL (tools era, Aug 2026).** This document is market research gathered during the **tools-era** and the pivot. Sections on Lassie, Sequoia services-as-software, the context flywheel and the D5 analysis are still the reasoning behind V4; the AI-builder competitive material and every price reference are superseded.
+> Current documents: [MASTER-PLAN.md](MASTER-PLAN.md) (v4.1), [context-architecture.md](context-architecture.md), [agent-architecture.md](agent-architecture.md). See [README.md](README.md) for what is current and what is history.
+
 ---
 
 ## 1. The bottom line
