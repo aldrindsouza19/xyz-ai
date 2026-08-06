@@ -21,7 +21,7 @@
 # Never edit a number in a document without doing step 1.
 
 version: 1.0
-updated: 2026-08-03
+updated: 2026-08-05
 
 exemption_markers:
   - SUPERSEDED
@@ -43,11 +43,14 @@ exemption_markers:
 # Live documents — stale values here are errors.
 documents:
   - MASTER-PLAN.md
+  - INVESTOR-MEMO.md
   - product-technical-spec.md
 
 # Meta documents — their job is to DISCUSS corrections, so they quote stale
 # values legitimately. Skipped by default; scan with --all.
 meta_documents:
+  - FEEDBACK-LOG.md
+  - dojo-os.md
   - investor-panel-verdict.md
   - EXECUTIVE-REVIEW.md
   - MARKET-SIGNALS.md
@@ -129,7 +132,7 @@ facts:
 
   # ---------- PRICING ----------
   - id: price.first_tool
-    value: "$29"
+    value: "SUPERSEDED by D5.2 (2026-08-05): suite-per-vertical priced against hours freed; points set in first pilot. Tool-era ladder ($29/$19/$12) retained for the record."
     note: First tool per month. Raised from $19 after the investor panel found flat-unlimited pricing was an unpriced warranty.
     stale: ['\$19/month per living tool', 'flat \$19', '\$12/tool/month', '\$9/tool-month', 'per living tool.*\$12']
     propagates_to: [market.na_sam, market.som_y5, econ.ltv, econ.max_cac, econ.arpu_customer_month, econ.gross_margin]

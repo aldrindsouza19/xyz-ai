@@ -49,7 +49,7 @@ The unbiased pass conceded three instances of motivated reasoning in prior analy
 
 **A11 · D5 DECIDED — the pivot to tools+workflows (2026-08-05).**
 Founder called it: workflow-automation-led, value = work-hours-freed-in-$, packaged (bookkeeping+inventory+staffing) not per-seat; segmentation F(ranchise) > S(tructured verticals: daycares/mortgage/insurance brokers — regulatory gates required) > U(nstructured); one-messaging-agent operation as the adoption principle (friend's doc); competitive set rebuilt around vertical SaaS incumbents (Jason). See OPEN-DECISIONS D5, FEEDBACK-LOG F1–F3. V4 rewrite pending with `outward-docs` skill.
-→ **DECIDED** · propagation owed
+→ **DECIDED** · **D5.2 integrate-don't-compete added 2026-08-05; V4 + INVESTOR-MEMO written under outward-docs skill; V3 archived.** Pricing facts from the tools era (per-living-tool ladder) are superseded pending the pilot-priced suite model
 
 ---
 
