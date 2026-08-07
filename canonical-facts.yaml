@@ -307,7 +307,19 @@ facts:
       assembled per WORKFLOW via a declared manifest, never per business; every layer carries a
       TTL and degrades to suggest-only when stale.
     stale: []
-    note: HubSpot's Context page (Business/Customers/Team & Processes/Custom + knowledge vaults) is entirely L0 - context for GENERATION, not for ACTION. Use their own field list as the exhibit for why a single-vendor context page cannot reach L1-L6.
+    note: >
+      HubSpot's Context page (Business/Customers/Team & Processes/Custom + knowledge vaults) is
+      entirely L0 - context for GENERATION, not for ACTION. Use their own field list as the exhibit
+      for why a single-vendor context page cannot reach L1-L6.
+      PLAIN-LANGUAGE RENDERING for outward documents, since none of this vocabulary may appear there
+      (CLAUDE.md §4b): "For software to DO a job rather than store records about it, it has to know
+      the job - the rules, the steps, the paperwork, and what 'done right' looks like. Usually that
+      knowledge sits in the owner's head, and getting it out is the expensive part. In these
+      businesses most of it is already written down by someone on the outside, and it is the same for
+      every firm." That sentence is the context thesis, the agentic claim and the replication argument
+      in one, and it is why market.vertical_criterion is a TECHNICAL selection rule and not a market
+      preference. The per-firm remainder is learned by working alongside them (the L6 flywheel), and
+      the judgment stays with the professional.
 
   # ---------- COLD-READ PANEL FACTS (2026-08-06 V4 four-reader panel + fact-check) ----------
   # Source: workflow "Jason test on V4" — 4 zero-context readers (skeptical dev, seed
