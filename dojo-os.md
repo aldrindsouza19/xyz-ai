@@ -1,9 +1,9 @@
 # DojoOS — The Real One
-**Updated 2026-08-04 after locating the original at `~/CodeNinjas/DojoOS/` (built March–April 2026 — four months BEFORE the xyz-ai master plan existed). This supersedes the reconstructed brief; the reconstruction is in git history.**
+**Updated 2026-08-04 after locating the original at `~/Code Ninjas/DojoOS/` (built March–April 2026 — four months BEFORE the xyz-ai master plan existed). This supersedes the reconstructed brief; the reconstruction is in git history.**
 
 ## What actually exists
 
-A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director ($55–75K/yr) at CodeNinjas Coquitlam (#15 of 67 nationally; $32K/mo revenue; the diagnosed problem: 91st-percentile lead generation, 34th-percentile conversion — "the best marketer and worst closer in the network").
+A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director ($55–75K/yr) at Code Ninjas Coquitlam (#15 of 67 nationally; $32K/mo revenue; the diagnosed problem: 91st-percentile lead generation, 34th-percentile conversion — "the best marketer and worst closer in the network").
 
 **Architecture as built:** 8 planned agents (Sales, Student Experience, Marketing, KPI, Operations, Communications, Research, Finance Orchestrator — five implemented in code), running on a Mac Mini at ~$65/mo opex. Three knowledge layers: **5,200+ ChromaDB passages from 15 franchise playbooks + IMPACT curriculum + 20 CD knowledge-transfer files** (the SOP layer); a structured data cache (51 months of KPIs, 1,450 student records, 963 attrition records with causes, ads history); and per-agent memory. Governance that independently converges on xyz-ai's instincts: **every factual claim must cite a playbook page; every recommendation carries a confidence score; every action is logged; owner approval gates output; a conflict hierarchy (Finance wins) resolves inter-agent disputes.** Learning: corrections become permanent rules; overrides and quick-approvals are implicit signals; insights propagate cross-agent; weekly self-review.
 
@@ -37,4 +37,4 @@ A working system, not a document: **~17,300 lines of Python** (FastAPI backend),
 4. **Deployment status unknown:** the repo's activity ends April 7, 2026. Whether DojoOS ran in production April→August — approval rates, corrections, KPI movement, what the owners overrode — is the single most valuable unharvested dataset in the company. **Open question for the founder.**
 
 ## Status
-Feeds D5 as its strongest evidence. Not yet merged into the master plan (pending the D5 call). The original strategy docs remain canonical at `~/CodeNinjas/DojoOS/{DojoOS-Product-Strategy.md, BUSINESS-STRATEGY.md}`.
+Feeds D5 as its strongest evidence. Not yet merged into the master plan (pending the D5 call). The original strategy docs remain canonical at `~/Code Ninjas/DojoOS/{DojoOS-Product-Strategy.md, BUSINESS-STRATEGY.md}`.

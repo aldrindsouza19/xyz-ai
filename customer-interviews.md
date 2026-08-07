@@ -48,7 +48,7 @@ Lassie were, in their own words, *adamant about charging even the very first cus
 
 - **Resistance is behavioural, not technical.** Lassie's co-founder found that staff often *prefer* the manual paper workflow, finding it *"simpler and more controllable than navigating digital interfaces."* The person whose job you are automating is in the room, and they may resist even when the owner is sold.
 - **Onboarding is where the business dies.** Lassie quotes 1–2 weeks for a practice already set up for electronic payments, and **up to 8 weeks** for one converting from paper checks. Ask about the equivalent conversion cost in every vertical, because it is the difference between a good demo and a real business.
-- **Distribution is associations and study clubs**, not LinkedIn or cold outreach, because these owners are not reachable that way. Your CodeNinjas owners' group is exactly this asset for franchises; ask each interviewee what theirs is.
+- **Distribution is associations and study clubs**, not LinkedIn or cold outreach, because these owners are not reachable that way. Your Code Ninjas owners' group is exactly this asset for franchises; ask each interviewee what theirs is.
 
 ---
 

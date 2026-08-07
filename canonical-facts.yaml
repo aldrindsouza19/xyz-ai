@@ -282,8 +282,8 @@ facts:
   # investor, 12-person HVAC owner, integration engineer) + fact-check + competitor sweep.
   - id: fact.franchise_system_size
     value: "Code Ninjas: 245 total units in the 2026 FDD (238 franchised, 7 company-owned). Entrepreneur's directory shows 348 with -11% growth; continuously-operating units fell 268 (2021) to 248 (2023). A CONTRACTING system. State it as ~250-350 with the source, and pre-empt the decline rather than let a franchise-literate reader find it."
-    stale: ['~?800[- ]location', '800 locations', '~800']
-    note: V3/V4 claimed "~800 locations" — wrong by 2-3x, and it is the one fact about our own business a stranger can check in one search.
+    stale: ['~?800[- ]location', '800 locations', '~800', 'CodeNinjas']
+    note: V3/V4 claimed "~800 locations" — wrong by 2-3x, and it is the one fact about our own business a stranger can check in one search. The brand is "Code Ninjas", two words; "CodeNinjas" is now a stale pattern because a franchise-literate reader notices, and it is the same class of error as the unit count.
 
   - id: fact.vertical_os_incumbents
     value: "Lassie and Probook are NOT single-workflow agents; they are this thesis, funded. Lassie (a16z, Jun 2026): 'AI that can run small businesses — starting in dental', sits ON TOP of existing practice-management software, 700+ practices across 49 states, $10M+ ARR, $47M raised, ~$250M valuation. Probook: 'the AI operating system for home services' — intake, scrubbing, messaging, outbound and dispatch as ONE integrated system, $40M ($34M a16z-led Series A + $6M Sequoia-led seed). Also autarc (YC): 'agentic OS for energy installers', run from WhatsApp/iMessage. Correct framing: the vertical-OS thesis is already funded at $40M+ per vertical; what is open is the ENTRY POINT."

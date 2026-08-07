@@ -5,7 +5,7 @@ Small businesses run on software nobody has time to learn. XYZ is one assistant 
 
 ## The problem, live
 
-Last week our CodeNinjas franchise was moved onto a HubSpot scheduler by the franchisor. The owners' group chat, mid-rollout: *"its getting harder and more complicated...anyone of u guys r expert with hubspot now??"* Small businesses don't lack software — they drown in it. Every system assumes someone has time to configure and operate it. That someone is the owner, at night.
+Last week our Code Ninjas franchise was moved onto a HubSpot scheduler by the franchisor. The owners' group chat, mid-rollout: *"its getting harder and more complicated...anyone of u guys r expert with hubspot now??"* Small businesses don't lack software — they drown in it. Every system assumes someone has time to configure and operate it. That someone is the owner, at night.
 
 ## What we sell
 
