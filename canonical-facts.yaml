@@ -163,6 +163,33 @@ facts:
     stale: ['[Dd]ata consolidation \+ intelligence \+ tools', 'learning five systems', 'across five systems',
             'assistant — reached by text, voice note, or photo', 'One assistant — text, voice note, or photo']
 
+  - id: pitch.two_sources_of_confidence
+    value: >
+      There are TWO reasons a customer can trust this before it runs, and the plan must carry both.
+      (1) VERTICAL STANDARDISATION - the work is specified from outside and is the same for every
+      firm in the trade (same forms, carriers, filings, rules), so a package arrives already knowing
+      the standard workflow instead of starting blank, and the SECOND customer in a vertical costs a
+      fraction of the first. This is the scalability/margin argument and it is what makes this a
+      software company rather than a consultancy. (2) PER-CUSTOMER CALIBRATION - backtest against
+      their own adjudicated history, then shadow, then suggest, then autopilot. What is firm-specific
+      is the smaller part (which carriers they favour, how a checklist bends, the judgment on a
+      marginal case) and THE JUDGMENT STAYS WITH THE PROFESSIONAL - confirmed unprompted by interview
+      01 ("the action taken here must be solely done by the insurance broker").
+    stale: []
+    depends_on: [market.vertical_criterion, arch.backtest_first]
+    note: Ivan also cautioned the judgment step is NOT uniform across brokers, so do not extend the standardisation claim from the PROCEDURE to the DECISION.
+
+  - id: metric.package_coverage_on_arrival
+    value: >
+      UNMEASURED AND LOAD-BEARING. The share of a new firm's daily work that the standard vertical
+      package covers ON ARRIVAL, before any customisation. High = a software company with replication
+      economics; low = a consultancy that resells bespoke work. No number exists and none may be
+      asserted anywhere in the corpus. Added to the MASTER-PLAN §7 prove-first list; reported honestly
+      after the second customer in the first vertical. Beware the tempting unearned quantifiers here -
+      "most", "the bulk", "the majority" - all of them are this number in disguise.
+    stale: ['covers the majority of', 'covers the bulk of the daily']
+    depends_on: [pitch.two_sources_of_confidence]
+
   - id: pitch.one_block_first
     value: >
       EACH VERTICAL PACKAGE LEADS WITH ONE BLOCK OF WORK, NOT A SUITE. a16z's stated thesis for

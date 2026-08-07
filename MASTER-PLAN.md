@@ -8,7 +8,9 @@ It is not work anyone is bad at or avoiding. It is repetitive, it grows with the
 
 XYZ does that work. The business gets **one interface** instead of a stack of logins — staff send a message the way they already message each other — and behind it XYZ takes over a defined block of operations and runs it end to end: it **integrates with the systems and tools the business already uses**, builds the small tools those systems don't cover, runs the workflows across all of it, and holds the whole picture in one place, with the owner approving anything that matters. Sold as a package per type of business, priced against the hours it gives back.
 
-**And we prove it before it touches anything.** These businesses have done this work hundreds of times, and the outcome of every past file is known. We run the assistant across that history first and show the owner how it would have handled their own cases — where it agreed with them, where it did not, and how often. Only then does it go near live work, and even then it watches and drafts before it acts.
+**Most of this work is not custom.** In the businesses we start with, it is defined from the outside: the same forms, the same carriers, the same filings, the same rules for every firm in the trade. So a package arrives already knowing the standard workflow instead of starting from a blank page, and the second customer in a vertical costs a fraction of the first. What is specific to a firm is the smaller part — which carriers they favour, how a checklist bends for a particular client, the judgment call when a case is marginal — and that judgment stays theirs.
+
+**And we prove the fit before touching anything.** These businesses have done this work hundreds of times, and the outcome of every past file is known. We run the assistant across that history and show the owner where it would have agreed with them and where it would not. Only then does it go near live work, and even then it watches and drafts before it acts.
 
 ---
 
@@ -113,7 +115,7 @@ Costs are engineered, not hoped: the assistant's actions are templated and allow
 
 ## 7. Proof we owe, and real risks
 
-**Prove first (own dojo + one broker pilot):** measured hours freed per week per business, and the cost to replicate a package into the second business and then the second vertical.
+**Prove first (own centre + one broker pilot):** measured hours freed per week per business; the cost to replicate a package into the second business and then the second vertical; and **the share of a new firm's daily work the standard vertical package covers on arrival, before any customisation.** That last number is the one the whole model rests on — it is the difference between a software company and a consultancy — and we have not measured it. It is asserted nowhere in this document and reported honestly after the second customer in the first vertical.
 
 **And prove it before we touch anything.** In these verticals the customer already has history with known outcomes: the last two hundred supplements and whether each was approved, twelve months of funding submissions and which were held. We run the agent against that history first, on paper, and show the buyer how it would have done on their own past work. Then shadow mode on live work, still touching nothing. A customer sees real numbers on their real business before they are asked to trust anything — and for a new vertical, a failed backtest is the cheapest possible way to find out we are wrong.
 
