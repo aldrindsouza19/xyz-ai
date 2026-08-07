@@ -334,6 +334,28 @@ facts:
     stale: ['single-workflow vertical agents', 'each automates one deep workflow', 'excellent, narrow', 'dental billing', 'home-services dispatch']
     note: Our memo names a16z and Sequoia, so a reader's first click lands on a page that says the opposite of our sentence.
 
+  - id: risk.compliance_bar_regulated_verticals
+    value: >
+      THE COMPLIANCE BAR IS THE ENTRY TICKET IN REGULATED VERTICALS, AND IT IS UNCOSTED IN OUR PLAN.
+      Focal's published posture is the standard we would be measured against in Canadian financial
+      advice: SOC 2 TYPE II (continuously monitored via Vanta), SEC/FINRA/OPC/PIPEDA alignment,
+      AES-256 at rest and TLS 1.2+ in transit, Microsoft Azure, A DEDICATED DATA CENTRE IN TORONTO
+      (Canadian data residency), a published commitment that NO CUSTOMER DATA IS EVER USED TO TRAIN
+      OR FINE-TUNE MODELS, NO MEETING AUDIO OR VIDEO EVER STORED, and a VISIBLE meeting bot designed
+      so that consent is implied under PIPEDA - which they then use offensively against botless
+      competitors. Consequences for us: (1) SOC 2 Type II is a CLOCK, not a document - a 3-12 month
+      observation window of evidenced operating controls, so it cannot be acquired in the quarter it
+      is needed; (2) data residency is an ARCHITECTURE decision taken before building, not a setting;
+      (3) our no-training commitment must exist IN WRITING before any customer proposal (D9);
+      (4) consent and disclosure design is a product surface, not a legal appendix. ON-RAMP: the
+      first two weeks (doing the work by hand under the firm's supervision) and a metadata-only
+      backtest are service arrangements under an agreement with the firm, not platform certification -
+      genuine, but it expires the moment we hold client data at any scale. NOT IN THE WEEKS 1-12
+      BUILD SEQUENCE and not in any budget.
+    stale: []
+    depends_on: [fact.focal_insurance]
+    note: Focal turned a compliance constraint into a product decision and then into a competitive attack. That is the standard, and it is a design lesson worth stealing regardless of which vertical we lead with.
+
   - id: fact.focal_insurance
     value: >
       FOCAL (meetwithfocal.com) - the closest competitor found to date, because it is in OUR FIRST
@@ -354,7 +376,16 @@ facts:
       first-pass-acceptance measurement. DO NOT ASSUME THE GAP - ask Ivan whether he has seen or
       tried Focal. That is a free competitive read and it is now on the round-2 agenda.
     stale: []
-    note: Also a positive signal - someone raised $5M for this exact buyer, which validates the vertical the same way Lassie and Probook validate the thesis. What it removes is the claim that nobody is here yet.
+    note: >
+      Also a positive signal - someone raised $5M for this exact buyer, which validates the vertical
+      the same way Lassie and Probook validate the thesis. What it removes is the claim that nobody
+      is here yet. UPDATE 2026-08-06: Ivan Chen sent Focal to us himself, which answers round-2 item 8
+      in part - he is AWARE. Still unknown, and now the first question of round 2: is he flagging it,
+      evaluating it, or already using it. Traction is dealer-level (advisors at Manulife, IPC,
+      Financial Horizons, IA Private Wealth, Designed Wealth Management, WorldSource, CI Financial),
+      and in Canadian advice the dealer often approves the advisor's tech stack - the same gatekeeper
+      problem as D8, with Focal already inside it. Their message is ours, said first: "they didn't
+      need another tool, they needed their time back." Full teardown: competitors/focal.md
 
   - id: fact.incumbent_ai_shipped
     value: "Incumbent SMB AI is shipped and cross-system, not 'to come' and not siloed. Square Managerbot (in Square Dashboard; monitors ops, drafts schedules, flags stock shortages; 'proposes an action, waits for the seller's approval and then executes'; ~1M businesses in open beta by Apr 2026; ChatGPT and Claude integrations Jul 2026; free with the subscription). Jobber Copilot (Oct 2024). Housecall Pro 'AI Team' including a booking CSR. Intuit's 'virtual team of AI agents' (and Intuit owns QuickBooks). HubSpot Breeze acts ACROSS the stack via the same MCP connectors we cite as our opening (remote MCP server GA Apr 2026). FranConnect 'Frannie AI': agents built for franchise and multi-location businesses, inside the system that already holds franchisor SOPs — the single most dangerous competitor to our specific wedge."

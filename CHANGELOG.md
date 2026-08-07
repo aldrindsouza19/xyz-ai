@@ -2,6 +2,28 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.11] — 2026-08-06 · Focal teardown: the compliance bar is the entry ticket, and it is uncosted
+
+Ivan Chen sent us Focal himself. Full feature and security teardown in **[competitors/focal.md](competitors/focal.md)** (new `competitors/` directory).
+
+### The finding that matters most is not a feature
+- `risk.compliance_bar_regulated_verticals` — Focal's published posture is the standard we would be measured against: **SOC 2 Type II** (continuously monitored via Vanta), SEC/FINRA/OPC/PIPEDA alignment, AES-256 + TLS 1.2+, Azure, **a dedicated data centre in Toronto** for Canadian data residency, a published commitment that **no customer data is ever used to train or fine-tune models**, **no meeting audio or video ever stored**, and a **visible** meeting bot designed so consent is implied under PIPEDA — which they then turn offensively on botless competitors.
+- **What that costs us, and none of it is in the plan.** SOC 2 Type II is a *clock*, not a document: months of evidenced operating controls, so it cannot be acquired in the quarter it is needed. Data residency is an architecture decision taken before building. Our no-training commitment must exist in writing before any proposal (D9). Consent design is a product surface, not a legal appendix.
+- **The on-ramp is real but short.** Two weeks of doing the work by hand under the firm's supervision, and a metadata-only backtest, are service arrangements under an agreement with the firm rather than a platform certification. That ends the moment we hold client data at any scale.
+
+### Traction and message — both uncomfortable
+Advisors at **Manulife, IPC, Financial Horizons, IA Private Wealth, Designed Wealth Management, WorldSource and CI Financial.** In Canadian advice the dealer often approves the advisor's stack — the D8 gatekeeper problem, with a competitor already inside it. And their founder's line is ours, said first: ***"They didn't need another tool, they needed their time back."*** We do not get to out-message that.
+
+### Feature overlap, honestly
+Real: follow-up email drafting, intake forms, **application auto-fill**, KYC/onboarding, data extraction, CRM write-back, **Zoho** integration, *"form-filling and data entry on autopilot"* with *"human-in-the-loop guardrails"*, and **400+ fields auto-populated in Conquest from a conversation**. Possibly distinct, recorded as hypotheses rather than differentiators: their centre of gravity is the *meeting* while Ivan's block runs over the following *days* (document chase across email/text/WhatsApp, then per-carrier portals); the renewal loop; the autonomy ladder; adjudication measurement; gap tools.
+
+### Added
+- **D13 — is insurance/financial planning still vertical #1?** We chose it on the counterparty criterion before knowing what was in it. **Restoration** is on our own list with the strongest adjudication signal of the five (the supplement is a third-party money decision on every job), **no equivalent competitor found**, and none of the PIPEDA-grade data burden. Options: insurance anyway and start the compliance clock now; restoration first with **Ivan as design partner #1 rather than customer #1**; or franchise first as originally sequenced. Decide after round 2.
+- **MASTER-PLAN §7** — the security bar added to the risk paragraph, with the clock stated: SOC 2 Type II cannot be bought in the quarter it is needed, and which vertical we lead with determines when that clock starts.
+
+### Round-2 item 8 is partly pre-answered
+Ivan is **aware**. That kills "distribution here is untouched." The open question, now first on the round-2 agenda: is he *flagging* it, *evaluating* it, or *already using* it.
+
 ## [1.10] — 2026-08-06 · Focal found: the closest competitor yet, in vertical #1
 
 Founder surfaced [Focal](https://meetwithfocal.com/). It matters more than anything in the earlier competitor sweep because it is in **our first vertical and our own country**.
