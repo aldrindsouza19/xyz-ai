@@ -131,7 +131,15 @@ facts:
       "Integrate, don't compete" stays as an OBJECTION HANDLER (it kills the fear of being made to
       leave Jobber) and must not be the lead.
     stale: []
-    note: SMB is not a small enterprise. One person decides and also operates; they buy hours back and the end of a job they hate; deals die on onboarding effort, not on integration risk.
+    note: >
+      SMB is not a small enterprise: one person decides and also operates, and deals die on
+      onboarding effort rather than integration risk. TONE CORRECTION (founder, 2026-08-06):
+      do NOT frame the work as something "nobody wants to do" - that diminishes the buyer and
+      the people doing it. The work is REPETITIVE, it GROWS with the business, and it lands on
+      the LEAST REPLACEABLE person because there is nobody else to give it to. The gain we sell
+      is therefore two-axis: (1) the expert's time returned to the judgment calls only they can
+      make, and (2) a single view of the business, because the work is scattered across systems
+      that were never designed to talk to one another and nobody holds the whole picture.
 
   - id: pitch.one_block_first
     value: >
