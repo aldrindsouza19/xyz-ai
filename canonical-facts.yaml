@@ -334,6 +334,28 @@ facts:
     stale: ['single-workflow vertical agents', 'each automates one deep workflow', 'excellent, narrow', 'dental billing', 'home-services dispatch']
     note: Our memo names a16z and Sequoia, so a reader's first click lands on a page that says the opposite of our sentence.
 
+  - id: fact.focal_insurance
+    value: >
+      FOCAL (meetwithfocal.com) - the closest competitor found to date, because it is in OUR FIRST
+      VERTICAL and OUR COUNTRY. "The AI Assistant for Canadian Financial Advisors"; "Deepen client
+      relationships. Close more AUM. Reclaim 10+ hours every week." $5M raised Oct 2025, investors
+      are named Canadian and US advisors (Jason Pereira / Woodgate, Jamie Hopkins, Michael Batnick /
+      Ritholtz) - i.e. industry distribution we do not have. Capability: captures the client meeting,
+      extracts structured data fields, COMPLETES INTAKE FORMS, AUTO-FILLS APPLICATIONS, drafts client
+      emails, runs KYC/onboarding workflows, syncs into AMS and CRM. 130+ integrations including
+      Salesforce, Redtail, Dynamics 365, MoneyGuide, eMoney, Conquest and ZOHO CRM - which is exactly
+      what interview 01's brokerage runs. SOC 2 Type II, PIPEDA/SEC/FINRA aligned, on Azure. Reported
+      results: 12-15 hrs/week saved; a 20-minute process cut to under 5.
+      OVERLAP WITH OUR WEDGE IS PARTIAL AND REAL: follow-up drafting, intake forms and application
+      fill are inside the block interview 01 named. HYPOTHESISED DIFFERENCE, UNVERIFIED: Focal's
+      primitive is the MEETING and it hands the advisor a prepared file, whereas the block Ivan
+      described runs over the following DAYS (chasing documents across email/text/WhatsApp, then the
+      carrier portal work), and we see no evidence of an autonomy ladder, shadow mode, backtesting or
+      first-pass-acceptance measurement. DO NOT ASSUME THE GAP - ask Ivan whether he has seen or
+      tried Focal. That is a free competitive read and it is now on the round-2 agenda.
+    stale: []
+    note: Also a positive signal - someone raised $5M for this exact buyer, which validates the vertical the same way Lassie and Probook validate the thesis. What it removes is the claim that nobody is here yet.
+
   - id: fact.incumbent_ai_shipped
     value: "Incumbent SMB AI is shipped and cross-system, not 'to come' and not siloed. Square Managerbot (in Square Dashboard; monitors ops, drafts schedules, flags stock shortages; 'proposes an action, waits for the seller's approval and then executes'; ~1M businesses in open beta by Apr 2026; ChatGPT and Claude integrations Jul 2026; free with the subscription). Jobber Copilot (Oct 2024). Housecall Pro 'AI Team' including a booking CSR. Intuit's 'virtual team of AI agents' (and Intuit owns QuickBooks). HubSpot Breeze acts ACROSS the stack via the same MCP connectors we cite as our opening (remote MCP server GA Apr 2026). FranConnect 'Frannie AI': agents built for franchise and multi-location businesses, inside the system that already holds franchisor SOPs — the single most dangerous competitor to our specific wedge."
     stale: ['locked to its own silo', 'equivalents to come', 'single-silo', 'their own AI beyond their silo']

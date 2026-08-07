@@ -2,6 +2,25 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.10] — 2026-08-06 · Focal found: the closest competitor yet, in vertical #1
+
+Founder surfaced [Focal](https://meetwithfocal.com/). It matters more than anything in the earlier competitor sweep because it is in **our first vertical and our own country**.
+
+### Added
+- `fact.focal_insurance` — *"The AI Assistant for Canadian Financial Advisors."* $5M raised (Oct 2025). Promises *"10+ hours every week"*; customers report 12–15. It captures the client meeting, extracts structured fields, **completes intake forms, auto-fills applications**, drafts client emails, runs KYC/onboarding, and syncs into the advisor's AMS and CRM. 130+ integrations **including Zoho CRM — which is exactly what interview 01's brokerage runs.** SOC 2 Type II, PIPEDA-aligned. Its investors are named Canadian and US advisors (Jason Pereira/Woodgate, Jamie Hopkins, Michael Batnick/Ritholtz), which is **industry distribution we do not have.**
+
+### What it means, stated honestly
+**The overlap with our wedge is partial and real.** Follow-up drafting, intake forms and application fill sit inside the block Ivan named. The claim that nobody occupies this space in Canadian financial advice is gone.
+
+**The difference we think we have is unverified and must not be assumed.** Focal's primitive is the *meeting* — it hands the advisor a prepared file. The block interview 01 described runs over the following *days*: chasing documents out of a client across email, text and WhatsApp, then the carrier-portal work. We also see no evidence of an autonomy ladder, shadow mode, backtesting against adjudicated history, or first-pass-acceptance measurement. That is a hypothesis about a competitor's roadmap, which is the weakest kind of differentiation until tested.
+
+**It is also a positive signal.** Someone raised $5M for exactly this buyer, which validates the vertical the same way Lassie and Probook validate the thesis.
+
+### Changed
+- **MASTER-PLAN §3** — Focal added to the competitive map with the overlap stated plainly and the hypothesised gap explicitly flagged as unverified, rather than asserted as a differentiator.
+- **interviews/2026-08-06-rise-above-finance.md** — round-2 agenda item 8: *ask Ivan about Focal directly.* His answer is a free competitive read. Never heard of it → distribution is still open. Tried and dropped it → the reason is our specification. Using it → the block we picked is already partly served and we need a different entry point.
+- **OPEN-DECISIONS D12** — competitive caveat added. Focal does not disqualify the account; it raises the bar on what we must do that Focal does not, and makes round 2 more urgent.
+
 ## [1.9] — 2026-08-06 · Repo reorganised; first customer interview recorded
 
 ### Changed — the working set is now clean

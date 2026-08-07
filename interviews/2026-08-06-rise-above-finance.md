@@ -144,6 +144,7 @@ Ninety minutes, ideally with **Jonathan present**, since he does the work.
 5. **The document SOP.** Get the actual checklist logic — product × client age/setup → required documents. **This is the single most valuable artifact available from this relationship**, because it is L2 procedure written down and it is the thing an agent needs to run the block.
 6. **The two-week ask.** Make it explicitly, and record the answer.
 7. **Willingness to pay**, framed as Lassie framed it: what would this have to do before you'd pay anything at all.
+8. **Ask about Focal directly.** *"Have you come across Focal? Has anyone on the team tried it?"* [Focal](https://meetwithfocal.com/) is an AI assistant for Canadian financial advisors, $5M raised, which already completes intake forms, auto-fills applications and drafts follow-up emails, and integrates with Zoho — the CRM Rise Above runs. It overlaps part of the block Ivan named. His answer is a free competitive read: if he has never heard of it, distribution in this vertical is still open; if he has tried it and dropped it, the reason is our specification; if he is using it, the block we picked is already partly served and we need a different entry point.
 
 ---
 
