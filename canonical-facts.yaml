@@ -154,9 +154,14 @@ facts:
       INVESTOR MEMO for a further two revisions, which is why it is now a linted stale pattern.
       Say what we do in plain words instead: "we take over a block of work, not a category of
       software", or "staff text one assistant instead of learning every system the business runs on".
+      ALSO BANNED: leading with the input modalities ("one assistant - text, voice note, or photo").
+      Listing how you talk to it makes it sound like Siri, i.e. a gadget you ask questions, rather
+      than something that does the work. Lead with ONE INTERFACE in place of a stack of logins
+      (founder, 2026-08-06); the modalities belong in §2 where they appear as concrete examples.
       Related: do not attach unearned specific numbers to hand-waved claims - "spread across five
       systems" was cut to "spread across systems" for the same reason (founder, 2026-08-06).
-    stale: ['[Dd]ata consolidation \+ intelligence \+ tools', 'learning five systems', 'across five systems']
+    stale: ['[Dd]ata consolidation \+ intelligence \+ tools', 'learning five systems', 'across five systems',
+            'assistant — reached by text, voice note, or photo', 'One assistant — text, voice note, or photo']
 
   - id: pitch.one_block_first
     value: >

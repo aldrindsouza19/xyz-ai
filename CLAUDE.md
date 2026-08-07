@@ -71,6 +71,19 @@ These are load-bearing. If a change would violate one, **stop and say so** rathe
 
 ---
 
+## 4b. Write for a reader with zero context
+
+Every outward-facing document (MASTER-PLAN, INVESTOR-MEMO, and anything sent to a customer or investor) is read by someone who knows nothing about this business, this industry, or these conversations. Four rules, all learned the hard way from the cold-read panel:
+
+1. **Gloss every acronym and industry term on first use**, in the sentence, in plain words. ACORD, CSIO, RESO, CWELCC, Xactimate, FDD, E&O, KYC, MLS, MCP, SOP and DojoOS were all undefined on first use in v4.1 until 2026-08-06. A reader who has to look something up has already stopped reading.
+2. **No internal vocabulary.** "Dojo" is Code Ninjas' word for a centre; "the dojo manager" told a stranger nothing. Say what the business *is*.
+3. **No unearned specifics.** "Spread across five systems" invented a number a reader can count. Either earn it or drop it.
+4. **No named internal critics and no arguments with people the reader cannot see.** Keep the objection, drop the attribution.
+
+Cheap check before shipping any document: search it for capital-letter acronyms and for words only we use, and confirm each is explained where it first appears.
+
+---
+
 ## 5. When adding a new claim
 
 Ask, in order:
