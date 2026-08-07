@@ -11,7 +11,7 @@
 
 **What changes is the product built on top.** The monetizing object is no longer a tool a customer runs; it is a **workflow an agent runs**, inside a governed action space, in a vertical where a counterparty adjudicates whether it was right. Sections 4–5 of the old spec (product/GTM, market model, pricing) are superseded by MASTER-PLAN v4.1 and by this document.
 
-**The architectural invariant is unchanged and now covers more surface.** No agent ever executes generated code, and no agent ever calls a raw API. Agents select from a **declared, typed, allowlisted action space**; that space contains both tool actions (our components) and connector actions (platform-authored integrations). Both are fleet-patchable: one upstream change is one patch for every customer.
+**The architectural invariant is unchanged and now covers more surface.** No agent ever executes generated code, and no agent ever calls a raw API. Agents select from a **declared, typed, allowlisted action space**; that space contains both tool actions (our components) and connector actions (platform-authored integrations). Both are patched centrally: one upstream change is one fix for every customer. This is table stakes for a hosted product rather than a differentiator, and it is stated here as an engineering requirement, not a competitive claim.
 
 ---
 
@@ -178,7 +178,7 @@ The corpus already has L0 record → L1 suggest → L2 autopilot. **It is missin
 | Model routing | L6 governance, ladder, change control |
 | Template scaffolding | L8 evaluation and the adjudication corpus |
 
-Three conditions before adopting, unchanged from context-architecture.md §4 and restated here as engineering acceptance criteria: (a) an agent must be liftable — ordinary TypeScript in our repo, runnable against stubs, with a demonstrated exit path; (b) metered-capability cost must be modelled against the bounded-COGS claim in plan §6 before either goes to an investor; (c) **connectors for our verticals' defining systems stay ours** — carrier portals, Xactimate, MLS/RESO, provincial funding portals, the franchisor stack — because if their capabilities are our connectors, the fleet-patchable advantage moves to their side of the line.
+Three conditions before adopting, unchanged from context-architecture.md §4 and restated here as engineering acceptance criteria: (a) an agent must be liftable — ordinary TypeScript in our repo, runnable against stubs, with a demonstrated exit path; (b) metered-capability cost must be modelled against the bounded-COGS claim in plan §6 before either goes to an investor; (c) **connectors for our verticals' defining systems stay ours** — carrier portals, Xactimate, MLS/RESO, provincial funding portals, the franchisor stack — because if their capabilities are our connectors, we lose operational control of the layer our verticals actually depend on — when an upstream API changes, we would be waiting on someone else's queue.
 
 ---
 

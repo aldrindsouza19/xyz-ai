@@ -2,6 +2,19 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.12] — 2026-08-06 · Fleet patching retired as a competitive claim
+
+Founder: *"this is old from v3."* Correct, and it was still doing work in five live places — including an explicit instruction in CLAUDE.md to **lead the pitch with it**.
+
+- `pitch.fleet_patching_not_a_moat` — "fleet patching", "O(defect classes) vs O(customers)", *"when a flaw is found we fix every customer in one push"* and *"a codebase per user vs a row per user"* were the moat of the superseded $29-per-tool product, where each customer genuinely owned a separate generated artefact. In a connector-based agentic product, **central patching is how every hosted product works** — Focal, Lassie, Probook and every SaaS incumbent patch once and ship to everyone. All now linted stale patterns.
+- **CLAUDE.md rule 5 rewritten.** It previously said *"Lead with 'when a flaw is found, we fix every customer in one push.'"* Now: don't lead with that or with "AI writes insecure code" — both are tools-era residue. Lead with labour and with the one block of work we take over.
+- **MASTER-PLAN §2** — reviewed components reframed from differentiator to safety property: *"nothing unreviewed ever runs against a customer's data… That is a safety property we think a buyer is right to ask about; it is not a reason to choose us over anyone else."*
+- **agent-architecture.md** — central patching restated as an engineering requirement, explicitly "table stakes rather than a differentiator". The Sapiom connector risk reworded from losing an *advantage* to losing **operational control**: if a third party owns the connector, an upstream API change puts our customers in someone else's fix queue.
+- **context-architecture.md** — same correction to the build-vs-buy section.
+- **OPEN-DECISIONS D5.2** — dated correction appended rather than rewriting the record.
+
+**What survives:** the architectural invariant (no unreviewed generated code touching customer data) as *reassurance*, never as an edge; and owning our connectors as *operational control*, not a moat.
+
 ## [1.11] — 2026-08-06 · Focal teardown: the compliance bar is the entry ticket, and it is uncosted
 
 Ivan Chen sent us Focal himself. Full feature and security teardown in **[competitors/focal.md](competitors/focal.md)** (new `competitors/` directory).

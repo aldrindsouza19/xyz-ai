@@ -116,6 +116,25 @@ facts:
     stale: []
     note: Existing human-review threshold is PRODUCT COMPLEXITY - a ready-made per-workflow autonomy boundary the customer already operates manually.
 
+  - id: pitch.fleet_patching_not_a_moat
+    value: >
+      RETIRED AS A COMPETITIVE CLAIM (founder, 2026-08-06). "Fleet patching", "O(defect classes) vs
+      O(customers)", "when a flaw is found we fix every customer in one push" and "they produce a
+      codebase per user, we produce a row per user" were the moat of the SUPERSEDED $29-per-tool
+      product, where every customer really did own a separate generated artefact. In a
+      connector-based agentic product, central patching is simply how every hosted product works.
+      It differentiates against nobody: Focal, Lassie, Probook and every SaaS incumbent patch once
+      and ship to everyone. WHAT SURVIVES: (a) the architectural invariant - no unreviewed generated
+      code runs against a customer's data - which is a SAFETY property a buyer is right to ask about
+      and must be stated as reassurance, never as an edge; (b) owning our own connectors, which is
+      OPERATIONAL CONTROL rather than a moat (if a third party owns the connector, an upstream API
+      change puts our customers in someone else's fix queue). LEAD INSTEAD with pitch.sell_labour
+      and pitch.one_block_first.
+    stale: ['fix every customer in one push', 'O\(classes\) moat', 'fleet-patchable advantage',
+            'codebase per user', 'row per user', 'patch cost O\(customers\)']
+    depends_on: [pitch.sell_labour]
+    note: The real edge question is answered in MASTER-PLAN §5 - it is vertical-specific, and outside franchises we do not currently have one.
+
   # ---------- POSITIONING: LABOUR, NOT INTEGRATION (2026-08-06, Lassie + Probook teardown) ----------
   - id: pitch.sell_labour
     value: >

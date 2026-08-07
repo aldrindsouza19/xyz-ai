@@ -66,7 +66,7 @@ These are load-bearing. If a change would violate one, **stop and say so** rathe
 2. **Never claim a mitigation that the operational document contradicts.** A fix in the narrative that isn't in the spec is not a fix. This produced a claimed 14 structural mitigations of which 6 survived verification.
 3. **Never sum a maintenance signal with a coverage signal** in the E0 gate. It makes the gate un-failable.
 4. **Rollback is spec-rollback with data preservation, never data-rollback.** Stateful tools are forward-fix only.
-5. **Don't lead the pitch with "AI writes insecure code."** It has an expiry date. Lead with *"when a flaw is found, we fix every customer in one push."*
+5. **Don't lead the pitch with "AI writes insecure code," and don't lead with fleet patching either.** Both are tools-era residue. "AI writes insecure code" has an expiry date; *"when a flaw is found we fix every customer in one push"* describes how every SaaS product already works and differentiates against nothing. **Lead with labour** (`pitch.sell_labour`), and with the one block of work we take over (`pitch.one_block_first`). Central patching is an engineering property we should have; it is not a claim we should make.
 6. **Type mitigations honestly** — A (structural) / B (sequenced) / C (disclosed). Mislabeling a B as an A is the credibility risk, not the open problem.
 
 ---
