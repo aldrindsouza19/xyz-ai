@@ -145,6 +145,19 @@ facts:
       useful, and often gone inside a year - which is the same fact Lassie sells against
       ("the incumbent was named Betty and she quit two weeks ago").
 
+  - id: pitch.no_category_diagram
+    value: >
+      BANNED PHRASING. "Data consolidation + intelligence + tools + agents that take action -
+      through one interface" is a category diagram, not a sentence. All four cold readers
+      independently nominated it the worst line in either document and it is the same defect that
+      got V3 called AI slop. It was deleted from MASTER-PLAN on 2026-08-06 but SURVIVED IN THE
+      INVESTOR MEMO for a further two revisions, which is why it is now a linted stale pattern.
+      Say what we do in plain words instead: "we take over a block of work, not a category of
+      software", or "staff text one assistant instead of learning every system the business runs on".
+      Related: do not attach unearned specific numbers to hand-waved claims - "spread across five
+      systems" was cut to "spread across systems" for the same reason (founder, 2026-08-06).
+    stale: ['[Dd]ata consolidation \+ intelligence \+ tools', 'learning five systems', 'across five systems']
+
   - id: pitch.one_block_first
     value: >
       EACH VERTICAL PACKAGE LEADS WITH ONE BLOCK OF WORK, NOT A SUITE. a16z's stated thesis for
