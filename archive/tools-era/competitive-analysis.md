@@ -5,8 +5,8 @@
 > This analysis was written in the AI-builder era and maps the field against Lovable / Replit / Base44. The
 > current competitive picture — vertical AI operators (Lassie, Probook, autarc), the incumbents' shipped
 > assistants (Square Managerbot, Jobber Copilot, Housecall Pro, Intuit, Breeze), FranConnect's Frannie AI, and
-> the per-platform access matrix — lives in **[MASTER-PLAN §3](MASTER-PLAN.md)**, with the sweep recorded in
-> [FEEDBACK-LOG F5](FEEDBACK-LOG.md). Retained for the maintenance-layer and pricing-whitespace reasoning
+> the per-platform access matrix — lives in **[MASTER-PLAN §3](../../MASTER-PLAN.md)**, with the sweep recorded in
+> [FEEDBACK-LOG F5](../../FEEDBACK-LOG.md). Retained for the maintenance-layer and pricing-whitespace reasoning
 > (§6–§8), which still holds.
 
 > **CORRECTIONS (2026-08-03, post fact-check — the body below is otherwise preserved as the original analysis):**

@@ -40,14 +40,19 @@ python3 tools/check_consistency.py --all                # include meta docs
 | Document | Role | Stale values here are… |
 |---|---|---|
 | **MASTER-PLAN.md** | The single canonical plan. First-read narrative for investors and founding team, self-contained, covering case + product + technical design | **errors** |
-| **product-technical-spec.md** | Buildable spec. Assembled from modules — **highest contradiction risk** | **errors** |
-| **investor-panel-verdict.md** | Adversarial review + mitigation register | *legitimate* — its job is to quote them |
-| **OPEN-DECISIONS.md** | The four calls that are the founder's | *legitimate* |
+| **agent-architecture.md** | Buildable spec for V4.1 — layers, autonomy ladder, build sequence | **errors** |
+| **context-architecture.md** | Vertical criterion + the L0–L6 context ladder | **errors** |
+| **archive/tools-era/product-technical-spec.md** | ⚠️ Tools-era. §1–3 survive as substrate; §4–5 dead. Carried forward, not maintained | **errors** (still linted) |
+| **interviews/** | Field evidence, one file per conversation. Verbatim customer words | *legitimate* |
+| **archive/tools-era/investor-panel-verdict.md** | ⚠️ Historical. Adversarial review + mitigation register | *legitimate* — its job is to quote them |
+| **OPEN-DECISIONS.md** | The open founder calls (now D6–D11) | *legitimate* |
 | **DECISION-LOG.md** | Every question, answer, and status | *legitimate* |
-| **consistency-audit.md** | Raw audit output | *legitimate* |
+| **archive/tools-era/consistency-audit.md** | ⚠️ Historical. Raw audit output | *legitimate* |
 | **canonical-facts.yaml** | **Source of truth** | n/a |
 
 The first two are `documents:` in the registry (scanned). The rest are `meta_documents:` (skipped unless `--all`).
+
+**Archived 2026-08-06:** everything under `archive/tools-era/` describes the superseded $29-per-tool product. Read `README.md` for what is current before citing anything there.
 
 **Retired:** `archive/THE-CASE.md` and `archive/master-plan-v3.md` were consolidated into MASTER-PLAN.md on 2026-08-02. Do not edit or cite them; they exist only for provenance.
 

@@ -2,6 +2,23 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [1.9] — 2026-08-06 · Repo reorganised; first customer interview recorded
+
+### Changed — the working set is now clean
+Everything describing the superseded $29-per-tool product moved to **`archive/tools-era/`**: `product-technical-spec.md`, `competitive-analysis.md`, `investor-panel-verdict.md`, `EXECUTIVE-REVIEW.md`, `MARKET-SIGNALS.md`, `consistency-audit.md`, plus the tools-era spec docx/pdf. All inbound links rewritten; internal links inside the moved files re-pointed; registry `documents:`/`meta_documents:` paths updated; CLAUDE.md document-roles table rebuilt around the current set. Linter strict-clean across 5 live documents. **The root directory now contains only documents that describe the current product.**
+
+New `interviews/` directory for field evidence, one file per conversation.
+
+### Added — interview 01: Rise Above Finance (Ivan Chen), insurance / financial planning
+- `evidence.raf_labour_block` — **the block, named and confirmed three ways: client follow-up and document collection.** Free-question answer was *"client follow up"*; the week goes to *"follow-up with the client, and collecting necessary information to fill in the insurance portal"*; the data chase is *"the most tedious part."*
+- **Our primary hypothesis is partly falsified, and the reason is product-shaping.** We predicted multi-carrier *packaging*. Ivan: *"when he enters the numbers into the system, he understands the client — whether they can afford this or not… this is where they tweak the numbers."* **Quoting is where the judgment lives**, so the persona/affordability model is L3 guidance only and the act stays with the broker — a customer stating our trust boundary for us, unprompted. Second candidate workflow: the **renewal loop** (carrier email → advisor explains → client challenges → advisor queries carrier → **one week** to respond), all drafts, low blast radius.
+- `evidence.raf_systems` — one portal per carrier entered manually; **no system of record** (Zoho CRM is leads only, documents on Google Drive, follow-up across email/WhatsApp/text); **Gmail, not Microsoft 365 — our O365 prior for professional services was wrong, so ask, never assume**; Zoho Sign/DocuSign, QuickBooks; SOPs exist keyed to product × client age/setup; and **Ivan owns every credential**, which is the opposite of the D8 franchise-portal blocker.
+- `risk.backtest_data_availability` — ⚠️ **an open risk against `arch.backtest_first`.** The firm believes it is *"legally not allowed to keep information on the system once the insurance is done."* If true, the backtest-against-history mechanism — our strongest pre-sale proof and a written commitment in MASTER-PLAN §7 — may not exist in this vertical. **Explicitly recorded as unverified**: advisor record-keeping rules usually *require* multi-year retention, so this may be a carrier-portal restriction, a dealer policy or a practice rather than a legal purge. Three checks before concluding: the actual rule and who issued it; whether a metadata-only backtest suffices; whether R1 shadow substitutes as the pre-trust evidence path.
+- **D12** — is Rise Above the first external design partner? Recommendation: round 2 with Jonathan present first; treat them as co-development partner and context source before revenue customer.
+
+### Noted honestly
+Round 1 produced no hours, no wages, no rejection frequency, no willingness-to-pay and **no recorded answer to the two-week ask**; the adjudication section never ran, so `market.vertical_criterion` is unverified for this account. The pain also has **no external deadline** — *"there is no urgency for the client"* — which makes it a soft cost that converts to purchase less reliably than a hard one. Round 2 agenda is in the interview file.
+
 ## [1.8] — 2026-08-06 · The pitch leads with labour, not integration; interview instrument written
 
 Founder correction: *"the pitch is more focused on integrating with tools, but we also need to focus on SMB — the customer is different from an enterprise."* Correct, and both proof-point companies confirm it. Teardown of [Lassie](https://www.lassie.ai/) and [Probook](https://www.probook.ai/) from their own materials, founder interviews and investor write-ups.
@@ -39,7 +56,7 @@ This is precisely the failure [CLAUDE.md](CLAUDE.md) §2 step 4 was written to s
 
 ### Changed
 - **README.md rewritten.** It was entirely V3: wrong product description ("tools assembled from a component library… ninety seconds later"), wrong reading order, and it still listed D1–D4 as blocking four days after they were resolved. It is the front door and the first thing any new reader or AI session hits. Now carries a **what-is-current-vs-history table**, the D6–D10 blockers, the new reading order, and the linter's known limit.
-- **As-of banners** added to `EXECUTIVE-REVIEW.md`, `MARKET-SIGNALS.md`, `investor-panel-verdict.md`, `consistency-audit.md` — each stating what still applies (method, criticisms, mitigation-typing discipline, the D5/Lassie/context-flywheel reasoning) and what does not (product, prices, AI-builder competitors, Workshop tier).
+- **As-of banners** added to `archive/tools-era/EXECUTIVE-REVIEW.md`, `archive/tools-era/MARKET-SIGNALS.md`, `archive/tools-era/investor-panel-verdict.md`, `archive/tools-era/consistency-audit.md` — each stating what still applies (method, criticisms, mitigation-typing discipline, the D5/Lassie/context-flywheel reasoning) and what does not (product, prices, AI-builder competitors, Workshop tier).
 
 ### Net position
 Current: MASTER-PLAN v4.1 · INVESTOR-MEMO · context-architecture · agent-architecture · the logs. Partly superseded: product-technical-spec §1–3 survive as substrate, §4–5 dead. Historical: five documents, all bannered. Linter strict-clean across 5 live documents.
@@ -64,7 +81,7 @@ Banking has exactly the three properties `market.vertical_criterion` selects for
 - **INVESTOR-MEMO** — the backtest → shadow → suggest → autopilot sequence stated as the defensible claim, with the reason it is only available in adjudicated verticals.
 
 ### Note on the old spec
-`product-technical-spec.md` sections 1–3 (component library, compiler/IR, multi-tenancy, permissions, healing) **survive intact and remain the substrate reference.** Sections 4–5 are superseded. The architectural invariant is unchanged and now covers more surface: agents call declared, typed, allowlisted actions — tool actions *and* connector actions — and there is no path from an agent to a raw HTTP call.
+`archive/tools-era/product-technical-spec.md` sections 1–3 (component library, compiler/IR, multi-tenancy, permissions, healing) **survive intact and remain the substrate reference.** Sections 4–5 are superseded. The architectural invariant is unchanged and now covers more surface: agents call declared, typed, allowlisted actions — tool actions *and* connector actions — and there is no path from an agent to a raw HTTP call.
 
 ## [1.5] — 2026-08-06 · Vertical selection given a technical criterion; context architecture written
 
@@ -171,7 +188,7 @@ Coverage-gate reconciliation (62% forecast vs ≥70% gate, stated five ways) · 
 
 ## [2.1] — 2026-08-03 · CTO/CPO/investor review — all findings fixed
 
-Full review under an anti-confirmation-bias protocol (three executive lenses + Workshop red team + external fact-check; ~26/30 refutations confirmed, 4 discarded as reviewer error). Findings and fixes: [EXECUTIVE-REVIEW.md](EXECUTIVE-REVIEW.md).
+Full review under an anti-confirmation-bias protocol (three executive lenses + Workshop red team + external fact-check; ~26/30 refutations confirmed, 4 discarded as reviewer error). Findings and fixes: [EXECUTIVE-REVIEW.md](archive/tools-era/EXECUTIVE-REVIEW.md).
 
 ### Decided
 - **D1 revised → referral-first; Workshop = 5-condition gated contingency** (isolation model · K6 any-tier · unit economics · staffed owner · Phase-0 demand count). Of five claimed carried assets, one survived review. F1 rewritten; №16 annotated; customer copy stripped.

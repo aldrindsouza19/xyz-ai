@@ -7,7 +7,7 @@
 
 ## 0. What this replaces, and what survives
 
-[product-technical-spec.md](product-technical-spec.md) was written for the tools-era product: a natural-language request compiles to a declarative `ToolSpec`, a shared runtime interprets it, 100,000 tools are 100,000 rows. **Sections 1–3 of that document survive intact** — the component library, the compiler and IR, multi-tenancy, the permission model, the self-healing control plane. They are the substrate and nothing here contradicts them.
+[product-technical-spec.md](archive/tools-era/product-technical-spec.md) was written for the tools-era product: a natural-language request compiles to a declarative `ToolSpec`, a shared runtime interprets it, 100,000 tools are 100,000 rows. **Sections 1–3 of that document survive intact** — the component library, the compiler and IR, multi-tenancy, the permission model, the self-healing control plane. They are the substrate and nothing here contradicts them.
 
 **What changes is the product built on top.** The monetizing object is no longer a tool a customer runs; it is a **workflow an agent runs**, inside a governed action space, in a vertical where a counterparty adjudicates whether it was right. Sections 4–5 of the old spec (product/GTM, market model, pricing) are superseded by MASTER-PLAN v4.1 and by this document.
 

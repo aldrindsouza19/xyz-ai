@@ -2,7 +2,7 @@
 **2026-08-03 · Review of the decided corpus (post-D1–D4) · Companion: [investor-panel-verdict.md](investor-panel-verdict.md) (the earlier five-lens review)**
 
 > ⚠️ **AS OF 2026-08-06: HISTORICAL (tools era, Aug 2026).** This document is a CTO/CPO/investor review of the **tools-era** product (a self-serve fleet of tools at $29/$19/$12 with a priced warranty). Its *method* and many of its criticisms still apply; its product, prices, competitors (Lovable/Replit/Base44) and Workshop-tier debate do not.
-> Current documents: [MASTER-PLAN.md](MASTER-PLAN.md) (v4.1), [context-architecture.md](context-architecture.md), [agent-architecture.md](agent-architecture.md). See [README.md](README.md) for what is current and what is history.
+> Current documents: [MASTER-PLAN.md](../../MASTER-PLAN.md) (v4.1), [context-architecture.md](../../context-architecture.md), [agent-architecture.md](../../agent-architecture.md). See [README.md](../../README.md) for what is current and what is history.
 
 *Method: three executive lenses plus a red team aimed at the founder's own Workshop question plus an external fact-checker, all under an anti-confirmation-bias protocol (refute first; distinguish proves/asserts/assumes; wrong reasoning under a correct claim counts as a failure). A synthesis pass re-verified every refutation against the corpus text: **~26 of ~30 confirmed, 4 discarded as reviewer error** (named below — the protocol cuts both ways). All four reviews independently returned `material_problems`. Every confirmed finding has been fixed; the fix column records where.*
 

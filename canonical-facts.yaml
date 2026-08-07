@@ -44,7 +44,7 @@ exemption_markers:
 documents:
   - MASTER-PLAN.md
   - INVESTOR-MEMO.md
-  - product-technical-spec.md
+  - archive/tools-era/product-technical-spec.md
   - agent-architecture.md
   - context-architecture.md
 
@@ -53,17 +53,68 @@ documents:
 meta_documents:
   - FEEDBACK-LOG.md
   - dojo-os.md
-  - investor-panel-verdict.md
-  - EXECUTIVE-REVIEW.md
-  - MARKET-SIGNALS.md
+  - archive/tools-era/investor-panel-verdict.md
+  - archive/tools-era/EXECUTIVE-REVIEW.md
+  - archive/tools-era/MARKET-SIGNALS.md
   - OPEN-DECISIONS.md
   - DECISION-LOG.md
-  - consistency-audit.md
+  - archive/tools-era/consistency-audit.md
   - CHANGELOG.md
   - archive/THE-CASE.md
   - archive/master-plan-v3.md
 
 facts:
+
+  # ---------- FIELD EVIDENCE (interviews/) ----------
+  - id: risk.backtest_data_availability
+    value: >
+      OPEN RISK against arch.backtest_first. Interview 01 (Rise Above Finance, 2026-08-06): the
+      firm believes it is "legally not allowed to keep information on the system once the insurance
+      is done." If historical client files are purged after placement, the backtest-against-history
+      mechanism - currently our strongest pre-sale proof and a written commitment in MASTER-PLAN §7 -
+      may not exist in insurance/financial planning. NOT YET VERIFIED and NOT to be treated as fact:
+      advisor record-keeping rules typically REQUIRE multi-year retention, so this may be a carrier
+      portal restriction, a dealer/MGA policy, or a practice rather than a legal purge. Three things
+      to establish before concluding: (1) the actual rule and who issued it, (2) whether a
+      METADATA-ONLY backtest (outcomes, timelines, document checklists, rejection reasons, no PII)
+      is sufficient and permitted, (3) whether R1 SHADOW substitutes as the pre-trust evidence path,
+      which would make shadow the critical rung in this vertical and lengthen time-to-proof.
+    stale: []
+    depends_on: [arch.backtest_first]
+    note: Do not build a plan on a second-hand summary of a compliance rule. Round 2 asks "show me what exists 12 months after a placement, and who told you what you can keep."
+
+  - id: evidence.raf_labour_block
+    value: >
+      Interview 01 (Rise Above Finance, 2026-08-06, Ivan Chen). The named block, consistent across
+      three separate questions: CLIENT FOLLOW-UP AND DOCUMENT COLLECTION. Free-question answer was
+      "client follow up"; time goes to "follow-up with the client, and collecting necessary
+      information to fill in the insurance portal to get the quote"; the data chase is "the most
+      tedious part". Our primary hypothesis (multi-carrier application PACKAGING) is PARTLY
+      FALSIFIED: quoting is where the judgment lives - "when he enters the numbers into the system,
+      he understands the client, whether they can afford this or not... this is where they tweak the
+      numbers" - so the persona/affordability model is L3 guidance only and the ACT stays with the
+      broker, stated by the customer unprompted. Second candidate workflow: the RENEWAL LOOP (carrier
+      email -> advisor explains to client -> client challenges -> advisor queries carrier -> ONE WEEK
+      to respond), all drafts, low blast radius. Caution: the pain has NO EXTERNAL DEADLINE ("there
+      is no urgency for the client"), so the cost is soft and lands on the founders' evenings.
+      QUANTIFICATION IS ABSENT - no hours, no wages, no rejection frequency, no two-week-ask answer.
+    stale: []
+    note: Two people (Ivan + Jonathan) carry the operational load in a firm of ~8. Adjudication section did not run, so market.vertical_criterion is UNVERIFIED for this account.
+
+  - id: evidence.raf_systems
+    value: >
+      Interview 01 systems map. Quoting: ONE PORTAL PER CARRIER, entered manually, no comparison tool
+      identified. Submission: carrier portal, client signs. Client record: NONE - Zoho CRM is lead
+      management only. Documents: Google Drive + Excel. Client comms: email, WhatsApp and text.
+      Office: GMAIL / GOOGLE WORKSPACE, NOT Microsoft 365 (our O365 prior for professional services
+      was wrong - ask, never assume). E-sign: Zoho Sign / DocuSign. Accounting: QuickBooks. Marketing
+      and calendar: Zoho. No Power Automate. SOPs EXIST, keyed to product x client age/setup.
+      CREDENTIALS: Ivan holds and manages them - no dealer, MGA or head-office gatekeeper, which is
+      the OPPOSITE of the D8 franchise-portal blocker and makes this an easier first customer than
+      our own dojo on access. No system of record to displace means L1 is greenfield here and
+      "integrate, don't compete" barely applies.
+    stale: []
+    note: Existing human-review threshold is PRODUCT COMPLEXITY - a ready-made per-workflow autonomy boundary the customer already operates manually.
 
   # ---------- POSITIONING: LABOUR, NOT INTEGRATION (2026-08-06, Lassie + Probook teardown) ----------
   - id: pitch.sell_labour
@@ -325,7 +376,7 @@ facts:
   # propagates_to was NEVER DISCHARGED — which is the precise failure CLAUDE.md §2 step 4
   # was written to stop, repeated at the pivot instead of at a price change.
   #
-  # These facts are retained because product-technical-spec.md §4-5 still references them
+  # These facts are retained because archive/tools-era/product-technical-spec.md §4-5 still references them
   # and because the derivations are reusable. They MUST NOT be quoted, re-derived from, or
   # put in front of an investor as current: price.ladder, price.allowance, econ.cogs_*,
   # econ.gross_margin, econ.arpu_customer_month, econ.max_cac, econ.ltv_swing,

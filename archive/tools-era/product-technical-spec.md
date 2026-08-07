@@ -4,12 +4,12 @@
 > ⚠️ **AS OF 2026-08-06: this specification predates the V4 pivot and is being carried forward, not maintained.**
 > It was written for the tools-era product (generate a `ToolSpec`, run a fleet of tools). It does **not** yet
 > specify: connector actions inside the governed action space (D5.2, integrate-don't-compete), the per-platform
-> access constraints in [MASTER-PLAN §3](MASTER-PLAN.md), the context ladder L0–L6 or the per-workflow context
-> manifest ([context-architecture.md](context-architecture.md)), or the split accuracy gate. Sections 1–3
+> access constraints in [MASTER-PLAN §3](../../MASTER-PLAN.md), the context ladder L0–L6 or the per-workflow context
+> manifest ([context-architecture.md](../../context-architecture.md)), or the split accuracy gate. Sections 1–3
 > (component framework, multi-tenancy, permissions, healing) remain the reference and survive the pivot;
 > sections 4–5 (product/GTM, market model, pricing) are superseded by MASTER-PLAN v4.1. Read the master plan first.
 
-This document is the buildable companion to [Master Plan](MASTER-PLAN.md). It specifies the component framework, the generation pipeline and intermediate representation, the multi-tenancy and permission architecture, the self-healing control plane, the chat interaction model, cost intelligence, the market model behind pricing, the metric system, the validation program, and the build sequence.
+This document is the buildable companion to [Master Plan](../../MASTER-PLAN.md). It specifies the component framework, the generation pipeline and intermediate representation, the multi-tenancy and permission architecture, the self-healing control plane, the chat interaction model, cost intelligence, the market model behind pricing, the metric system, the validation program, and the build sequence.
 
 **How to read it.** Sections 1–3 are engineering-facing; sections 4–5 are product/GTM-facing; section 6 is the gaps register — the list of things the completeness review found missing, now specified as requirements. Where the adversarial investor review overturned a design choice made in an earlier draft, a boxed **DECISION UPDATE** appears at the top of the affected section. The updates are binding; the surrounding text is retained because the reasoning is still the reference.
 

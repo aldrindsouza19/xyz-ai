@@ -5,7 +5,7 @@
 > *"The incumbent was named Betty and she quit two weeks ago."* — Lassie's founder, on who this category actually competes with. We sell hours, not software.
 
 **Stage:** pre-seed. One prototype (DojoOS) running against our own dojo's real stack. Nothing else built.
-**Plan status:** MASTER-PLAN **v4.1** is current and cold-read tested. Five founder decisions (D6–D10) are open.
+**Plan status:** MASTER-PLAN **v4.1** is current and cold-read tested. Seven founder decisions (D6–D12) are open. One external interview done.
 
 > ⚠️ **Read this before anything else.** This corpus pivoted twice. Documents written before **2026-08-06** describe a *different product* — a fleet of self-serve tools sold at $29/$19/$12 with a priced warranty, competing with Lovable and Replit. That product is superseded. The table under "What is current" tells you which documents survived. Do not quote a number or a claim from a superseded document.
 
@@ -20,9 +20,10 @@
 | **3** | [context-architecture.md](context-architecture.md) | ~20 min | **Why these verticals.** The counterparty criterion, the HubSpot Context teardown, the L0–L6 context ladder, Sapiom build-vs-buy |
 | **4** | [agent-architecture.md](agent-architecture.md) | ~30 min | **What we build.** Ten layers, the four-rung autonomy ladder with shadow mode, agent manifests, backtest-first, weeks 1–12 build sequence |
 | **5** | [customer-interviews.md](customer-interviews.md) | ~15 min | **The instrument for the broker/daycare/real-estate interviews.** What Lassie and Probook actually did, and the 90-minute running order |
-| **6** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
-| **7** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D10 at the top — the five calls only you can make.** D1–D5 below are resolved and kept as record |
-| **8** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.8** are the current era, with the reasoning behind every change |
+| **6** | [interviews/2026-08-06-rise-above-finance.md](interviews/2026-08-06-rise-above-finance.md) | ~15 min | **First real customer conversation.** What the block is, what we got wrong, and the finding that threatens the backtest |
+| **7** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
+| **8** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D12 at the top — the calls only you can make.** D1–D5 below are resolved and kept as record |
+| **9** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.9** are the current era, with the reasoning behind every change |
 
 **If you have 25 minutes:** MASTER-PLAN only.
 **If you have an hour:** MASTER-PLAN → FEEDBACK-LOG F5 → OPEN-DECISIONS D6–D10.
@@ -39,9 +40,8 @@
 | context-architecture.md · agent-architecture.md | **Current (2026-08-06).** The spec set |
 | FEEDBACK-LOG.md · OPEN-DECISIONS.md · CHANGELOG.md · DECISION-LOG.md | **Current as records.** They quote superseded values on purpose |
 | dojo-os.md | **Current.** The prototype's own description |
-| product-technical-spec.md | ⚠️ **Partly superseded.** §1–3 (component library, compiler/IR, multi-tenancy, permissions, self-healing) survive as the substrate reference. §4–5 (product, GTM, market model, pricing) are dead. Carried forward, not maintained |
-| competitive-analysis.md | ⚠️ **Superseded as the competitive reference** by MASTER-PLAN §3. Kept for the whitespace and pricing reasoning in §6–8 |
-| investor-panel-verdict.md · EXECUTIVE-REVIEW.md · MARKET-SIGNALS.md · consistency-audit.md | ⚠️ **Historical (Aug 3–4, tools era).** Their reasoning is often still good; their product, prices and competitors are not |
+| interviews/ | **Current.** Field evidence, one file per conversation, with the customer's verbatim words |
+| **archive/tools-era/** | ⚠️ **Moved out of the working set on 2026-08-06.** Everything in here describes the superseded $29-per-tool product. `product-technical-spec.md` §1–3 survive as the substrate reference and are still linted; everything else is history. Do not cite without checking here first |
 | archive/ | Provenance only. Do not cite |
 
 ---
@@ -63,29 +63,34 @@
 ## Repo map
 
 ```
+README.md                   ← you are here. What is current, what is history
 MASTER-PLAN.md              ← the canonical plan (v4.1). Start here.
 INVESTOR-MEMO.md            ← the 2-page derivative for investors
+
 context-architecture.md     ← why these verticals; what an agent must know (L0-L6)
 agent-architecture.md       ← what we build: 10 layers, autonomy ladder, build sequence
 customer-interviews.md      ← the interview instrument (Lassie/Probook teardown + running order)
 dojo-os.md                  ← the prototype
+
+interviews/                 ← FIELD EVIDENCE, one file per conversation
+  2026-08-06-rise-above-finance.md        Ivan Chen, insurance/financial planning
+  2026-08-06-rise-above-finance-RAW-notes.docx   the original, notes in red
+
 FEEDBACK-LOG.md             ← outside signal, verbatim (F5 = the cold-read panel)
-OPEN-DECISIONS.md           ← D6-D10 open; D1-D5 resolved, kept as record
+OPEN-DECISIONS.md           ← D6-D12 open; D1-D5 resolved, kept as record
 DECISION-LOG.md             ← every question, answer and status. Use as an index
 
-product-technical-spec.md   ← ⚠️ tools-era. §1-3 survive as substrate; §4-5 dead
-competitive-analysis.md     ← ⚠️ superseded by MASTER-PLAN §3
-investor-panel-verdict.md   ← ⚠️ historical: adversarial review + mitigation register
-EXECUTIVE-REVIEW.md         ← ⚠️ historical
-MARKET-SIGNALS.md           ← ⚠️ historical, but the research method is reusable
-consistency-audit.md        ← ⚠️ historical: raw contradiction sweep
-
 canonical-facts.yaml        ← SOURCE OF TRUTH for every load-bearing number
-tools/check_consistency.py  ← the linter that enforces it (5 live documents scanned)
-tools/make_docx.js          ← markdown -> docx for the shareable deliverables
 CLAUDE.md                   ← change protocol. Read before editing anything
-CHANGELOG.md                ← version history (1.4-1.8 = current era)
-archive/                    ← retired. Provenance only, do not cite
+CHANGELOG.md                ← version history (1.4-1.9 = current era)
+tools/check_consistency.py  ← the linter (5 live documents scanned)
+tools/make_docx.js          ← markdown -> docx for the shareable deliverables
+
+archive/tools-era/          ← ⚠️ THE SUPERSEDED $29-PER-TOOL PRODUCT. Do not cite.
+  product-technical-spec.md   §1-3 survive as substrate; §4-5 dead
+  competitive-analysis.md · investor-panel-verdict.md · EXECUTIVE-REVIEW.md
+  MARKET-SIGNALS.md · consistency-audit.md
+archive/                    ← earlier provenance. Do not cite.
 ```
 
 ---
@@ -104,7 +109,7 @@ python3 tools/check_consistency.py --unresolved   # what's blocked on a decision
 
 **Current state:** strict-clean across all 5 live documents.
 
-**Known limit of the linter, stated plainly:** it catches stale *values*, not superseded *concepts*. The registry still carries the tools-era economics ($29/$19/$12 ladder, the 20-change allowance and everything derived from them) as canonical facts, because `product-technical-spec.md` still references them. **Those numbers describe the superseded product.** V4.1's position is a suite per vertical priced against hours freed, with no published price until we have charged one. See `econ.v4_pricing_position` in the registry.
+**Known limit of the linter, stated plainly:** it catches stale *values*, not superseded *concepts*. The registry still carries the tools-era economics ($29/$19/$12 ladder, the 20-change allowance and everything derived from them) as canonical facts, because `archive/tools-era/product-technical-spec.md` still references them. **Those numbers describe the superseded product.** V4.1's position is a suite per vertical priced against hours freed, with no published price until we have charged one. See `econ.v4_pricing_position` in the registry.
 
 ---
 
