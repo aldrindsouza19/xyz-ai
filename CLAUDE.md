@@ -84,6 +84,14 @@ Cheap check before shipping any document: search it for capital-letter acronyms 
 
 ---
 
+## 4c. Simulated reviews are not evidence
+
+`FEEDBACK-LOG.md` holds **outside signal only** — things a real person outside this project actually said. `reviews/` holds internal adversarial reads, including ones written in a named person's voice.
+
+**Never put a simulated review in FEEDBACK-LOG, and never cite one as something that person said.** A review written by the author of the document, in a critic's voice, is the weakest form of review that exists: it can only find problems the author was already capable of seeing. It is useful for triage and worthless as validation. When one is written, it carries a banner saying so, and the next step is always to send the document to the real reader.
+
+---
+
 ## 5. When adding a new claim
 
 Ask, in order:

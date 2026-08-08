@@ -42,6 +42,7 @@
 | dojo-os.md | **Current.** The prototype's own description |
 | interviews/ | **Current.** Field evidence, one file per conversation, with the customer's verbatim words |
 | competitors/ | **Current.** Teardowns. `focal.md` is the closest competitor found and sits in vertical #1 |
+| reviews/ | **Current.** Internal adversarial reads. ⚠️ Simulations, not outside evidence — never cite as something the named person said |
 | **archive/tools-era/** | ⚠️ **Moved out of the working set on 2026-08-06.** Everything in here describes the superseded $29-per-tool product. `product-technical-spec.md` §1–3 survive as the substrate reference and are still linted; everything else is history. Do not cite without checking here first |
 | archive/ | Provenance only. Do not cite |
 
@@ -74,6 +75,7 @@ customer-interviews.md      ← the interview instrument (Lassie/Probook teardow
 dojo-os.md                  ← the prototype
 
 competitors/                ← teardowns. focal.md = closest competitor, vertical #1
+reviews/                    ← internal adversarial reads. NOT outside evidence
 interviews/                 ← FIELD EVIDENCE, one file per conversation
   2026-08-06-rise-above-finance.md        Ivan Chen, insurance/financial planning
   2026-08-06-rise-above-finance-RAW-notes.docx   the original, notes in red
