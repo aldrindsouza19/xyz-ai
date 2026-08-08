@@ -50,6 +50,21 @@ Read it against Oscilar and the mapping is one-to-one: their unified data layer 
 
 Per plan §3, access is uneven and several platforms are gated. The spec must assume partial access as the normal case, not the failure case.
 
+**Platform access, as researched (desk research against published developer docs, not applications filed).** Moved here from MASTER-PLAN §3 in v5.0, because it is engineering detail rather than narrative:
+
+| Platform | Third-party write access | Gate | Our status |
+|---|---|---|---|
+| HubSpot | Yes | App install needs Super Admin or App Marketplace Access; re-consent on new scopes. **In a franchisor-run portal, that permission is corporate's.** | Untested — D8 |
+| QuickBooks | Yes | Production keys require Intuit legal, technical and security assessment incl. third-party scan | Not applied |
+| Jobber | Yes | Draft apps cut off at **5 paying accounts**; past that, marketplace review | Not applied |
+| Square | Yes | Self-serve; 30-day tokens, renewal recommended weekly | Not applied |
+| Toast | Yes | Partner application + certification; scoped to shared customers; history of revenue-share terms | Not applied |
+| Vagaro | Per-merchant | Business must request it, 5–7 day wait, $10/mo, **and must use Vagaro card processing** | Blocked for merchants on other processors |
+| Boulevard | Premier/Enterprise tier only | Base-plan single-location salons have no API | Not enterable at the low end |
+| Brightwheel | No public program | Bespoke partnerships only | **Not enterable. Childcare is gated until this changes.** |
+
+When a platform says no: the business's own systems remain available (its accounting, its ad accounts, its messaging, its files) and our gap tools are unconditionally ours. A closed platform costs us that platform's data, not the customer.
+
 **Connector contract.** Every connector declares: the actions it exposes (typed inputs and outputs), the OAuth scopes each action requires, its rate budget, its webhook topics, its reconciliation query, and its **data class** per field — `owned` (our tools, owner-authored SOPs, approval history) or `mirrored` (contacts, appointments, transactions retrieved from a platform under its terms). Nothing that is `mirrored` may become a load-bearing promise, because a terms revision can delete it; the Slack/Glean precedent in `fact.platform_tos_risk` is the case to design against.
 
 **Credential handling.** Per-tenant token storage with rotation, and a re-consent path that assumes the owner will not answer an email — so re-consent is requested *in the assistant thread* where they already are. Square tokens expire in 30 days; treat 7-day refresh as the default cadence. HubSpot call budgets are shared with every other app in the customer's portal, so we plan for a quota we do not control.

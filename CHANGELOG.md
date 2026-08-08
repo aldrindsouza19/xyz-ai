@@ -2,6 +2,30 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [2.0] — 2026-08-06 · MASTER-PLAN v5.0: restructured
+
+Founder, reading it end to end: *"content is all over the place, there is no steady flow from section to section, new concepts or verticals are introduced per session."* Correct — the document had accreted a patch per session for two days and nobody had rebuilt the argument.
+
+### What was actually wrong (measured, not asserted)
+- **Inverted balance.** §3 (1,144 words) and §4 (1,075) were 44% of the document; **§5 "Why us" — carrying the only real edge — was 105 words.**
+- **The example cast changed every section.** Opening used insurance/daycare/plumbing/franchise; §2's worked examples were café, oat milk, tomatoes, mortgage broker, plumber; §4 committed to insurance/restoration/daycare/real estate/franchises. **None of §2's examples were among the five.**
+- **A direct contradiction.** §4 excluded cafés and restaurants ("they fail all three tests") while §2 used a café as a flagship worked example.
+- **The document argued against itself.** §2 sold three layers; §4 said *"a package that opens with four capabilities sells none of them."*
+- **Everything said twice.** Opening re-told §1; Lassie/Probook in §3 *and* §4; "one block not a suite" in §2 *and* §4; DojoOS in §4 *and* §5; backtest in opening *and* §7; shadow in §2 *and* §7.
+- **No spine.** The core idea — *pick businesses where a counterparty writes the spec and grades the work* — was asserted in the opening, re-derived on page four, with a competitive-and-engineering section wedged between.
+
+### The restructure
+Opening kept **verbatim** (approved line by line over the preceding session). Everything after it rebuilt into nine sections that only move forward: problem → what we do → **why it works** (the counterparty insight, promoted from page four to its own section) → who we serve and in what order → why us → who else is here → how we make money → what we must prove and what could kill it → where this goes.
+
+- **One cast of examples throughout: the five trades only.** Café, oat milk, tomatoes, dry cleaner and the mortgage-broker flow are gone; the plumbing example survives as a *restoration contractor*, which is on the list and does that exact work. Cafés and restaurants now appear only where they belong — as the excluded category, and as businesses running incumbent software.
+- **The platform access matrix moved to [agent-architecture.md §3](agent-architecture.md).** It is engineering detail and was sitting in the middle of a narrative document. §6 now refers to it in one sentence.
+- **§5 "Why us" rewritten and tripled (105 → 301 words)**, and made honest: *"In franchises, we are not a vendor. We are a member… Outside franchises we do not have that, and we should stop implying we do."* Plus the two candidate edges named as untested — building for firms with **no system of record at all**, and the accumulated record of what each owner approved and overruled.
+- **§4 states D13 openly** rather than presuming insurance is second: the choice between insurance brokerage and restoration is made after the second interview round, with the tradeoff named.
+- **Three-layer pitch removed** from §2. The capabilities are now described as *how* the one block gets done, not as three things we sell.
+
+### Result
+**4,991 → 4,233 words** with **every load-bearing fact verified present** (mechanically checked: 245 units/FDD, the Lassie and Probook figures, Focal, FranConnect, the incumbent assistants, ACORD/CSIO/RESO/Xactimate/CWELCC, 11x, Slack/Glean, SOC 2, the split gate and flagging test, the five-paying-account wall, export stance, the unmeasured coverage number, the D8 caveat). Section balance now runs 245–709 words with no section dominating. Linter strict-clean.
+
 ## [1.12] — 2026-08-06 · Fleet patching retired as a competitive claim
 
 Founder: *"this is old from v3."* Correct, and it was still doing work in five live places — including an explicit instruction in CLAUDE.md to **lead the pitch with it**.

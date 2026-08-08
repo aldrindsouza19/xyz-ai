@@ -5,7 +5,7 @@
 > *"The incumbent was named Betty and she quit two weeks ago."* — Lassie's founder, on who this category actually competes with. We sell hours, not software.
 
 **Stage:** pre-seed. One prototype (DojoOS) running against our own dojo's real stack. Nothing else built.
-**Plan status:** MASTER-PLAN **v4.1** is current and cold-read tested. Eight founder decisions (D6–D13) are open. One external interview done.
+**Plan status:** MASTER-PLAN **v5.0** is current and cold-read tested. Eight founder decisions (D6–D13) are open. One external interview done.
 
 > ⚠️ **Read this before anything else.** This corpus pivoted twice. Documents written before **2026-08-06** describe a *different product* — a fleet of self-serve tools sold at $29/$19/$12 with a priced warranty, competing with Lovable and Replit. That product is superseded. The table under "What is current" tells you which documents survived. Do not quote a number or a claim from a superseded document.
 
@@ -23,7 +23,7 @@
 | **6** | [interviews/2026-08-06-rise-above-finance.md](interviews/2026-08-06-rise-above-finance.md) | ~15 min | **First real customer conversation.** What the block is, what we got wrong, and the finding that threatens the backtest |
 | **7** | [FEEDBACK-LOG.md](FEEDBACK-LOG.md) | ~10 min | Outside signal, verbatim. **F5 (the four-reader cold panel) is the highest-signal page in the repo** |
 | **8** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | **D6–D13 at the top — the calls only you can make.** D1–D5 below are resolved and kept as record |
-| **9** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–1.9** are the current era, with the reasoning behind every change |
+| **9** | [CHANGELOG.md](CHANGELOG.md) | ~10 min | Entries **1.4–2.0** are the current era, with the reasoning behind every change |
 
 **If you have 25 minutes:** MASTER-PLAN only.
 **If you have an hour:** MASTER-PLAN → FEEDBACK-LOG F5 → OPEN-DECISIONS D6–D10.
@@ -36,7 +36,7 @@
 
 | Document | Status |
 |---|---|
-| MASTER-PLAN.md · INVESTOR-MEMO.md | **Current (v4.1).** Canonical |
+| MASTER-PLAN.md · INVESTOR-MEMO.md | **Current (v5.0).** Canonical |
 | context-architecture.md · agent-architecture.md | **Current (2026-08-06).** The spec set |
 | FEEDBACK-LOG.md · OPEN-DECISIONS.md · CHANGELOG.md · DECISION-LOG.md | **Current as records.** They quote superseded values on purpose |
 | dojo-os.md | **Current.** The prototype's own description |
@@ -65,7 +65,7 @@
 
 ```
 README.md                   ← you are here. What is current, what is history
-MASTER-PLAN.md              ← the canonical plan (v4.1). Start here.
+MASTER-PLAN.md              ← the canonical plan (v5.0). Start here.
 INVESTOR-MEMO.md            ← the 2-page derivative for investors
 
 context-architecture.md     ← why these verticals; what an agent must know (L0-L6)
@@ -84,7 +84,7 @@ DECISION-LOG.md             ← every question, answer and status. Use as an ind
 
 canonical-facts.yaml        ← SOURCE OF TRUTH for every load-bearing number
 CLAUDE.md                   ← change protocol. Read before editing anything
-CHANGELOG.md                ← version history (1.4-1.9 = current era)
+CHANGELOG.md                ← version history (1.4-2.0 = current era)
 tools/check_consistency.py  ← the linter (5 live documents scanned)
 tools/make_docx.js          ← markdown -> docx for the shareable deliverables
 
