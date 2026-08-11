@@ -1,127 +1,134 @@
 # XYZ — Master Plan
 
-**Version 5.0 · August 2026** *(a 2-page investor memo derives from this: [INVESTOR-MEMO.md](INVESTOR-MEMO.md); the build sequence lives in [agent-architecture.md §10](agent-architecture.md))*
-**Audience:** this is the plan, not the build plan. **A founding-team document — names, who does what, the first twelve weeks, the budget, and the open arguments — does not exist yet and is owed.**
-*5.0 is a restructure, not a new plan: one argument that moves forward, one set of examples, and the engineering detail moved to [agent-architecture.md](agent-architecture.md). Eight decisions remain the founder's: [OPEN-DECISIONS D6–D13](OPEN-DECISIONS.md). Changes are logged in [CHANGELOG](CHANGELOG.md); outside evidence is in [FEEDBACK-LOG](FEEDBACK-LOG.md) and [interviews/](interviews/).*
-
-**Every small business runs on a block of repetitive work, spread across systems, that never finishes.** The insurance advisor typing the same client's details into one insurance company's website after another to compare quotes. The daycare director assembling the monthly funding submission after the children have gone home. The restoration contractor juggling the day's jobs and filing insurance paperwork for each one by hand across three tools. The manager of our own Code Ninjas franchise, with no single place to see the business — a parent cancels by text, a staff swap lands on WhatsApp, attendance sits in the franchisor's system.
-
-It is not work anyone is bad at or avoiding. It is repetitive, it grows with the business, and it lands on the least replaceable person in it. The obvious answer is to hire, and that is the hard part: the right person is difficult to find, expensive to train, slow to become useful, and often gone inside a year. So the hours stay with the owner — hours not spent on the client, on the judgment only they can make, or on an evening off — while nobody holds a single view of a business scattered across systems that were never built to talk to each other.
-
-XYZ does that work. The business gets **one interface** instead of a stack of logins — staff send a message the way they already message each other — and behind it XYZ takes over a defined block of operations and runs it end to end: it **integrates with the systems and tools the business already uses**, builds the small tools those systems don't cover, runs the workflows across all of it, and holds the whole picture in one place, with the owner approving anything that matters. Sold as a ready-made setup for one type of business at a time — one for insurance brokerages, one for daycares — and priced against the hours it gives back.
-
-**Most of this work is not custom, and that is what makes it possible.** For software to *do* a job rather than store records about it, it has to know the job — the rules, the steps, the paperwork, and what "done right" looks like. Usually that knowledge sits in the owner's head, and getting it out is the expensive part. In these businesses most of it is already written down by someone on the outside, and it is the same for every firm: the insurance companies decide what an application has to contain, the government decides exactly what a childcare funding claim must show. So the assistant arrives already knowing the job — what we build for the first insurance brokerage carries over to the next one, and every customer after the first costs a fraction of what it took to build. What differs between firms is smaller: which insurers they use most, how a checklist bends for an unusual client, the judgment when a case is borderline. It learns that by working alongside them, and the judgment stays theirs.
-
-**And we prove the fit before touching anything.** These businesses have done this work hundreds of times, and the outcome of every past file is known. We run the assistant across that history and show the owner where it would have agreed with them and where it would not. Only then does it go near live work, and even then it watches and drafts before it acts.
+**Version 6.0 · August 2026 · Founder redraft — confirmed and canonical**
+*This version was written by the founder and supersedes v5.0 entirely. Where any other document in this repository disagrees with it, this document wins and the other document is stale. See [README](README.md) for what is current, [CHANGELOG 3.0](CHANGELOG.md) for what changed and what was dropped.*
 
 ---
 
-## 1. The problem
+## Thesis
 
-Our own Code Ninjas franchise was moved onto a new booking and customer system by head office. In the owners' group chat, mid-rollout, one owner wrote: *"its getting harder and more complicated..thats everyones concern right now in the meeting...anyone of u guys r expert with hubspot now??"* One of our partners volunteered her evenings to learn it.
+Two curves are converging. Models can now run multi-step operational work when the job is well-defined. Token costs are falling fast. Together, they make a new category viable: software that performs a defined block of work, not another system of record.
 
-Small businesses are not short of software. They have accounting, payroll, booking, a customer database, spreadsheets and a group chat. **They are short of people to operate all of it.** In a firm of three to fifteen, that person is the owner at night, or an administrator who is hard to hire, expensive to train, and gone within a year or two. When the seat empties the work does not pause. The owner absorbs it, or the business quietly does less.
+Most attempts to automate multi-step work across small-business systems stayed project-like. Process knowledge and the definition of "done" were often local to each firm, so reuse stayed low. In a specific class of business that constraint is weaker. The critical operational blocks are already documented for the category, standardized across firms, and verifiable in outcome: funding released or held, applications accepted or returned, claims approved or denied.
 
-The company that proved there is money here did not sell software either. Lassie measured a dental practice at roughly 200 hours a month of administration and about $200,000 a year of labour to do it. Their line about the competition is the most honest sentence in the category: *"the incumbent was named Betty and she quit two weeks ago."* What they sell, in their own words, is **"tens of hours of labor you can't find."**
+XYZ is built for those blocks. We take over one high-volume, high-friction path that most directly controls getting paid or staying compliant, run it end to end across the systems the business already uses, and expand only after that first block is trusted. Work starts in shadow, moves to suggestions, then limited autopilot. Anything that touches a client or money keeps human approval.
 
-The software industry's answer to all this is another application, which adds a system to operate and does not add a person. Ours is to do the work.
+The value is labour hours returned and faster movement on the cash or compliance path. We sell a ready-made package per vertical, priced at about 20% of the average annual hours that block consumes. The remaining hard problems are reliability in real conditions, packaging, and distribution.
 
-## 2. What we do
+## The problem
 
-**We take over one block of work and run it end to end.**
+Small businesses in these categories are not short of software. They are short of a coherent way to run work across the systems they already have. The pain has three forms.
 
-Not a suite. One block: the most repetitive, most time-consuming, most measurable piece of the week — the thing the owner would hire for tomorrow if they could find anyone good. In an insurance brokerage that looks like collecting the information and documents a client has to supply before a quote can be prepared, then chasing them until they arrive. In a childcare centre it is the monthly funding submission. Breadth comes after one thing is trusted. A product that opens with four capabilities sells none of them.
+**Fragmented information.** Nothing holds the full state of the business. Cancellations arrive by text, staff changes by WhatsApp, attendance or job status in one system, and billing or claims in another. In our Code Ninjas centre this showed up when head office rolled out a new platform: owners in the group chat asked who had become the HubSpot expert, because the work had become harder to see and finish. The same pattern appears in clinics, brokerages, restoration firms, and childcare centres.
 
-The obvious objection to that first example is that chasing a client is not a software problem: the medical report is late because the client has not been to the doctor, and no assistant changes that. Two answers. **Most of the work is not the chasing.** It is knowing which documents this particular product and this particular client's situation require, assembling them, checking them for completeness, and keeping the case moving without a person holding it all in their head. And **the value shows up as time rather than effort** — a file that closes in nine days instead of twenty-four means the same two people place more business. We do not yet have that number for any real firm. Getting it is the first thing the next round of interviews is for.
+**Critical path to get paid or stay compliant.** The highest-stakes work is consolidating information and submitting it to an external party that controls payment or compliance. Childcare centres submit government funding claims. Insurance and mortgage brokers file applications into carrier or lender portals. Restoration companies submit insurance claims. These processes are rules-based, verifiable, and tied to cash. When they stall, revenue stalls.
 
-Doing that block requires three things, and the customer never has to think about which is happening. It **works inside the systems the business already has**, reading and acting in them so nobody has to move or re-learn anything. It **builds the small tools those systems don't cover** — the tracker, the checklist, the progress board — assembled from reviewed components rather than by turning an AI loose to write code inside a working business, so nothing unreviewed ever runs against a customer's data. And it **runs the steps across all of it**, holding one picture of the business that no single system holds today.
+**Daily operational load.** Inbound calls, emails, messages, and documents must be turned into completed work. This is interrupt-driven, easy to drop, and grows with volume. It lands on the same few people.
 
-**Nothing starts by acting.** A new piece of work first runs in **shadow**: the assistant decides, we record what it *would* have done, staff work exactly as before, and nothing leaves the building. When its shadow decisions match the humans', it begins **suggesting** — one tap to accept, edit or reject. Only after a run of clean approvals does it earn **autopilot**, and only for that one piece of work. It can take no action we have not declared in advance and logged. **Anything that touches a client or money keeps the human tap permanently**, however much it has earned.
+These compound. Fragmentation slows both the critical path and the daily load. Hiring rarely fixes it for long. Another tool usually adds another system to operate. The least replaceable person spends evenings on necessary work that still has no single system owning it end to end.
 
-What the staff experience is one thread. A photo of a signed form files it. *"Who's on tomorrow?"* answers from the schedule. Telling it a document has arrived updates the case and moves it along. Nobody attends training on anything.
+## What we do
 
-## 3. Why it works
+**XYZ takes over one high-volume, high-friction block of administrative work and runs it end to end.**
 
-The reason this is possible now is not that the models got better. It is that we can choose businesses where the hardest part has already been solved by somebody else.
+We start with a single standardized block per vertical: the hardest, most central path that controls getting paid or staying compliant.
 
-For software to *do* a job rather than store records about it, it has to know the job: the rules, the order, the paperwork, the exceptions, and what "done right" means. Getting that out of an owner's head is the slow, expensive, unrepeatable part of every automation project ever sold to a small business. So we only take on businesses where someone outside has already written it down — **and where that same someone grades the work.**
+| Vertical | The block |
+|---|---|
+| Childcare | CWELCC monthly funding submission |
+| Insurance brokerage | Carrier application completion and document chase |
+| Mortgage brokerage | Lender application completion and follow-up |
+| Restoration | Insurance claim preparation and submission |
 
-**The procedure is written and maintained by someone else.** Insurance brokers exchange information on ACORD forms, the standard paperwork a non-profit body maintains for the whole industry, and in Canada on the equivalent CSIO standards. Real estate runs on a shared dictionary of more than 1,700 field definitions that over 500 property-listing services across North America have agreed to use. Restoration contractors — the firms that repair fire, flood and storm damage — price every job in Xactimate, the estimating software insurers accept, under rules set by the networks that hand out the work. Canadian childcare centres report enrolment and attendance under federal-provincial funding rules that release money only once a submission has been checked. A franchise runs a manual head office wrote and contractually enforces. In every case the most expensive part of teaching software the job is a document somebody else keeps current, at their cost, without asking us.
+The same core package is reused across similar firms. We expand only after that block is trusted.
 
-**The work is graded from outside.** The insurer binds the policy or sends it back. The repair estimate is approved or denied. The funding is released or held. That is a verdict on every single transaction, from a party with no reason to flatter anyone. It lets us report the share of work accepted first time instead of the softer "the owner approved it" — which is the difference between measuring accuracy and guessing at it.
+For that block we own the outcome. We connect to existing systems of record, execute the structured work, fill small gaps those systems leave, and run the follow-ups needed to collect required details and documents. At the centre is a single working picture of every case: what is collected, missing, submitted, returned, and next. Over time this becomes a coherent operational view of the business.
 
-**The same specification applies to every firm.** The form is identical for the first brokerage and the two-hundredth. So the second customer costs a fraction of the first, and what we are building is a product rather than a run of custom projects.
+Once the critical block works, the same approach extends to high-volume inbound requests that currently land on the manager — a membership cancellation, for example: take the request, collect missing information, complete the structured work. Same progression and approval rules.
 
-A restaurant fails all three. The procedure lives in the owner's head, nobody outside checks whether it was followed, and the next restaurant does it differently. That is not a judgment about restaurants. It is a statement about how much we would have to learn per customer, and whether we could ever prove we were right.
+The agent starts with static context from shared external procedures and the firm's live systems. Firm-specific corrections can be retained over time and stay inside that customer's boundary. **Customer data is never used to train models or improve another customer's agent.** Only human-reviewed, anonymised structural patterns strengthen the shared package.
 
-## 4. Who we serve, in what order
+New work starts in **shadow**, then **suggestions**, then limited **autopilot** for that block only. Client or money actions keep permanent human approval. Every decision is inspectable.
 
-Five kinds of business pass that test: **insurance brokerages · restoration contractors · childcare centres in Canada · real-estate brokerages · franchises.**
+Primary interface: a simple web app. Where useful, the system also works inside tools the business already uses.
 
-**Franchises first, because we are one.** A franchise is a small business whose operating manual is already written, contractually enforced, and identical across every location. We own a Code Ninjas centre. The system runs roughly 250–350 locations — 245 units in its 2026 Franchise Disclosure Document, the filing every US franchisor must publish — and it has been shrinking for three years. We do not hide that: a contracting system is full of owners who are cost- and time-sensitive right now, which is exactly the buyer we want, and exactly why the group chat sounds the way it does.
+Value: labour hours returned and faster movement on the cash and compliance path. Sold as a ready-made package per vertical.
 
-We have already built the prototype. **DojoOS** is an operations system we built for our own centre when our director resigned, running against its real stack — the franchise customer system, billing, and our advertising accounts — with the written procedures, 51 months of performance data and 1,450 student records loaded. It costs about $65 a month in software and model spend against a role that cost about $65,000 a year, though it absorbed part of that job rather than all of it. **What we owe every reader and do not yet publish: which systems it writes to rather than reads from, under what credential, how long it has been running, how many actions it took, how many a human overruled, and hours saved with the measurement stated.** We have the logs. That table lands before this document goes to anyone outside the team. Until then, "loaded" is not "used."
+## Why this works
 
-Customer zero is us. The first cohort is franchisee peers who are, this week, asking the group chat for help with the new system. Then head office, then the next franchise system. **One thing could reverse that order:** installing an app into a franchisor-run system may need head office's permission rather than the franchisee's. If so, the first cohort is a single enterprise sale and the sequence flips. We test it in our own centre before the plan depends on it.
+Automating multi-step work across small-business systems of record usually stayed project-like. When the process and "done correctly" had to be extracted from each firm, every new customer needed heavy configuration. Reuse stayed low.
 
-**Then one professional trade — and which one is an open decision.** Insurance brokerage has the cleanest paperwork standards and a warm first conversation already underway ([interview 01](interviews/2026-08-06-rise-above-finance.md)). Restoration has the strongest outside grading of the five, because on every job a third party approves or denies the money, and no competitor has been found in it. Insurance also now carries a funded competitor and a security bar with a long lead time (§6, §8). We choose after the second round of interviews, not before.
+The blocks we target improve the odds. Core process and standard of correctness are already defined for the category. That removes much of the discovery cost that blocked leverage. Edge cases remain, but the foundation can be shared across firms instead of rebuilt each time.
 
-**The rest of Main Street last.** Cafés, restaurants and dry cleaners are real businesses with real pain, and they fail all three tests in §3. They get served later, by the same platform, once the packaged trades have paid for it.
+What changed is practical. Models handle longer tool sequences. Context management is good enough that an agent can keep a usable picture of a case across days and systems instead of losing the thread. Almost no one packaged this as standardized products for the exact SMB critical paths that control cash and compliance. **The capability and packaging gap arrived together.**
 
-Underneath, one platform: per-customer credentials, the approval queue and action log, the shared picture of the business, the reviewed component library, and the connectors. On top, one ready-made setup per trade: its connections, its written procedures, its role-specific agents, its vocabulary. **The platform generalises. The packaging does not pretend to.**
+Reliability is still not free. Multi-day follow-ups, state across email, portals, spreadsheets and CRMs, and partial information remain hard. Context techniques make this manageable, not solved. Three requirements are non-negotiable:
 
-## 5. Why us
+- **Specialization.** A general agent will not be reliable; the system must be built around the vertical's concrete process.
+- **Consumer-grade experience.** If it feels like enterprise software, adoption fails.
+- **Explicit, inspectable process.** Clear steps, visible state, recorded decisions, approval gates.
 
-**In franchises, we are not a vendor. We are a member.**
+When those hold, encoding the process does not have to be repeated in full for every new customer. That is the condition for a product instead of a series of projects.
 
-We own a Code Ninjas centre. We were on the receiving end of the head-office rollout. We processed the enrolment follow-ups by hand, and when our director quit we built the system instead of hiring — learning which recommendations an owner accepts, which they overrule, and which they refuse to hand to software at all. The peer group is a few hundred owners of near-identical businesses, and we are in the chat as one of them rather than as someone selling into it. Distribution in these markets runs through exactly that kind of network: Lassie's founders flew to a hundred practices in person, and Probook's founder came up in the trades, which is what Sequoia said it backed.
+## Who we serve
 
-**Outside franchises we do not have that, and we should stop implying we do.** In insurance, childcare and real estate we are outsiders with good research and one friendly conversation. The honest position is that we have one earned advantage, in one trade, and everywhere else we start level or behind. That is an argument for winning the first trade properly, not for claiming five.
+We only serve businesses where the critical block is standardized in the category and the outcome is verifiable.
 
-Two things may become edges and are not yet proven. The first is that we build for firms with **no system of record at all** — the brokerage we interviewed keeps documents in a shared drive, follows up over email, text and WhatsApp, and uses its customer database only for leads. Products that work by connecting to a firm's central system have nothing to connect to there. The second is the record of what each owner approved, edited and overruled, with the outside verdict attached to each one. It compounds weekly and nobody else can assemble it. Both are worth testing rather than asserting.
+**Initial verticals (Canada first):**
 
-## 6. Who else is here
+- **Clinics and dental practices** — billing, claims, related admin submissions
+- **Childcare centres** — CWELCC monthly funding submissions
+- **Insurance brokerages** — carrier application completion and document chase
+- **Mortgage brokerages** — lender application completion and follow-up
+- **Restoration companies** — insurance claim preparation and submission
 
-**We do not compete with the systems these businesses already run.** Salons run Vagaro or Boulevard. Cafés run Toast or Square. Trades run Jobber, Housecall Pro or ServiceTitan. Childcare runs Brightwheel. Those products took large teams a decade, they hold the data, and nobody is leaving them. **We operate them for the customer.** An owner recognises the position immediately, because nobody is asking her to abandon eight years of history.
+Sequencing is empirical: start where we can get closest to the real work fastest. Franchises, including our Code Ninjas centre, are a practical entry point because rules are written and the peer network is accessible. We do not start with businesses where the core process lives mainly in the owner's head and no external standard defines correct completion.
 
-That position costs us something, and we would rather say it than have a reader find it. **Access to those systems is uneven.** Roughly two or three of the seven we name are open to a newcomer without an application; the rest are gated by partner programmes, plan tiers, or which payment processor the customer happens to use. One — Brightwheel, in childcare — has no public developer programme at all, so that trade stays gated until it does. The platform-by-platform detail, with our real status on each, is in [agent-architecture.md §3](agent-architecture.md). When a platform says no, we still have the systems the business owns outright, and the tools we build are unconditionally ours. A closed platform costs us that platform's data, not the customer.
+## Competitive landscape
 
-**The platforms have already shipped their own assistants.** Square's Managerbot proposes an action, waits for approval, then executes — the same mechanic as §2, at roughly a million businesses, free with the subscription. Jobber shipped Copilot in 2024, Housecall Pro ships agents that book jobs, Intuit ships a virtual team and owns QuickBooks, and HubSpot's Breeze acts across the whole stack. So "the incumbents are stuck inside their own products" is not an argument we get to make. The narrower true one: an assistant living inside one system can only run the part of the day that happens inside it, and will never build the tool for work that happens outside all of them. **We owe one proof — a piece of work spanning two vendors that cannot be run from inside either.**
+We do not replace systems of record. We operate across them. **That is necessary positioning, not differentiation.**
 
-**The idea is already funded, one trade at a time.** Lassie sits on top of the software dental practices already run: 700-plus practices, $10M+ revenue, $47M raised. Probook raised $40M from a16z and Sequoia to be the operating system for home services. autarc runs one for energy installers out of WhatsApp. These are not narrow tools and we should stop calling them that — they are this idea, executed, each by owning a trade from the inside. That is the warning as much as the validation.
+Vertical agentic players already exist, mostly at different altitudes or on different central blocks:
 
-**And one of them is in our first trade, in our country.** [Focal](https://meetwithfocal.com/) is an AI assistant for Canadian financial advisers, $5M raised, promising ten hours a week back and reporting twelve to fifteen. It completes intake forms, fills applications, drafts client follow-ups and writes back into the adviser's existing systems — including the exact customer database the brokerage we interviewed runs. Its backers are well-known advisers, which is distribution we do not have. **The overlap with the work we identified is real.** We think the difference is that Focal is built around the client meeting and hands over a prepared file, where the work we found runs over the following days — chasing documents across email, text and WhatsApp, then the insurers' websites. **We have not verified that gap and must not assume it.** [Full teardown](competitors/focal.md).
+- **Pace** — insurance operations for large carriers and enterprise brokers
+- **Strala** — AI-native claims for carriers, captives, MGAs
+- **Anterior** — prior authorization for health plans
+- **Tali** — Canadian clinical documentation and EMR-adjacent workflow
+- **Lassie** — high-volume dental admin labour
+- **Probook** — dispatch in the trades
+- **Focal** — Canadian financial advisors, meeting and CRM, strong compliance posture
+- **TaxGPT** — specialized tax and professional agents in Canada
 
-Also on the board: **FranConnect's Frannie AI**, agents built for franchise systems and sold by the vendor that already sits inside head office holding the manuals we call our advantage — aimed squarely at our first trade. **Do-it-yourself automation**, now that Zapier ships conversational agents and Airtable generates whole applications free with a subscription; the honest form of that argument is no longer capability, it is that our customer will not become the programmer who maintains it at 11pm. And above all, **the status quo**: the owner's evenings, and the group chat where things get lost. That is the real incumbent in every deal.
+These validate the category.
 
-The trap we are avoiding: rebuilding the systems of record. Every all-in-one small-business platform that tried spent years chasing feature parity with products the customer already trusted.
+The exact packages we are building for Canadian SMBs — the full multi-day critical path to a verifiable external outcome — are not clearly defined today. Adjacent tools can expand; enterprise platforms can move downmarket. That is a real risk, not a reason to delay.
 
-## 7. How we make money
+Other pressures: platform assistants only run inside their own product; DIY agent builders leave the customer as integrator; Canadian healthcare and financial advice already demand strong compliance posture; onboarding and exception handling will decide SMB deals.
 
-**One package per trade, priced against the hours it gives back.** Never per seat — seats are how incumbents punish a business for growing — and never per credit, which makes the customer ration the thing they are paying for. A package that saves a brokerage ten hours a week is priced against what those hours are worth to that brokerage, not against a software line item. Inside it: the assistant, the trade's automations, unlimited staff, and the tools we build to fill gaps. Where a trade's norms tolerate it, payment flows can carry a pass-through fee; where customers would resent it, they don't.
+The real incumbent is the status quo: the owner or scarce admin absorbing the work, and a preference for a controllable mess over a system that must be trusted with cash or compliance. **A product that adds software without removing labour loses.** The durable position is to take a defined block off their plate and return measurable hours and faster movement on the cash and compliance path.
 
-**We will not publish a price we have not charged.** The number gets set in the first pilot against real invoices. The hypothesis we intend to test is hours saved, times what an hour is worth to that buyer, times the share we can reasonably claim.
+## How we make money
 
-Costs are engineered rather than hoped. The assistant's actions are declared and allowlisted rather than open-ended, which keeps the cost per customer predictable enough to quote against a price. (The cautionary tale usually told here is 11x, whose alleged 70–80% first-quarter churn was reported by TechCrunch in March 2025 and disputed by the company. We do not claim to know the cause. We bound our costs because the argument stands on its own.)
+Ready-made package per vertical for the defined critical block.
 
-**On lock-in:** the business's data and everything the assistant has learned about it are exportable, always. It is their know-how. We keep customers by being worth keeping.
+**Pricing.** Standardized package price, set at about **20% of the average annual hours saved** for that block in the vertical, at a realistic labour rate for the role that does the work today. Package price, not a custom ROI deal per business. Pilots establish the average; that sets the price for the package.
 
-## 8. What we must prove, and what could kill it
+No per-seat. No per-credit or per-action.
 
-**The numbers we owe, from the first two customers.** Hours saved per week, measured rather than estimated — and, where the work has a clock on it, how long a case takes end to end, because a file that closes in nine days instead of twenty-four is worth more than the hours it saved. The cost to stand up the second customer in a trade, and then the first customer in the next trade. And **the share of a new firm's daily work the standard setup handles on arrival, before any customisation** — the number the whole model rests on, because it is the difference between a product company and a consultancy. We have not measured it, it is claimed nowhere in this document, and it gets reported honestly after the second customer in the first trade.
+**Included.** Assistant for the block, core automations, working picture of cases, unlimited staff access, and small tools that fill gaps in systems of record.
 
-**We prove it before touching anything.** Every one of these firms has a history of completed work with known outcomes. We run the assistant across that history and show the owner how it would have handled their own past cases. Then shadow mode on live work, still touching nothing. **A failed backtest is the cheapest way to discover we are wrong about a trade.** One caveat, found in interview 01 and not yet resolved: a firm may not be able to keep client files after a case closes. If that holds, shadow mode becomes the only path to proof in that trade, and it takes longer.
+**Cost discipline.** Allowed actions are defined in advance — what the agent can read, send, update and submit, and when it must escalate. The agent stays inside that list. Predictable cost per case makes a fixed package price viable; unbounded agents destroy margin. It is also a trust boundary.
 
-**A quality gate that can actually fail.** An approval rate measures agreement, not correctness — an owner who taps approve every Tuesday scores 100% and teaches us nothing. So the gate splits by consequence. Internal actions, like writing a note or moving data, ship at 95% approved-with-no-edit over the last twenty runs of that same piece of work. Anything a client or a dollar can feel is held higher, with a stated blast radius and an undo. And the test that can genuinely fail: **of the cases a human overruled, how many had the assistant already flagged as uncertain?** Work that is confidently wrong fails at any approval rate.
+**Lock-in.** Customer data and firm-specific learning remain exportable. We keep customers by being worth keeping.
 
-**Where the scrappy version stops working.** Everything above can run on off-the-shelf tools plus our own layer, and we validate with paying customers before hardening anything. The wall is specific and early: per-customer credentials across five or six vendors, tokens expiring in weeks, request limits shared with every other app the customer installed, event notifications that must be assumed unreliable so every process needs a reconciliation check, and six vendors retiring interfaces on their own timetables. That is roughly one engineer, permanently — and one vendor cuts off unapproved apps at five paying accounts, so we meet it at customer six, not customer one hundred.
+**Expansion.** Additional blocks only after the first is trusted. Cross-sell is earned.
 
-**The risks, honestly.** *Platform terms* are the sharpest risk we carry: when Salesforce rewrote Slack's terms in May 2025 to bar stored copies and AI use, Glean lost its access overnight. So we separate what is ours — the written procedures, the approval history, our own tools' data — from what is a revocable mirror of someone else's system, and never build a promise on the mirror. *The exception problem* is where trust dies: the small share of cases the standard procedure gets wrong. That is why the assistant's core skill is knowing when to stop and ask, and why every package ships its escalation boundaries before its automations. *Regulatory homework* differs per trade — children's data and public-funds audits in childcare, identity checks and professional liability in brokerage, credential handling wherever we work through someone else's website — and is cleared before we sell, not after.
+## What we must prove
 
-**And the security bar is an entry ticket with a clock on it.** The funded competitor in Canadian financial advice already holds a SOC 2 Type II audit, runs a dedicated Canadian data centre, and publishes a commitment never to train on customer data. That audit cannot be bought in the quarter it is needed; it requires months of evidenced operating controls. Data residency is decided before we build, not after. Neither is in our budget or our build sequence, and **which trade we lead with determines when that clock starts.**
-
-## 9. Where this goes
-
-Our centre, then the franchisees around us, then head office, then the next franchise system — with the first professional trade running in parallel through warm introductions. After that, the succession channel: an acquaintance keeps a database of small businesses changing hands from retiring owners, and the week someone new takes over is the best moment there is to re-tool a business.
-
-Each trade we package makes the platform stronger. Each business we run deepens its own context. The destination is the operations layer for Main Street: every system a small business already pays for, run through one assistant that knows the job.
+- The second customer in a vertical costs a fraction of the first.
+- Average hours saved on the chosen block is real enough to support the 20% package price.
+- Shadow → suggest → autopilot reaches trust on cash- and compliance-critical work.
+- Staff adopt the product without heavy training.
+- The specific Canadian SMB packages remain sufficiently open after the interview and product checks.
+- Onboarding is short enough for SMB buyers, with no forward-deployed army.
+- Exception handling is clear when the agent is wrong.

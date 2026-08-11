@@ -1,5 +1,23 @@
 # Open Decisions — Your Call, Not Mine
 
+> ⚠️ **Re-based against MASTER-PLAN v6.0 (2026-08-06).** The founder's redraft answered or retired several of these. Current status:
+>
+> | | Status under v6.0 |
+> |---|---|
+> | **D6** the ask | **Still open.** The memo carries a placeholder |
+> | **D7** DojoOS outcome table | **Still open, and now optional** — v6.0 does not cite DojoOS as evidence. Produce it or drop the claim |
+> | **D8** install rights in a franchisor-run system | **Downgraded.** Franchises are an entry point, not vertical #1 |
+> | **D9** buyer-facing document | **Still open**, and now easier: v6.0 states pricing and the data commitment |
+> | **D10** the name | **Still open** |
+> | **D11** re-derive the economics | **Superseded** by `econ.v6_pricing` — the 20% rule replaces the refusal to publish. It is unvalidated |
+> | **D12** Rise Above as design partner | **Still open.** Round 2 outstanding |
+> | **D13** which vertical is second | **Superseded.** v6.0 names five verticals and says sequencing is empirical |
+> | **NEW** | Verify Pace, Strala, Anterior, Tali, TaxGPT before quoting them |
+> | **NEW** | Validate the 20% rule and the hours figure it multiplies |
+>
+> Everything below predates v6.0 and is kept as the decision record.
+
+
 > ## D5 — Product shape: tools-as-substrate + agents-as-labor **(DECIDED 2026-08-05: the pivot is called)**
 > **Founder's decision, in the founder's words:** *"tools + workflows (autonomous agents) for SMB — it's where you can capture long LTV and easy conversion. Value = work hours freed (in $). This is the answer to tools being abandoned in two months... a slight pivot from providing tools to tools+workflow — give automation for SMB. Bookkeeping + inventory + staffing etc. packaged together, instead of separate SaaS seats... the argument shifts from token cost consumption to humans paid per hour."* Adopted as (c)+pack-first+ladder, now workflow-led. **Market segmentation adopted:** (F) franchises — SOPs given, DojoOS the vehicle; (S) structured verticals owning standardized workflows + existing vertical software (daycares, mortgage brokers, insurance brokers — ⚠️ each needs the AUP/regulatory gate walked: children's data, KYC/financial privacy, E&O); (U) unstructured long tail — tools-first, later. Priority F > S > U. **Interface principle adopted (friend's research, XYZ Product & Strategy doc):** employees operate ALL tools through ONE messaging agent (messages, voice notes, photos) — never N apps; "imagine they create 10 softwares — employees will be drowned" — build & operate conversationally are the two capabilities, and the second is the adoption unlock. Propagation to master plan V4 pending (with the new outward-docs skill applied).
 > **D5.2 (2026-08-05, DECIDED): INTEGRATE, DON'T COMPETE.** Incumbent vertical SaaS (Vagaro/Boulevard, Toast/Square, Jobber/Housecall, Brightwheel, HubSpot) are rails, not rivals: the assistant acts IN their systems via official APIs/MCP (HubSpot's MCP connector marketplace is live); our tools exist only for the gaps between rails. Architectural note: third-party actions enter the SAME governed action space as tool actions — platform-authored connector actions, declared/typed/allowlisted/audited, approval-laddered — so the invariant holds (agents call declared actions, never raw APIs), and connector maintenance is fleet-patchable (one upstream API change = one connector patch for every customer: what was then called the O(classes) moat extended to the integration layer — **corrected 2026-08-06: this is operational control, not a moat; see `pitch.fleet_patching_not_a_moat`**). Named risks: incumbents' own agents (HubSpot Breeze — single-silo today), API/ToS dependence, partner-program gating (e.g., Toast). Marketplaces double as distribution. **V4 written under this posture; V3 archived as archive/MASTER-PLAN-v3-tools-era.md.**

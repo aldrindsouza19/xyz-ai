@@ -1,6 +1,10 @@
 # Agent Architecture — the buildable spec for V4.1
 
 **2026-08-06 · v1.0 · For the founding product and engineering team**
+> ⚠️ **Written against MASTER-PLAN v4.1–v5.0. Not yet reconciled with v6.0.**
+> Still valid: the layer model, the action space, the autonomy ladder, governance, the case desk, build-vs-buy. **Stale:** the vertical list (real estate is out, clinics/dental and mortgage brokerage are in), the messaging-first interface (v6.0 says a simple web app), backtest-first as a commitment, and the weeks 1–12 sequence, which assumed franchises as vertical #1.
+> **v6.0 wins on every disagreement.** Read [MASTER-PLAN.md](MASTER-PLAN.md) first; treat anything here that contradicts it as stale.
+
 *Companion to [MASTER-PLAN.md](MASTER-PLAN.md) (what we sell) and [context-architecture.md](context-architecture.md) (what an agent must know). This document specifies what we build.*
 
 ---

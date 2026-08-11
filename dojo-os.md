@@ -1,6 +1,8 @@
 # DojoOS — The Real One
 **Updated 2026-08-04 after locating the original at `~/Code Ninjas/DojoOS/` (built March–April 2026 — four months BEFORE the xyz-ai master plan existed). This supersedes the reconstructed brief; the reconstruction is in git history.**
 
+> 📄 **Record of the prototype, not a plan document.** v6.0 does not cite DojoOS as evidence. Kept as the description of what was built.
+
 ## What actually exists
 
 A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director ($55–75K/yr) at Code Ninjas Coquitlam (#15 of 67 nationally; $32K/mo revenue; the diagnosed problem: 91st-percentile lead generation, 34th-percentile conversion — "the best marketer and worst closer in the network").

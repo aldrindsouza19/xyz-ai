@@ -1,6 +1,8 @@
 # v5.0 read through Jason's lens
 
 **2026-08-06 · Internal adversarial review · NOT outside feedback**
+> 🗄️ **Historical.** This reviewed MASTER-PLAN v5.0, which the founder replaced with v6.0 on 2026-08-06. Several findings were addressed by the redraft itself. Kept as a record of the critique.
+
 
 > ⚠️ **This is a simulation, not evidence.** It was written by the same author who wrote v5.0, applying Jason's recorded criteria from [FEEDBACK-LOG F1 and F4](../FEEDBACK-LOG.md) and the cold-read panel (F5). **It does not belong in FEEDBACK-LOG and must never be cited as something Jason said.** An author reviewing their own document is the weakest form of review there is. The real version costs one email.
 

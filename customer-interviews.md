@@ -1,6 +1,10 @@
 # Customer Interviews — the instrument
 
 **2026-08-06 · For the founder, to use this week · Insurance broker · Daycare · Real estate**
+> ⚠️ **Written against MASTER-PLAN v4.1–v5.0. Not yet reconciled with v6.0.**
+> Still valid: the Lassie/Probook teardown, the three-move question sequence, the 90-minute running order, the adjudication section, the two-week ask. **Stale:** the target list in the subtitle — real estate is out; clinics/dental and mortgage brokerage are in.
+> **v6.0 wins on every disagreement.** Read [MASTER-PLAN.md](MASTER-PLAN.md) first; treat anything here that contradicts it as stale.
+
 
 The pitch has been drifting toward *"we integrate with your tools."* That is how you sell to an enterprise, where a buyer owns a systems budget and integration is the deliverable. A small business owner does not buy integration. **They buy hours back, or a job that stops being theirs at 11pm.** Lassie and Probook both understood this, and both built the company on it. This document turns that into an instrument you can run in three conversations.
 

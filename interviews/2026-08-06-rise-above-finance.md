@@ -3,6 +3,8 @@
 **Date:** 2026-08-06 · **Vertical:** insurance / holistic financial planning (CA) · **Status:** round 1 complete, qualitative only
 **Interviewer:** Aldrin · **Subject:** Ivan Chen, co-founder, Head of Financial Planning / COO · **Relationship:** friend
 **Instrument:** [customer-interviews.md](../customer-interviews.md) · **Raw notes:** the founder's in-line answers, reproduced verbatim below as `> Ivan:`
+> 📄 **Field evidence — does not go stale.** One note: §2.4's risk was recorded against the backtest mechanism, which v6.0 no longer commits to.
+
 
 > **Verdict in one line:** the labour block is real and named — *client follow-up and document collection* — but the interview produced **no hours, no dollars, and no answer to the two-week ask**, and it surfaced one finding that damages a load-bearing assumption elsewhere in the corpus. Round 2 is required before any pilot decision.
 

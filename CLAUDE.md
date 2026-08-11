@@ -35,41 +35,33 @@ python3 tools/check_consistency.py --all                # include meta docs
 
 ---
 
-## 3. Document roles — know which you're editing
+## 3. Document roles, and the conformance header
 
-| Document | Role | Stale values here are… |
+**Every document in this repository declares which plan version it was written against, in a header on line 3.** A document without one is unverified. The vocabulary is in [README](README.md): ✅ conforms to v6.0 · ⚠️ written against an older version · 📄 record · 🗄️ historical · `archive/` dead.
+
+| Document | Role | Stale content here is… |
 |---|---|---|
-| **MASTER-PLAN.md** | The single canonical plan. First-read narrative for investors and founding team, self-contained, covering case + product + technical design | **errors** |
-| **agent-architecture.md** | Buildable spec for V4.1 — layers, autonomy ladder, build sequence | **errors** |
-| **context-architecture.md** | Vertical criterion + the L0–L6 context ladder | **errors** |
-| **archive/tools-era/product-technical-spec.md** | ⚠️ Tools-era. §1–3 survive as substrate; §4–5 dead. Carried forward, not maintained | **errors** (still linted) |
-| **interviews/** | Field evidence, one file per conversation. Verbatim customer words | *legitimate* |
-| **archive/tools-era/investor-panel-verdict.md** | ⚠️ Historical. Adversarial review + mitigation register | *legitimate* — its job is to quote them |
-| **OPEN-DECISIONS.md** | The open founder calls (now D6–D11) | *legitimate* |
-| **DECISION-LOG.md** | Every question, answer, and status | *legitimate* |
-| **archive/tools-era/consistency-audit.md** | ⚠️ Historical. Raw audit output | *legitimate* |
+| **MASTER-PLAN.md** | ✅ The canonical plan (v6.0, founder-written) | **an error** |
+| **INVESTOR-MEMO.md** | ✅ 2-page derivative. May never contradict the plan | **an error** |
+| **agent-architecture.md** · **context-architecture.md** | ⚠️ Specs written against v5.0. Header states what survived | **an error once reconciled; flagged until then** |
+| **interviews/** · **competitors/** · **FEEDBACK-LOG.md** | 📄 Evidence and teardowns | *legitimate* — they record what was true when observed |
+| **reviews/** | 🗄️ Internal adversarial reads. **Never outside evidence** (§4c) | *legitimate* |
+| **OPEN-DECISIONS.md** · **DECISION-LOG.md** · **CHANGELOG.md** | Records of decisions and changes | *legitimate* |
 | **canonical-facts.yaml** | **Source of truth** | n/a |
+| **archive/** | 🗄️ Dead products. Do not cite | n/a |
 
-The first two are `documents:` in the registry (scanned). The rest are `meta_documents:` (skipped unless `--all`).
-
-**Archived 2026-08-06:** everything under `archive/tools-era/` describes the superseded $29-per-tool product. Read `README.md` for what is current before citing anything there.
-
-**Retired:** `archive/THE-CASE.md` and `archive/master-plan-v3.md` were consolidated into MASTER-PLAN.md on 2026-08-02. Do not edit or cite them; they exist only for provenance.
-
----
+**When a plan version changes:** re-header every document, archive what cannot be brought forward, mark superseded facts in the registry with the replacement's id, and record the drops in CHANGELOG. Do not leave a document unlabelled — an unlabelled stale document is how a future session hallucinates a dead strategy back into the plan.
 
 ## 4. Rules that outrank a request to change them
 
-These are load-bearing. If a change would violate one, **stop and say so** rather than making the edit.
+> **Rewritten 2026-08-06.** The previous rules 1–4 and 6 governed the superseded $29-per-tool product — the fleet invariant, the Workshop tier, the E0 coverage gate, ToolSpec rollback, mitigation typing. They are preserved in `archive/tools-era/` and **must not be applied to the current product.** A future session reading them as live is exactly the failure this file exists to prevent.
 
-1. **The architectural invariant** — *no tool in the **guaranteed fleet** ever executes code outside the fleet-patchable component library.* (Scope matters: D1 resolved as referral-first with a gated Workshop contingency; the unqualified phrasing is now itself a stale pattern.) Everything else — fleet patching, the priced warranty, the compliance claim, the answer to "models will get better" — is downstream. It has been silently violated twice now: once in the original Phase 3/escape-hatch text, once when D1's first recording contradicted the spec header. Any change to Workshop status goes through the 5-condition gate in `arch.invariant`, not an edit.
-2. **Never claim a mitigation that the operational document contradicts.** A fix in the narrative that isn't in the spec is not a fix. This produced a claimed 14 structural mitigations of which 6 survived verification.
-3. **Never sum a maintenance signal with a coverage signal** in the E0 gate. It makes the gate un-failable.
-4. **Rollback is spec-rollback with data preservation, never data-rollback.** Stateful tools are forward-fix only.
-5. **Don't lead the pitch with "AI writes insecure code," and don't lead with fleet patching either.** Both are tools-era residue. "AI writes insecure code" has an expiry date; *"when a flaw is found we fix every customer in one push"* describes how every SaaS product already works and differentiates against nothing. **Lead with labour** (`pitch.sell_labour`), and with the one block of work we take over (`pitch.one_block_first`). Central patching is an engineering property we should have; it is not a claim we should make.
-6. **Type mitigations honestly** — A (structural) / B (sequenced) / C (disclosed). Mislabeling a B as an A is the credibility risk, not the open problem.
-
----
+1. **MASTER-PLAN v6.0 is canonical.** It was written by the founder and is confirmed. Where any other document disagrees with it, v6.0 wins and the other document is stale. Do not "improve" v6.0's positioning without being asked.
+2. **One block per vertical, never a suite.** v6.0 enters each vertical through one named block that controls getting paid or staying compliant. Do not reintroduce breadth into the pitch.
+3. **Trust is staged and the last rung is bounded.** Shadow → suggestions → limited autopilot, for that block only. Anything touching a client or money keeps permanent human approval. Every decision inspectable.
+4. **Never soften the data commitment.** Customer data is never used to train models or improve another customer's agent; only human-reviewed anonymised structural patterns strengthen the shared package. This is a plan-level promise, not an implementation detail.
+5. **Lead with labour.** Not with architecture, not with integration, not with central patching. A product that adds software without removing labour loses.
+6. **Unvalidated numbers are labelled.** The 20% pricing rule and the hours figure it multiplies are hypotheses. So are the five competitors v6.0 names that we have not checked. Label them, or do not use them.
 
 ## 4b. Write for a reader with zero context
 
@@ -117,12 +109,13 @@ The linter suppresses a hit when the line contains an exemption marker (`SUPERSE
 
 ---
 
-## 7. Decision status (updated 2026-08-03)
+## 7. Decision status
 
-All four founder decisions (D1–D4) are **resolved** — see OPEN-DECISIONS.md status header and DECISION-LOG §F. Standing constraints that outrank edits:
+**MASTER-PLAN v6.0 (2026-08-06) is canonical and confirmed by the founder.** D1–D5 belong to superseded products and are closed; see `archive/tools-era/` for their reasoning. The live calls are in [OPEN-DECISIONS.md](OPEN-DECISIONS.md).
 
-- `arch.invariant` — D1 is referral-first; the Workshop is a **gated contingency** with a 5-condition opening gate. Do not add Workshop language to customer-facing copy or roadmaps without that gate passing.
-- `econ.cogs_decomposition` — ONE canonical COGS build; the $9 and $19-flat derivations are superseded. Render, never re-derive locally.
-- `metric.support_cost` — support is **$7.20 → $0.45/tool-month** (touches 0.80 → 0.05). The touches-as-dollars transcription error is a named stale pattern.
-- `gate.dates_relative` — all gates are T+N from funding close; calendar dates from Aug-2026 drafts are void.
-- Three questions remain evidence-gated (Phase 0): Workshop demand sizing, repair/change adjudication cost at the $12 tier, and the change-frequency basis for the "20" allowance.
+Standing items that outrank an edit:
+- `econ.v6_pricing` — ~20% of average annual hours saved, as a package price. **Unvalidated. Label it.**
+- `market.verticals_v6` — clinics/dental, childcare, insurance brokerage, mortgage brokerage, restoration. Canada first. Real estate is out; franchises are an entry point, not a vertical.
+- `arch.interface_web_app` — the primary interface is a simple web app. The messaging-first framing of v4.1–v5.0 is retired.
+- `policy.no_cross_customer_training` — plan-level commitment.
+- `fact.competitors_v6_UNVERIFIED` — five of the eight competitors named in v6.0 have not been checked.

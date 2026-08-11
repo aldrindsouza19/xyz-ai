@@ -2,6 +2,8 @@
 
 **2026-08-06 · [meetwithfocal.com](https://meetwithfocal.com/) · Desk research from public materials**
 **Why this file exists:** Focal is the closest competitor found to date, it sits in the vertical we were about to enter first, in our own country — and **Ivan Chen, our candidate first customer, sent it to us himself.**
+> 📄 **Competitor teardown, still accurate.** Note v6.0 also names Pace, Strala, Anterior, Tali and TaxGPT — **none of those five has been verified by us** (`fact.competitors_v6_UNVERIFIED`).
+
 
 > **The finding that matters most is not a feature. It is that the compliance bar in this vertical is the entry ticket, Focal has already cleared it, and we have not costed it.**
 

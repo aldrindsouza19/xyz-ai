@@ -1,6 +1,10 @@
 # Context Architecture — what an agent must know to act correctly, and where we get it
 
 **2026-08-06 · Working document · Founder input (vertical segmentation) + technical derivation**
+> ⚠️ **Written against MASTER-PLAN v4.1–v5.0. Not yet reconciled with v6.0.**
+> Still valid: the counterparty criterion, the L0–L6 context ladder, the two-store rule, the HubSpot Context teardown, the Sapiom build-vs-buy split. **Stale:** the five-vertical table (v6.0's list is clinics/dental, childcare, insurance brokerage, mortgage brokerage, restoration — Canada first).
+> **v6.0 wins on every disagreement.** Read [MASTER-PLAN.md](MASTER-PLAN.md) first; treat anything here that contradicts it as stale.
+
 
 Two questions drove this: what is HubSpot actually capturing on its Context page now that Code Ninjas has partnered with them, and what would we have to capture to make autonomous action *accurate* rather than merely fluent. The answer to the second one reframes vertical selection, so that section comes first.
 

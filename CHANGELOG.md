@@ -2,6 +2,43 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [3.0] — 2026-08-06 · MASTER-PLAN v6.0 — founder redraft, canonical
+
+The founder rewrote the plan and confirmed it. **v6.0 supersedes v5.0 entirely and wins every disagreement with any other document.** 1,620 words.
+
+### What v6.0 changes
+| | v5.0 | **v6.0** |
+|---|---|---|
+| Verticals | insurance, restoration, daycare, real estate, franchises | **clinics/dental, childcare, insurance brokerage, mortgage brokerage, restoration — Canada first** |
+| Franchises | vertical #1 | **a practical entry point, not a vertical** |
+| Real estate | in | **out** |
+| Pricing | "we will not publish a price we haven't charged" | **~20% of average annual hours saved, as a package price** |
+| Interface | one messaging thread | **a simple web app** |
+| Proof | backtest against history, then shadow | **shadow → suggestions → limited autopilot** |
+| DojoOS | cited as evidence | **not cited** |
+| Structure | 9 sections, 4,442 words | **7 sections, 1,620 words** |
+
+### Registry
+- **Added** `market.verticals_v6`, `econ.v6_pricing`, `arch.interface_web_app`, `policy.no_cross_customer_training`, `arch.three_non_negotiables`, `fact.competitors_v6_UNVERIFIED`.
+- **Superseded** `econ.v4_pricing_position`. **Flagged** `arch.backtest_first` as no longer a plan commitment (which also retires the exposure in `risk.backtest_data_availability`).
+- Stale patterns added for the retired messaging-first phrasing and the old vertical list.
+
+### The anti-hallucination work (the founder's third ask)
+The real risk was not the prose, it was **`CLAUDE.md`, which every future session in this directory loads automatically** — and whose rules 1–4, 6 and §7 all governed the dead $29-per-tool product (the fleet invariant, the Workshop tier, the E0 coverage gate, ToolSpec rollback). A future session would have read those as live.
+
+- **`CLAUDE.md` §3, §4 and §7 rewritten for v6.0.** The tools-era rules are explicitly retired with a note saying so.
+- **Conformance headers on every document**, stating which plan version it was written against and, for the ⚠️ ones, exactly what survived and what is stale. Vocabulary: ✅ conforms · ⚠️ older version · 📄 record · 🗄️ historical · `archive/` dead. **A document with no header is unverified.**
+- **`policies/repair-change-boundary.md` archived** — it defined the repair/change boundary for the $29 warranty.
+- **README rewritten** around a single instruction: *MASTER-PLAN v6.0 wins every disagreement*, with the header vocabulary and a v5→v6 diff table.
+- **INVESTOR-MEMO rewritten from v6.0** rather than patched.
+- **OPEN-DECISIONS re-based**: D11 and D13 superseded, D8 downgraded, D7 now optional, two new items added.
+
+### Dropped by the redraft — flagged, not restored
+The founder removed these deliberately, and they are **not** being argued back in: the backtest-against-history mechanism, DojoOS as evidence, Code Ninjas unit counts and the FDD citation, real estate, franchises-as-vertical, the messaging-first interface, and the "why us" / founder-market-fit section, which has no equivalent in v6.0.
+
+### Owed
+Five of the eight competitors v6.0 names — **Pace, Strala, Anterior, Tali, TaxGPT** — have never been checked by us. Lassie, Probook and Focal are verified. The 20% pricing rule and the average-hours figure beneath it are both unvalidated.
+
 ## [2.0] — 2026-08-06 · MASTER-PLAN v5.0: restructured
 
 Founder, reading it end to end: *"content is all over the place, there is no steady flow from section to section, new concepts or verticals are introduced per session."* Correct — the document had accreted a patch per session for two days and nobody had rebuilt the argument.

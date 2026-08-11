@@ -65,6 +65,50 @@ meta_documents:
 
 facts:
 
+  # ---------- v6.0 FOUNDER REDRAFT (2026-08-06) ----------
+  - id: arch.interface_web_app
+    value: >
+      CURRENT (v6.0). PRIMARY INTERFACE IS A SIMPLE WEB APP. "Where useful, the system also works
+      inside tools the business already uses." This REVERSES the messaging-first framing of v4.1-v5.0
+      ("one interface instead of a stack of logins", "staff send a message the way they already
+      message each other", text/voice/photo). Consumer-grade experience is one of the three
+      non-negotiables: if it feels like enterprise software, adoption fails.
+    stale: ['staff send a message the way they already message each other',
+            'one interface instead of a stack of logins', 'text, voice note, or photo']
+
+  - id: policy.no_cross_customer_training
+    value: >
+      CURRENT (v6.0), stated in the plan itself: the agent starts with static context from shared
+      external procedures and the firm's live systems; firm-specific corrections are retained over
+      time and STAY INSIDE THAT CUSTOMER'S BOUNDARY. Customer data is NEVER used to train models or
+      to improve another customer's agent. Only human-reviewed, ANONYMISED STRUCTURAL patterns
+      strengthen the shared package. This is now a plan-level commitment, not an implementation
+      detail, and it must appear in any customer-facing document.
+    stale: []
+
+  - id: arch.three_non_negotiables
+    value: >
+      CURRENT (v6.0). Reliability is manageable, not solved. Three requirements are non-negotiable:
+      (1) SPECIALIZATION - a general agent will not be reliable; build around the vertical's concrete
+      process. (2) CONSUMER-GRADE EXPERIENCE - if it feels like enterprise software, adoption fails.
+      (3) EXPLICIT, INSPECTABLE PROCESS - clear steps, visible state, recorded decisions, approval
+      gates. When those hold, encoding the process need not be repeated in full per customer, which
+      is the condition for a product rather than a series of projects.
+    stale: []
+
+  - id: fact.competitors_v6_UNVERIFIED
+    value: >
+      ⚠️ ASSERTED IN v6.0 AND NOT YET VERIFIED BY US. The plan names Pace (insurance operations for
+      large carriers/enterprise brokers), Strala (AI-native claims for carriers, captives, MGAs),
+      Anterior (prior authorization for health plans), Tali (Canadian clinical documentation and
+      EMR-adjacent workflow) and TaxGPT (specialized tax/professional agents in Canada). Lassie,
+      Probook and Focal ARE verified (see competitors/focal.md and FEEDBACK-LOG F5). The five new
+      names came from the founder's redraft and no teardown, funding check or positioning check has
+      been done. Do not repeat their descriptions to an outside reader until checked - this is the
+      same class of error as the franchise unit-count mistake, which a reader disproved in one search.
+    stale: []
+    note: Owed - a verification pass on all five, and a teardown of whichever sits closest to the chosen first block.
+
   # ---------- FIELD EVIDENCE (interviews/) ----------
   - id: risk.backtest_data_availability
     value: >
@@ -275,6 +319,12 @@ facts:
 
   - id: arch.backtest_first
     value: >
+      ⚠️ NOT IN MASTER-PLAN v6.0. The founder's redraft dropped backtest-against-history as a stated
+      mechanism; v6.0 proves trust through shadow -> suggestions -> limited autopilot only. Retained
+      below as an available TECHNIQUE for agent-architecture, and it remains useful where historical
+      files exist - but it is NO LONGER A COMMITMENT IN THE PLAN and must not be presented as one.
+      Note this also removes the exposure recorded in risk.backtest_data_availability.
+      ORIGINAL TEXT FOLLOWS.
       In the structured verticals the customer already has history with KNOWN ADJUDICATED OUTCOMES
       (the last 200 supplements and whether each was approved; the last 500 submissions and whether
       each bound; 12 months of funding submissions and which were held). Run the agent against that
@@ -286,6 +336,21 @@ facts:
     depends_on: [market.vertical_criterion, metric.first_pass_acceptance]
 
   # ---------- CONTEXT ARCHITECTURE (2026-08-06, founder segmentation + technical derivation) ----------
+  - id: market.verticals_v6
+    value: >
+      CURRENT (v6.0, founder). Initial verticals, CANADA FIRST: clinics and dental practices
+      (billing, claims, related admin submissions) - childcare centres (CWELCC monthly funding
+      submissions) - insurance brokerages (carrier application completion and document chase) -
+      mortgage brokerages (lender application completion and follow-up) - restoration companies
+      (insurance claim preparation and submission). Each vertical is entered through ONE named
+      block, not a suite. CHANGED FROM v5.0: real estate is OUT; franchises are OUT as a vertical
+      and are now described as a practical ENTRY POINT (rules written, peer network accessible);
+      clinics/dental and mortgage brokerage are IN. Sequencing is empirical - start where we can
+      get closest to the real work fastest.
+    stale: ['five that score', 'five trades', 'five kinds of business',
+            'insurance brokers · restoration contractors · daycares', 'Franchises first, because we are one']
+    depends_on: [market.vertical_criterion]
+
   - id: market.vertical_criterion
     value: >
       "Structured vertical" has a precise, testable meaning and is NOT "feels organized":
@@ -527,8 +592,25 @@ facts:
   # The current position is `econ.v4_pricing_position` below. Re-derivation is D11.
   # =====================================================================================
 
+  - id: econ.v6_pricing
+    value: >
+      CURRENT (v6.0, founder). Ready-made package per vertical for the defined critical block,
+      priced at about 20% OF THE AVERAGE ANNUAL HOURS SAVED for that block in that vertical, at a
+      realistic labour rate for the role that does the work today. It is a PACKAGE price, not a
+      custom ROI deal per business; pilots establish the average and that sets the package price.
+      No per-seat, no per-credit, no per-action. Included: assistant for the block, core
+      automations, the working picture of cases, unlimited staff access, small gap-filling tools.
+      Cost discipline: allowed actions defined in advance, agent stays inside the list - predictable
+      cost per case is what makes a fixed package price viable, and it is also a trust boundary.
+      Data and firm-specific learning stay exportable.
+      ⚠️ THE 20% IS NOT YET VALIDATED. Neither is the average-hours figure it multiplies. Both are
+      on the "what we must prove" list and neither may be presented as established.
+    stale: []
+    note: Supersedes econ.v4_pricing_position ("we will not publish numbers we haven't charged"). v6.0 takes the opposite position deliberately - publish a rule, validate it in pilots.
+
   - id: econ.v4_pricing_position
     value: >
+      SUPERSEDED by econ.v6_pricing (2026-08-06).
       CURRENT (V4.1). A suite per vertical, priced against HOURS FREED - never credits,
       never per-seat, unlimited staff. Price points are set in the first pilot with real
       invoices: "we will not publish numbers we haven't charged." The hypothesis to falsify
