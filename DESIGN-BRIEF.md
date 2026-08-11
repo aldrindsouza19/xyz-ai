@@ -1,7 +1,7 @@
 # CPO + CTO Design Brief — product and technical principles
 
-**Version 1.2 · 2026-08-06 · Founder-written, extended · Canonical**
-*v1.1 added §CTO/Agentic layer and resolved six items from [design-gaps.md](design-gaps.md). v1.2 adds the case-archetype layer. Original text unchanged; additions are marked.*
+**Version 1.3 · 2026-08-06 · Founder-written, extended · Canonical**
+*v1.1 added §CTO/Agentic layer and resolved six items from [design-gaps.md](design-gaps.md). v1.2 adds the case-archetype layer. v1.3 adds adoption mechanisms and a provisional exception rule, from external review. Original text unchanged; additions are marked.*
 > ✅ **Conforms to MASTER-PLAN v6.0.** This is the execution layer beneath the plan: v6.0 says *what* and *for whom*; this says *how we build it and what we refuse to do*. Where it disagrees with v6.0, v6.0 wins.
 >
 > **Verification status (2026-08-06):** every mechanism cited below was checked against the source company's own materials — see [competitors/landscape.md](competitors/landscape.md). All four attributions are correct. Two notes carried into the text: Pace's AOPs are **validated at scale but not a differentiator**, and Delight's graduated autonomy means **our trust ladder is already a shipped commercial product**. Both remain the right design; neither is a moat.
@@ -136,7 +136,13 @@ Two different questions, and only the first is answered.
 
 **Discovery — solved by shadow.** Shadow mode is exactly where the exception set is learned: what the agent gets wrong, what the humans do differently, which cases are genuinely irregular. Every failure in shadow is free. This is the mechanism, and it works.
 
-**Ownership — still open.** After shadow, a residual share of cases will always need a human; that is what "exception" means. **Whose human?** Customer's staff keeps our margin clean but weakens "we own the outcome." Ours honours the promise but adds a labour line the package price must cover, and it compounds with every customer unless the exception rate keeps falling. Decide before the pilot; measure exception minutes per case from day one either way, because that number is the difference between a software margin and a services margin.
+**Ownership — provisional rule for the pilot (added v1.3).** After shadow, a residual share of cases will always need a human; that is what "exception" means. Whose human is a real fork: the customer's staff keeps our margin clean but weakens "we own the outcome"; ours honours the promise but adds a labour line the package price must cover, compounding with every customer unless the exception rate keeps falling.
+
+**We do not need the final philosophy to start. We need a rule.** For the pilot:
+
+> **The customer's staff own exceptions. We measure exception minutes per case and build the exception taxonomy from what they handle. Ownership is revisited only once we have real rates from real cases.**
+
+This is deliberately the conservative side of the fork — it keeps the pilot honest about what the software actually removes, and it produces the two numbers (rate and minutes) that the ownership decision needs. **Without a provisional rule the margin arithmetic is fiction**, because "20% of hours saved" cannot be reasoned about while the labour line is undefined. Note the consequence and say it plainly to the pilot customer: during the pilot we own the *completion*, they still own the *exceptions*.
 
 ### Reliability surfaces (required in v1)
 
@@ -179,6 +185,24 @@ The brief's Tier 1 list covers context, policy, durability, eval, connectors and
 - Log **model + tool + exception-handling time** cost
 - Alert on cost outliers (hard cases must not silently destroy package margin)
 
+### Adoption: staff resistance is a failure mode, not a UX footnote (added v1.3)
+
+Non-negotiable #9 — *if staff need training, the design failed* — is necessary and **not sufficient**. It assumes that a simple enough product gets used. Lassie's finding is different and more uncomfortable: staff often **prefer** the manual workflow because it feels *"simpler and more controllable."* The messy process is theirs; the new one arrives from the owner.
+
+Three things follow, and none of them is interface polish:
+
+- **The person whose work is being automated is not the buyer.** The owner signs. The admin lives with it, and can slow-walk, ignore suggestions, or route around the case view without ever saying no.
+- **Shadow mode can read as surveillance.** An agent silently recording what you would have done, so the owner can see the difference, is a performance review if framed carelessly.
+- **Loss of judgment is a real objection, not a false one.** In these blocks the experienced person's judgment is genuinely load-bearing, and they know it.
+
+**Three pilot rules, minimum:**
+
+1. **Owner-champion requirement.** We do not start a pilot without a named sponsor — owner or lead — who will review shadow output themselves and set the norm that the team works from the case view. **No champion, no pilot.** Without one, resistance wins by default and we will read the result as a product failure.
+2. **Staff-visible value during shadow.** Shadow must pay the staff, not only the owner's future business case. Frame and build it as *fewer repeat chases, fewer missing documents found late, less rework, a clear view of what is still outstanding.* Never as *"the assistant is learning how you work."* Same mechanism, opposite reception.
+3. **A kill switch they trust and can reach.** Force-shadow or pause, for their block, obvious and immediate, usable **without asking us**. If staff believe they can stop it when it is wrong, resistance drops sharply. If they suspect it will keep going anyway, they will fight it — and they will win, because they control the inputs.
+
+Add to the weekly risk list: **staff route around the case view** — early signal is cases progressing in the system with no corresponding agent proposal viewed.
+
 ### Case archetypes — the non-personal context layer (added v1.2)
 
 **Yes, and it does more than help context.** But call it a **case archetype**, not a client persona — the name decides what people put in it. "Persona" invites a person; "archetype" invites a *shape of case*.
@@ -208,6 +232,15 @@ That is the same line v6.0 already draws. **An archetype is precisely what "huma
 - **Only attributes the counterparty's own rules already use.** In insurance, mortgage and health, an archetype that encodes protected characteristics — or proxies for them, such as postal code — is a legal problem before it is an ethical one, and mortgage carries explicit fair-lending exposure. Age is a legitimate underwriting factor because the insurer's published rules use it; a neighbourhood is not. **Archetypes describe the paperwork, not the person.**
 - **Guidance only, never a decision.** The customer stated this boundary himself: *"we would need a client-persona model where the broker has some kind of guidance — but the action taken here must be solely done by the broker."* The archetype tells the agent what to collect and what to expect. It never tells the professional what to advise, and it never sets a price or a recommendation.
 - **Archetypes drift.** They are derived from history, so a rule change invalidates them. They are version-pinned like the AOP and re-reviewed on any upstream rule change.
+
+### The two-store rule (carried forward from the v5-era context work)
+
+Retrieval context and authoritative context are **different systems**, and conflating them is the main way a fluent agent produces a wrong submission.
+
+- **Semantic store** — the AOP, procedure text, guidance, exception notes. Retrieval-based. Approximate is useful; noise is tolerable.
+- **Authoritative store** — identifiers, amounts, dates, statuses, entitlements, live case state. Typed, versioned, **queried at the moment of action**.
+
+**No identifier, amount, date or status ever reaches the model as retrieved prose.** It is fetched as a typed value and either used in a deterministic step or presented as a field the model may read but not restate. This is the rule that stops a model reciting last month's total from a summary it read three steps ago.
 
 ### Memory policy
 
@@ -314,6 +347,8 @@ Suggest mode only on paths that pass gates. Onboarding path measured in days. Pa
 | Margin leak | Exception labour not tracked in cost per case |
 | Prompt-only AOP | No eval linkage to external outcomes |
 | Security theater | Portal credentials in agent context |
+| **Staff route around the product** | **Cases progress in the system with no agent proposal viewed** |
+| **No owner-champion** | **Shadow output reviewed only by us, never by the customer** |
 
 ---
 

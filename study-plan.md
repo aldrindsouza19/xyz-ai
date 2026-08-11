@@ -110,6 +110,14 @@
 
 ---
 
+## Mandatory before code vs just-in-time
+
+**This is an inventory, not a curriculum, and 47 items is not a two-week path.** Treating all of it as pre-build reading is how a syllabus becomes a substitute for freezing a block.
+
+**Mandatory before writing code — six items:** Module 1 in full (1–5), plus item 36 (exception ownership). That is it. Everything else is **just-in-time against the chosen block**: you learn document intelligence when you see the block's documents, communication design when you know who gets chased, withdrawal procedure when you know the counterparty.
+
+The rest of this list exists so that when you hit one of these problems you recognise it and know it was expected, rather than discovering it as a surprise at customer six.
+
 ## Suggested order
 
 **If you want to be able to make the two blocking decisions:** Module 1, then items 36 and 43 (exception ownership), then 27 (submission permission). That is roughly six items and it unblocks the whole 30-day sequence.

@@ -1,6 +1,6 @@
 # Customer Interviews — the instrument
 
-**2026-08-06 · For the founder, to use this week · Insurance broker · Daycare · Real estate**
+**2026-08-06 · For the founder · Targets under MASTER-PLAN v6.0: clinic/dental · childcare · insurance brokerage · mortgage brokerage · restoration**
 > ⚠️ **Written against MASTER-PLAN v4.1–v5.0. Not yet reconciled with v6.0.**
 > Still valid: the Lassie/Probook teardown, the three-move question sequence, the 90-minute running order, the adjudication section, the two-week ask. **Stale:** the target list in the subtitle — real estate is out; clinics/dental and mortgage brokerage are in.
 > **v6.0 wins on every disagreement.** Read [MASTER-PLAN.md](MASTER-PLAN.md) first; treat anything here that contradicts it as stale.
@@ -40,7 +40,7 @@ Lassie's founders did not run a survey. They asked their first customer to let t
 
 Then they flew to roughly a hundred practices in person — Kansas City, Dallas, a suburb in Kentucky — to run implementations themselves and learn what activation actually looked like. Probook's founder had six summers pressure-washing with his dad and time inside a $40M HVAC business; Sequoia's reason for backing him was explicitly *"most founders building for the trades have never worked in them. George has."*
 
-**You have this for the dojo and nowhere else.** For insurance, daycare and real estate you are currently an outsider, and an hour of conversation is not a substitute for doing the work. Which is why the most important thing in this document is the ask in §5.
+**You have this for the dojo and nowhere else.** For every one of the five verticals you are currently an outsider, and an hour of conversation is not a substitute for doing the work. Which is why the most important thing in this document is the ask in §5.
 
 ### They charged the first customer
 

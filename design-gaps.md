@@ -85,6 +85,10 @@ Same gap as the plan. A 90-day sequence with no statement of who executes it. Ti
 
 ---
 
+## Scope note (added after external review)
+
+**Every research item below is scoped to the chosen block, not to all five verticals.** Submission rights, exception taxonomy, rule-change sources, withdrawal procedures and compliance architecture are per-counterparty questions. Running them as a general multi-vertical programme contradicts the master plan's own commercial posture — consumer-grade, days not weeks, no forward-deployed army — and it is how a two-person team spends a quarter on analysis. One block, one counterparty, one set of answers.
+
 ## What I would research first, and why
 
 | # | Research | Why it is first | Effort |
@@ -110,6 +114,7 @@ The mechanisms and guardrails added since this analysis was written each carry t
 | 12 | **Escalation timing** | What SLA a small firm can actually meet — theirs or ours, depending on item 2 | Design + practitioner |
 | 13 | **Case archetypes: minimum cohort** | What N and M make an archetype non-identifying in a firm of eight. This is a privacy question with a real answer | Research |
 | 14 | **Case archetypes: permitted attributes** | Which attributes the counterparty's own published rules already use — the fair-lending and human-rights line, per vertical. **Mortgage carries explicit exposure** | Research, legal-adjacent |
+| 15a | **Runtime: build or buy** | Sapiom-class managed runtimes sell typed step graphs, retries, schedules, per-attempt traces and mandate enforcement — a large share of Tier 1. Three acceptance criteria before adopting: an agent must be liftable (ordinary code in our repo, runnable against stubs, demonstrated exit), metered-capability cost must be modelled against the fixed package price, and **connectors for the chosen block's counterparty systems stay ours** — otherwise an upstream change puts our customers in someone else's fix queue | Research + decision |
 | 15 | **Package promotion criteria** | How many firms, how much agreement, what regression test before a private correction becomes a package change | Design |
 
 **Two things are decisions rather than research and cost nothing but a meeting:** which block (A1), and who owns the exception queue (A2's second half). **Both gate everything in Tier A.**

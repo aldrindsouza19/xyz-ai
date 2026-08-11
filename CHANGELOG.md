@@ -2,6 +2,24 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [3.1] — 2026-08-06 · Repo cleaned; review absorbed; the block-decision sheet
+
+### Cleanup
+- **All generated `.docx` and `.pdf` removed** and gitignored. Markdown is the deliverable; rendered files on request only (CLAUDE.md §4a). The two source documents kept — the raw interview notes and the original master plan.
+- **`agent-architecture.md`, `context-architecture.md` and the v5 review archived** to `archive/v5-era/`. They were written against v5.0 and are superseded by DESIGN-BRIEF v1.3. **Two things were ported out before archiving**, because they are still true and lived nowhere else: the **two-store rule** (semantic vs authoritative context — no identifier, amount, date or status ever reaches the model as retrieved prose) into the brief, and the **runtime build-vs-buy question** with its three acceptance criteria into the research agenda.
+- `customer-interviews.md` re-targeted to v6.0's verticals. `policies/` and `reviews/` folded away. Registry document lists, conformance checker and both role tables updated. Root is now 14 markdown files and four directories.
+
+### Review absorbed (external review of the three-document set)
+The review's central point is accepted: **the intellectual work is ahead of the commercial commitment**, and further mechanism refinement is polish on a plan for an unchosen product.
+
+- **`gate.exception_ownership_pilot`** — a provisional rule instead of a philosophy: for the pilot, **the customer's staff own exceptions**, we measure minutes per case and build the taxonomy from what they handle. The conservative side of the fork, deliberately. Without it the margin arithmetic is fiction. Consequence stated plainly: during the pilot **we own the completion, they still own the exceptions** — softer than v6.0's "we own the outcome," and not to be oversold.
+- **`principle.adoption_mechanisms`** — C2 was correctly identified in the gaps file and then left thin in the brief. *"If staff need training, the design failed"* is necessary and not sufficient. Three pilot rules added: **owner-champion requirement (no champion, no pilot)**, staff-visible value during shadow (*fewer repeat chases, less rework* — never *"the assistant is learning how you work"*), and a kill switch they can reach without asking us. New weekly risk row: **staff route around the case view.**
+- **Research scoped to the chosen block**, not all five verticals — a general programme contradicts the plan's own posture.
+- **Study plan reframed**: only Module 1 plus exception ownership are mandatory before code. The rest is just-in-time. 47 items is an inventory, not a curriculum, and treating it as one is how a syllabus becomes a substitute for freezing a block.
+
+### Added
+- **BLOCK-DECISION.md** — the one page the review called highest-leverage. Six unfilled lines, all decisions and no research, plus a published kill-list. `process.block_decision_gates_build` records that **nothing in the build starts before it is signed.**
+
 ## [3.0] — 2026-08-06 · MASTER-PLAN v6.0 — founder redraft, canonical
 
 The founder rewrote the plan and confirmed it. **v6.0 supersedes v5.0 entirely and wins every disagreement with any other document.** 1,620 words.

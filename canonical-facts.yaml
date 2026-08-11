@@ -44,26 +44,72 @@ exemption_markers:
 documents:
   - MASTER-PLAN.md
   - INVESTOR-MEMO.md
-  - archive/tools-era/product-technical-spec.md
-  - agent-architecture.md
-  - context-architecture.md
+  - DESIGN-BRIEF.md
 
 # Meta documents — their job is to DISCUSS corrections, so they quote stale
 # values legitimately. Skipped by default; scan with --all.
 meta_documents:
   - FEEDBACK-LOG.md
   - dojo-os.md
-  - archive/tools-era/investor-panel-verdict.md
-  - archive/tools-era/EXECUTIVE-REVIEW.md
-  - archive/tools-era/MARKET-SIGNALS.md
+  - design-gaps.md
+  - study-plan.md
+  - customer-interviews.md
   - OPEN-DECISIONS.md
   - DECISION-LOG.md
-  - archive/tools-era/consistency-audit.md
   - CHANGELOG.md
-  - archive/THE-CASE.md
-  - archive/master-plan-v3.md
 
 facts:
+
+  - id: gate.exception_ownership_pilot
+    value: >
+      PROVISIONAL RULE (DESIGN-BRIEF v1.3, from external review). For the pilot: THE CUSTOMER'S STAFF
+      OWN EXCEPTIONS. We measure exception MINUTES PER CASE and build the exception taxonomy from what
+      they handle. Ownership is revisited only once we have real rates from real cases. Deliberately
+      the conservative side of the fork - it keeps the pilot honest about what the software actually
+      removes, and it produces the two numbers (rate, minutes) the permanent decision needs. WITHOUT A
+      PROVISIONAL RULE THE MARGIN ARITHMETIC IS FICTION, because "20% of hours saved" cannot be
+      reasoned about while the labour line is undefined. Consequence to state plainly to the pilot
+      customer: during the pilot WE OWN THE COMPLETION, THEY STILL OWN THE EXCEPTIONS - which is a
+      softer claim than v6.0's "we own the outcome" and must not be oversold.
+    stale: []
+    depends_on: [econ.v6_pricing]
+
+  - id: principle.adoption_mechanisms
+    value: >
+      DESIGN-BRIEF v1.3. "If staff need training, the design failed" is NECESSARY AND NOT SUFFICIENT.
+      Lassie found staff often PREFER the manual workflow because it feels "simpler and more
+      controllable" - so adoption is a GTM and change-management risk, not a UX footnote. Three facts:
+      the person whose work is automated IS NOT THE BUYER and can slow-walk without ever refusing;
+      SHADOW MODE CAN READ AS SURVEILLANCE if framed carelessly; and loss of judgment is a real
+      objection, not a false one. THREE PILOT RULES, MINIMUM: (1) OWNER-CHAMPION REQUIREMENT - a named
+      sponsor who reviews shadow output themselves and sets the norm; NO CHAMPION, NO PILOT, because
+      otherwise resistance wins by default and we misread it as product failure. (2) STAFF-VISIBLE
+      VALUE DURING SHADOW - framed and built as fewer repeat chases, fewer documents missed late, less
+      rework, clear view of what is outstanding; NEVER as "the assistant is learning how you work" -
+      same mechanism, opposite reception. (3) A KILL SWITCH THEY TRUST AND CAN REACH WITHOUT ASKING US.
+      New weekly risk row: STAFF ROUTE AROUND THE CASE VIEW - early signal is cases progressing in the
+      system with no corresponding agent proposal viewed.
+    stale: []
+    depends_on: [principle.non_negotiables]
+
+  - id: process.block_decision_gates_build
+    value: >
+      BLOCK-DECISION.md is an UNFILLED one-page sheet and NOTHING IN THE BUILD STARTS BEFORE IT IS
+      SIGNED. Six lines, all decisions and no research: (1) the block - vertical + critical path + one
+      sentence including the definition of done; (2) the success metric - verifiable external outcome
+      plus hours removed; (3) exception ownership for the pilot (default gate.exception_ownership_pilot);
+      (4) adoption rules - named owner-champion, staff-visible shadow value, reachable kill switch;
+      (5) submission permission for THIS block - sanctioned path, terms, party of record, and the
+      fallback wording if the answer is no; (6) residency and audit-evidence trail. Plus a published
+      KILL-LIST, because the second block will be requested before the first has metrics and the
+      written list is the only thing that survives that conversation.
+      THE HONEST FRAMING: the thinking is ahead of the commitment, and every further refinement of
+      mechanism is polish on a plan for a product nobody has chosen yet. RESEARCH IS SCOPED TO THE
+      CHOSEN BLOCK, NOT ALL FIVE VERTICALS - a general multi-vertical programme contradicts the plan's
+      own posture (consumer-grade, days not weeks, no forward-deployed army). And of the 47 study
+      items, only Module 1 plus exception ownership are mandatory before code; the rest is
+      just-in-time against the chosen block.
+    stale: []
 
   # ---------- DESIGN PRINCIPLES (DESIGN-BRIEF.md v1.0, 2026-08-06) ----------
   - id: arch.case_archetypes

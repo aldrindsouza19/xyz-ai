@@ -29,6 +29,7 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 
 | # | Document | Time | Read it for |
 |---|---|---|---|
+| **0** | **[BLOCK-DECISION.md](BLOCK-DECISION.md)** | ~5 min | 🔴 **UNFILLED, and it blocks everything.** Six decisions, one meeting. Until it is signed, the build plan is speculative |
 | **1** | **[MASTER-PLAN.md](MASTER-PLAN.md)** | ~10 min | ✅ **The plan.** Thesis, problem, what we do, why it works, who we serve, competition, money, what we must prove |
 | **2** | [INVESTOR-MEMO.md](INVESTOR-MEMO.md) | ~5 min | ✅ The 2-page derivative. Note the `[ask]` placeholder — that is D6 |
 | **3** | [interviews/](interviews/) | ~15 min | 📄 The only real outside evidence we have. One conversation, no numbers yet |
@@ -37,7 +38,6 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 | **6** | [study-plan.md](study-plan.md) | ~5 min | ✅ **47 concepts from the brief, in learning order**, nine modules. The syllabus before building |
 | **7** | [design-gaps.md](design-gaps.md) | ~10 min | ✅ **What the brief does not cover yet** — 16 gaps in three tiers, and the research agenda |
 | **8** | [competitors/landscape.md](competitors/landscape.md) | ~10 min | ✅ All eight competitors verified, with what verification changed |
-| **9** | [context-architecture.md](context-architecture.md) · [agent-architecture.md](agent-architecture.md) | ~50 min | ⚠️ How it gets built. Written against v5.0 — headers say what survived |
 | **10** | [CHANGELOG.md](CHANGELOG.md) | — | What changed and why. **Entry 3.0 is the v6.0 redraft** |
 
 **If you have ten minutes:** MASTER-PLAN only. It is now short enough to read in one sitting.
@@ -76,15 +76,12 @@ design-gaps.md              ← ✅ what the brief does not cover; research agen
 study-plan.md               ← ✅ the 47-concept syllabus, in learning order
 INVESTOR-MEMO.md            ← ✅ the 2-page derivative
 
-context-architecture.md     ← ⚠️ v5.0-era. Criterion + context ladder survive; vertical list stale
-agent-architecture.md       ← ⚠️ v5.0-era. Layers/ladder/governance survive; verticals, interface,
-                                 backtest and the 12-week sequence are stale
-customer-interviews.md      ← ⚠️ v5.0-era. Instrument survives; target list stale
+BLOCK-DECISION.md           ← 🔴 the unfilled sheet that gates the build
+customer-interviews.md      ← 📄 the interview instrument, re-targeted to v6.0's verticals
 dojo-os.md                  ← 📄 record of the prototype
 
 interviews/                 ← 📄 field evidence. Does not go stale
 competitors/                ← 📄 teardowns (focal.md verified)
-reviews/                    ← 🗄️ internal adversarial reads. NOT outside evidence
 
 FEEDBACK-LOG.md             ← 📄 outside signal, verbatim
 OPEN-DECISIONS.md           ← the founder's calls
@@ -95,8 +92,11 @@ canonical-facts.yaml        ← source of truth for load-bearing claims
 CLAUDE.md                   ← change protocol. Read before editing anything
 tools/check_consistency.py  ← the linter
 
+archive/v5-era/             ← 🗄️ v5.0 specs + the v5 review. Superseded by DESIGN-BRIEF.
 archive/tools-era/          ← 🗄️ the $29-per-tool product. Do not cite.
 archive/                    ← 🗄️ earlier provenance. Do not cite.
+
+No .docx or .pdf is committed — markdown is the deliverable, rendered on request only.
 ```
 
 ---

@@ -44,9 +44,10 @@ python3 tools/check_consistency.py --all                # include meta docs
 |---|---|---|
 | **MASTER-PLAN.md** | ✅ The canonical plan (v6.0, founder-written) | **an error** |
 | **INVESTOR-MEMO.md** | ✅ 2-page derivative. May never contradict the plan | **an error** |
-| **agent-architecture.md** · **context-architecture.md** | ⚠️ Specs written against v5.0. Header states what survived | **an error once reconciled; flagged until then** |
+| **DESIGN-BRIEF.md** | ✅ Product and technical principles. The engineering constitution | **an error** |
+| **BLOCK-DECISION.md** | 🔴 The unfilled sheet that gates the build | n/a |
+| **design-gaps.md** · **study-plan.md** | ✅ Open questions and the syllabus | **an error** |
 | **interviews/** · **competitors/** · **FEEDBACK-LOG.md** | 📄 Evidence and teardowns | *legitimate* — they record what was true when observed |
-| **reviews/** | 🗄️ Internal adversarial reads. **Never outside evidence** (§4c) | *legitimate* |
 | **OPEN-DECISIONS.md** · **DECISION-LOG.md** · **CHANGELOG.md** | Records of decisions and changes | *legitimate* |
 | **canonical-facts.yaml** | **Source of truth** | n/a |
 | **archive/** | 🗄️ Dead products. Do not cite | n/a |
