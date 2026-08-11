@@ -66,6 +66,14 @@ python3 tools/check_consistency.py --all                # include meta docs
 5. **Lead with labour.** Not with architecture, not with integration, not with central patching. A product that adds software without removing labour loses.
 6. **Unvalidated numbers are labelled.** The 20% pricing rule and the hours figure it multiplies are hypotheses. So are the five competitors v6.0 names that we have not checked. Label them, or do not use them.
 
+## 4a. Deliverables — markdown by default
+
+**Do not generate .docx or .pdf for every change.** Markdown in the repo is the deliverable. Rendered files are produced **only when asked**, and only for the document actually being shared.
+
+`tools/make_docx.js` and the PDF step exist for when a document is going to someone outside the working session. Running them on every edit produces a folder full of stale binaries and buries the change that mattered.
+
+---
+
 ## 4b. Write for a reader with zero context
 
 Every outward-facing document (MASTER-PLAN, INVESTOR-MEMO, and anything sent to a customer or investor) is read by someone who knows nothing about this business, this industry, or these conversations. Four rules, all learned the hard way from the cold-read panel:
