@@ -2,6 +2,8 @@
 
 **Version 6.0 · August 2026 · 2 pages**
 *Derived from [MASTER-PLAN.md](MASTER-PLAN.md) v6.0. Nothing here may contradict it.*
+> ✅ **Conforms to MASTER-PLAN v6.0.** Derived from it; may never contradict it.
+
 
 Two curves are converging. Models can now run multi-step operational work when the job is well-defined, and token costs are falling fast. Together they make a new category viable: **software that performs a defined block of work, not another system of record.**
 

@@ -2,6 +2,8 @@
 
 **Version 6.0 · August 2026 · Founder redraft — confirmed and canonical**
 *This version was written by the founder and supersedes v5.0 entirely. Where any other document in this repository disagrees with it, this document wins and the other document is stale. See [README](README.md) for what is current, [CHANGELOG 3.0](CHANGELOG.md) for what changed and what was dropped.*
+> ✅ **CANONICAL — this document IS MASTER-PLAN v6.0.** Every other document in the repository is measured against it.
+
 
 ---
 

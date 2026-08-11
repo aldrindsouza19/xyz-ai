@@ -65,6 +65,57 @@ meta_documents:
 
 facts:
 
+  # ---------- DESIGN PRINCIPLES (DESIGN-BRIEF.md v1.0, 2026-08-06) ----------
+  - id: principle.non_negotiables
+    value: >
+      CANONICAL (DESIGN-BRIEF v1.0, founder). Ten non-negotiables, all checkable:
+      (1) ONE BLOCK UNTIL TRUSTED - first package is one vertical + one critical path, with a WRITTEN
+      KILL-LIST for everything else. (2) AUTHORITY BEFORE UI - allowed / must-ask / must-never defined
+      before screens exist. (3) CASE STATE IS THE PRODUCT; chat is optional. (4) ALLOW-LISTED ACTIONS
+      ONLY - no open-ended tool use on cash or compliance paths. (5) SHADOW IS DEFAULT; autopilot is
+      earned by metrics. (6) PLATFORM/PACKAGE BOUNDARY IS SACRED - vertical hacks live in the package
+      adapter layer, never in core. (7) EVAL IS A PRODUCT SURFACE, not a side script. (8) COST PER
+      CASE (model + tools + human exceptions) is a first-class metric. (9) IF STAFF NEED TRAINING,
+      THE DESIGN FAILED. (10) Steal MECHANISMS, not enterprise packaging or concierge positioning.
+      Critical misses (wrong submit, wrong client, money error) RESET the autonomy ladder for that path.
+    stale: []
+    depends_on: [arch.three_non_negotiables]
+
+  - id: principle.platform_vs_package
+    value: >
+      CANONICAL. PLATFORM = auth, tenant isolation, case model, allow-list runtime, approval engine,
+      audit log, memory boundaries, cost budgets, workflow durability, web app shell, eval runner.
+      RULE: no vertical if/else in platform. PACKAGE = the AOP, field maps, connector adapters,
+      checklists, escalation rules, golden cases. ALL vertical-specific code lives there, including
+      connector hacks for a portal or a spreadsheet convention. This boundary is what makes the second
+      vertical possible without a rewrite, and "platform pollution" (vertical if/else in core runtime)
+      is on the weekly risk list.
+    stale: []
+
+  - id: principle.moat_conditions
+    value: >
+      CANONICAL, and stated as CONDITIONAL rather than claimed. The compounding moat is: vertical AOP
+      + allow-listed runtime + outcome-linked execution traces + eval gates + package reuse. It only
+      becomes a moat IF (a) traces link proposal -> decision -> EXTERNAL VERIFIABLE RESULT, (b)
+      customer 2 starts from a stronger package than customer 1, and (c) the trust ladder is enforced
+      in software. "AOPs without eval and runtime teeth are documentation, not moat." Explicitly NOT
+      the moat: a better model, more integrations. Verification note: the AOP mechanism itself belongs
+      to Pace at $46M and 250,000+ completed workflows, and graduated autonomy ships in Delight today -
+      so the moat is the COMBINATION plus the outcome linkage, not any single mechanism.
+    stale: []
+    depends_on: [fact.competitors_v6_VERIFIED]
+
+  - id: gate.autonomy_graduation
+    value: >
+      CANONICAL (DESIGN-BRIEF). Ship policy, not vibes. SHADOW: always on for a new block or a new AOP
+      version. SUGGEST: gate defined before pilot, of the form ">=X% exact match on the last N
+      comparable cases, no critical misses". AUTOPILOT: stricter gate, only on NAMED SUB-STEPS, and
+      the customer can force shadow at any time. A critical miss - wrong submit, wrong client, money
+      error - RESETS the ladder for that path. Force-shadow kill switch per block is a required v1
+      reliability surface. X and N are not yet set and must be written into config before the pilot.
+    stale: []
+    depends_on: [principle.non_negotiables]
+
   # ---------- v6.0 FOUNDER REDRAFT (2026-08-06) ----------
   - id: arch.interface_web_app
     value: >
@@ -96,19 +147,29 @@ facts:
       is the condition for a product rather than a series of projects.
     stale: []
 
-  - id: fact.competitors_v6_UNVERIFIED
+  - id: fact.competitors_v6_VERIFIED
     value: >
-      ⚠️ ASSERTED IN v6.0 AND NOT YET VERIFIED BY US. The plan names Pace (insurance operations for
-      large carriers/enterprise brokers), Strala (AI-native claims for carriers, captives, MGAs),
-      Anterior (prior authorization for health plans), Tali (Canadian clinical documentation and
-      EMR-adjacent workflow) and TaxGPT (specialized tax/professional agents in Canada). Lassie,
-      Probook and Focal ARE verified (see competitors/focal.md and FEEDBACK-LOG F5). The five new
-      names came from the founder's redraft and no teardown, funding check or positioning check has
-      been done. Do not repeat their descriptions to an outside reader until checked - this is the
-      same class of error as the franchise unit-count mistake, which a reader disproved in one search.
+      VERIFIED 2026-08-06 (competitors/landscape.md). ALL EIGHT names in v6.0 are real and v6.0's
+      descriptions are ACCURATE - no correction to the plan is needed. Scale, which v6.0 understates:
+      Pace $46M Series B (Thrive + Sequoia), 250,000+ insurance workflows autonomously completed,
+      clients Prudential/Palomar/Convex/WTW - and Pace's core product IS the AOP mechanism, so AOPs
+      are validated but NOT a differentiator. Strala $55.3M. Anterior $64M total, 50M+ lives,
+      Sequoia/NEA. Lassie $47M. Probook $40M. Focal $5M. TaxGPT $4.6M (YC; US-founded, expanded to
+      Canada; 50,000+ users). Tali AI: Canadian, SOC 2 Type II, PHIPA+PIPEDA, data processed IN
+      CANADA, Canada Health Infoway scribe programme, integrates PS Suite/CHR/Accuro, and ships
+      "automating the filling of government and insurance forms". ALSO FOUND, not in the plan:
+      Blue J, $122M Series D, AI tax platform.
+      TWO FINDINGS FOR SEQUENCING: (1) TALI SITS IN OUR FIRST-LISTED VERTICAL (clinics/dental), in
+      Canada, compliance already cleared, adjacent to our named block - the Focal situation repeating,
+      so TWO of five verticals now have a funded compliant Canadian incumbent next to our block.
+      (2) Delight ships "graduated autonomy" - the agent earns independence through proven accuracy -
+      i.e. our autonomy ladder is already a commercial product. Right design, not a moat.
+      QUALIFY THE POSITIONING CLAIM: "not clearly defined today" survives NARROWLY. Pace/Strala/
+      Anterior are enterprise and carrier-side; Lassie/Probook are US. But Focal and Tali are
+      Canadian, SMB-side and compliant. The accurate sentence is that nobody is doing the full
+      multi-day critical path to a verifiable external outcome for Canadian SMBs - not that the
+      space is empty.
     stale: []
-    note: Owed - a verification pass on all five, and a teardown of whichever sits closest to the chosen first block.
-
   # ---------- FIELD EVIDENCE (interviews/) ----------
   - id: risk.backtest_data_availability
     value: >

@@ -26,7 +26,8 @@ Documents are *renderings* of the facts registry. If the two disagree, the regis
 9. **Update DECISION-LOG.md** if the change answers or reopens a question.
 
 ```bash
-python3 tools/check_consistency.py                      # report
+python3 tools/check_conformance.py --strict             # stale IDEAS: headers + retired ideas
+python3 tools/check_consistency.py                      # stale VALUES: report
 python3 tools/check_consistency.py --strict             # CI mode, exit 1 on hits
 python3 tools/check_consistency.py --unresolved         # what's blocked on a decision
 python3 tools/check_consistency.py --fact price.first_tool
@@ -50,7 +51,9 @@ python3 tools/check_consistency.py --all                # include meta docs
 | **canonical-facts.yaml** | **Source of truth** | n/a |
 | **archive/** | 🗄️ Dead products. Do not cite | n/a |
 
-**When a plan version changes:** re-header every document, archive what cannot be brought forward, mark superseded facts in the registry with the replacement's id, and record the drops in CHANGELOG. Do not leave a document unlabelled — an unlabelled stale document is how a future session hallucinates a dead strategy back into the plan.
+**Two checkers, and they catch different things.** `check_consistency.py` catches stale **values** (a number that changed). `check_conformance.py` catches stale **ideas** (a strategy that was retired) by verifying every document declares a plan version and that no canonical document carries a retired idea. **Run both.**
+
+**When a plan version changes:** bump `PLAN` and `RETIRED` in `tools/check_conformance.py`, re-header every document, archive what cannot be brought forward, mark superseded facts in the registry with the replacement's id, and record the drops in CHANGELOG. Do not leave a document unlabelled — an unlabelled stale document is how a future session hallucinates a dead strategy back into the plan.
 
 ## 4. Rules that outrank a request to change them
 
