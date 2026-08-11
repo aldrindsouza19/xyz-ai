@@ -1,6 +1,7 @@
 # CPO + CTO Design Brief — product and technical principles
 
-**Version 1.0 · 2026-08-06 · Founder-written · Canonical**
+**Version 1.1 · 2026-08-06 · Founder-written, extended · Canonical**
+*v1.1 adds §CTO/Agentic layer and resolves six items from [design-gaps.md](design-gaps.md) with the founder's answers. Original text unchanged; additions are marked.*
 > ✅ **Conforms to MASTER-PLAN v6.0.** This is the execution layer beneath the plan: v6.0 says *what* and *for whom*; this says *how we build it and what we refuse to do*. Where it disagrees with v6.0, v6.0 wins.
 >
 > **Verification status (2026-08-06):** every mechanism cited below was checked against the source company's own materials — see [competitors/landscape.md](competitors/landscape.md). All four attributions are correct. Two notes carried into the text: Pace's AOPs are **validated at scale but not a differentiator**, and Delight's graduated autonomy means **our trust ladder is already a shipped commercial product**. Both remain the right design; neither is a moat.
@@ -119,14 +120,57 @@ Connector hacks for a portal or spreadsheet convention are **package adapters**,
 6. Update structured case notes (context management)
 7. On override: store firm-private correction; candidate package change goes through human review only
 
+### Submission model (added v1.1)
+
+Browser automation is the *implementation*, and it works. The open question was never capability, it was **permission**, and it has three parts that must be answered per block before that block is chosen:
+
+1. **Terms.** Does the counterparty's portal permit automated access? Several explicitly do not. A breach risks **the customer's account**, not ours — their licence to operate, suspended.
+2. **Party of record.** The submission is made by the licensed professional. We never become the filer. Sessions are **attended or explicitly authorised**, never a background job under stored credentials we could use without them.
+3. **Sanctioned path.** Ask whether an API, partner programme or data-exchange standard exists before automating the screen. Where one does, use it; the screen is the fallback, not the default.
+
+Hard rule: **we do not defeat bot detection or CAPTCHAs.** If a portal actively blocks automation, that is the counterparty saying no, and the honest product there is preparation-to-submit with a human filing.
+
+### Exception queue: discovery vs ownership (added v1.1)
+
+Two different questions, and only the first is answered.
+
+**Discovery — solved by shadow.** Shadow mode is exactly where the exception set is learned: what the agent gets wrong, what the humans do differently, which cases are genuinely irregular. Every failure in shadow is free. This is the mechanism, and it works.
+
+**Ownership — still open.** After shadow, a residual share of cases will always need a human; that is what "exception" means. **Whose human?** Customer's staff keeps our margin clean but weakens "we own the outcome." Ours honours the promise but adds a labour line the package price must cover, and it compounds with every customer unless the exception rate keeps falling. Decide before the pilot; measure exception minutes per case from day one either way, because that number is the difference between a software margin and a services margin.
+
 ### Reliability surfaces (required in v1)
 
 - Full decision audit (who / what / when / policy version)
 - Shadow replay on historical cases
+- **Two-signal eval (added v1.1).** The human's approve/edit/reject is the **immediate** signal and is available the same day — that is what makes the ladder workable without waiting weeks. The counterparty's verdict is the **delayed** signal, joined to the case when it lands. Immediate measures *agreement*; delayed measures *correctness*, and the delayed signal's real job is to prove the immediate one can be trusted. Where they diverge, the human is approving something the counterparty rejects, and that path is demoted retroactively.
 - Exception queue with owner
 - Force-shadow kill switch per block
 - Connector health + reconciliation (assume events are incomplete)
 - AOP version pin per case
+
+### Agentic layer — required mechanisms (added v1.1)
+
+The brief's Tier 1 list covers context, policy, durability, eval, connectors and tenancy. Seven mechanisms were missing. The first two are the ones that break things quietly.
+
+**1. Input trust boundary.** The agent reads email, documents and portal pages — all attacker- or accident-controlled content — and then acts on a cash path. A model processes system prompt, user instruction, retrieved document and tool output as **one undifferentiated stream**, with no built-in way to tell which came from a trusted source. The established defence is structural: a **privileged channel** for our instructions and the AOP, and an **untrusted data channel** for anything that arrived from outside, which may inform a proposal but may never change the agent's goal or expand its action set. Our allow-list is already the strongest control we have here — an injected instruction cannot call a tool that is not listed — and that is worth stating as a security property rather than leaving it implicit. Add pattern detection on ingested content and treat any instruction-shaped text inside a client document as data to be surfaced, never followed.
+
+**2. Upstream rule-change detection.** The AOP encodes a counterparty's procedure. That counterparty changes forms, thresholds and required fields without telling us. Version-pinning the AOP per case tells us *which* version ran; it does not tell us the *world* moved. Required: a monitored source per block (guideline page, form version, portal notice), a diff alert, and an automatic move to shadow for that path on change. **Without this, every case fails at once and the first signal is a rejection.**
+
+**3. Machine self-verification before submission.** Approval gates are human. Add a deterministic pre-flight — required fields present, totals reconcile, dates in range, attachments match the checklist, no contradiction with case history — that runs **before** anything reaches a person. Cheap, deterministic, and it removes the class of error that erodes trust fastest: the obviously-incomplete submission.
+
+**4. Event-driven resumption.** A case sleeps for six days waiting on a document, then an email arrives. Durable execution keeps the case alive; what is also needed is a wake-up path that re-establishes just enough context to act, plus **timers on every waiting state** so nothing sleeps forever.
+
+**5. Planning policy — AOP-driven by default.** The runtime says *propose from allow-list only* but never says how the next step is chosen. Default: the AOP determines the next step, and the model fills, judges and drafts inside it. The model does not free-plan on a compliance path. Any deviation is an exception, not a decision.
+
+**6. Reproducibility.** Shadow replay and audit both assume a decision can be reconstructed. Record model, model version, prompt, retrieved context, AOP version and inputs per decision. **Model upgrades are a behaviour change on a compliance path** — the AOP is version-pinned per case, so the model must be too, and the eval set re-runs on any bump before it reaches production.
+
+**7. Escalation timing.** An exception queue with no clock is a silently broken product. Every escalation carries an owner, an age and a breach alert.
+
+**Entity resolution (also missing, and it is the "wrong client" defence).** *Which* case does this email, document or portal notice belong to? Design: match on strong identifiers first — case, claim, policy or file number — carried in every message we send so replies self-identify. Fall back to scored matching on weaker signals with an explicit confidence threshold: above it, act; below it, escalate. **The model never guesses which case it is.** "Wrong client" is one of the three named critical misses; this is its mechanism.
+
+### Context engineering — the specific techniques (added v1.1)
+
+"Context engineering" was Tier 1 item 1 without content. The current practice is four levers, used together: **Write** (structured notes and external checkpoints outside the context window, re-read on demand), **Select** (load tools and context just-in-time rather than all at once), **Compress** (compaction, triggered early rather than when the window is nearly full; tool-result clearing is the lightest-touch form), and **Isolate** (sub-agents for separable workstreams). Two cautions from the same literature: compaction can silently drop safety constraints along with old turns, so **policy and authority must be re-asserted after every compaction, never summarised**; and compaction quality should be validated rather than assumed.
 
 ### Cost control
 
@@ -171,6 +215,10 @@ AOPs without eval and runtime teeth are documentation, not moat.
 
 ## Engineering topics to master (order matters)
 
+### Tier 0 — decided before any code (added v1.1)
+
+**Data residency and the audit-evidence trail.** A SOC 2 Type II audit is a clock, not a document: it needs months of evidenced, operating controls. Canadian data residency is chosen before the first deployment, not configured after. Both Focal and Tali already hold SOC 2 Type II with Canadian residency in two of our five verticals, and three candidate blocks touch health, children's or financial data. Deferring this to Tier 3 costs a re-platform.
+
 ### Tier 1 — before / during first shadow pilot
 
 1. **Context engineering** — compaction, structured notes, selective retrieval, avoid context rot on multi-day cases
@@ -179,6 +227,8 @@ AOPs without eval and runtime teeth are documentation, not moat.
 4. **Agent eval harness** — golden cases, match vs external outcome, failure clusters, graduation metrics
 5. **Connectors + reconciliation** — auth rotation, polling, write audit, brittle portals
 6. **Multi-tenant isolation** — data, memory, logs, credentials
+7. **Entity resolution** — deterministic identifier matching, confidence threshold, escalate below it
+8. **Input trust boundary** — privileged instruction channel vs untrusted data channel
 
 ### Tier 2 — right after first live shadow
 
@@ -191,7 +241,7 @@ AOPs without eval and runtime teeth are documentation, not moat.
 ### Tier 3 — after one vertical is trusted
 
 12. Sub-agents under one case manager
-13. Policy-as-code / compliance exports (SOC2 path, residency)
+13. Policy-as-code / compliance **exports** — *(the SOC 2 evidence trail and data residency moved to Tier 0, see below)*
 14. Safe promotion of package improvements from anonymised patterns
 15. Rate limits, queues, month-end bursts
 
@@ -210,7 +260,7 @@ AOPs without eval and runtime teeth are documentation, not moat.
 ## First 90 days (execution)
 
 **Days 1–21**  
-Freeze block. Write AOP v0 + authority map. Case schema, audit schema, allow-list schema. Kill-list published.
+Freeze block. Write AOP v0 + authority map. Case schema, audit schema, allow-list schema. Kill-list published. **Added v1.1:** decide data residency and the audit-evidence trail; answer the three submission-permission questions for the chosen block; decide who owns the exception queue; instrument hours-baseline capture *before* shadow starts, because shadow is the only moment a clean baseline exists.
 
 **Days 22–42**  
 Minimal connectors. Shadow agent on historical + live cases. Case UI v1. Eval harness v1. Cost logging.

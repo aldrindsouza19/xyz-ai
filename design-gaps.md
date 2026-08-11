@@ -1,7 +1,11 @@
 # Design brief — gaps and research agenda
 
-**2026-08-06 · Analysis of [DESIGN-BRIEF.md](DESIGN-BRIEF.md) v1.0 against [MASTER-PLAN.md](MASTER-PLAN.md) v6.0 and everything learned to date**
-> ✅ **Conforms to MASTER-PLAN v6.0.** This does not change the brief. It lists what the brief does not yet cover, ranked by what it blocks, and separates **decisions** (cheap, yours) from **research** (needs work).
+**2026-08-06 · Analysis of [DESIGN-BRIEF.md](DESIGN-BRIEF.md) v1.0 → resolved into v1.1 against [MASTER-PLAN.md](MASTER-PLAN.md) v6.0 and everything learned to date**
+> ✅ **Conforms to MASTER-PLAN v6.0.**
+>
+> **STATUS after DESIGN-BRIEF v1.1 (same day):** **RESOLVED** — A3 submission model, A4 entity resolution, A5 compliance moved to Tier 0, B1 two-signal eval, B2 baseline capture moved into days 1–21, plus seven agentic-layer mechanisms added that were missing entirely. **STILL OPEN** — A1 which block (decision), A2 *ownership* of the exception queue (decision; discovery is solved by shadow), B3 document extraction tier, B4 communication design, B5 onboarding mechanics (downgraded — we learn this by doing it), B6 roles, B7 model strategy (partly resolved by reproducibility), C1–C5.
+>
+> This file does not change the brief. It lists what the brief does not yet cover, ranked by what it blocks, and separates **decisions** (cheap, yours) from **research** (needs work).
 
 The brief is strong on governance, boundaries and sequencing. Its gaps cluster in one place: **the brief assumes the block is chosen and the outside world will cooperate.** Most of what is missing sits at the boundary between our system and the counterparty that grades the work — which is exactly where this product lives.
 

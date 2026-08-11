@@ -66,6 +66,70 @@ meta_documents:
 facts:
 
   # ---------- DESIGN PRINCIPLES (DESIGN-BRIEF.md v1.0, 2026-08-06) ----------
+  - id: arch.agentic_layer_mechanisms
+    value: >
+      SEVEN MECHANISMS ADDED IN DESIGN-BRIEF v1.1, missing from v1.0, plus entity resolution.
+      (1) INPUT TRUST BOUNDARY - the agent reads email, documents and portal pages (attacker- or
+      accident-controlled) then acts on a cash path, and a model treats system prompt, user
+      instruction, retrieved document and tool output as ONE undifferentiated stream. Defence is
+      structural: privileged channel for our instructions and the AOP, untrusted data channel for
+      anything external, which may inform a proposal but may NEVER change the goal or expand the
+      action set. THE ALLOW-LIST IS ALREADY OUR STRONGEST CONTROL HERE - an injected instruction
+      cannot call an unlisted tool - and that should be stated as a security property.
+      (2) UPSTREAM RULE-CHANGE DETECTION - counterparties change forms and thresholds without telling
+      us; AOP version-pinning says which version ran, not that the world moved. Monitored source per
+      block + diff alert + automatic move to shadow on change. WITHOUT THIS EVERY CASE FAILS AT ONCE
+      AND THE FIRST SIGNAL IS A REJECTION. (3) MACHINE SELF-VERIFICATION before submission -
+      deterministic pre-flight (fields present, totals reconcile, dates in range, attachments match)
+      that runs BEFORE a human sees it. (4) EVENT-DRIVEN RESUMPTION - wake a sleeping case,
+      re-establish minimum context, timers on every waiting state. (5) PLANNING POLICY - AOP-driven
+      by default; the model fills, judges and drafts INSIDE the AOP and does not free-plan on a
+      compliance path. (6) REPRODUCIBILITY - record model, model VERSION, prompt, retrieved context,
+      AOP version, inputs per decision; the AOP is version-pinned per case so THE MODEL MUST BE TOO,
+      and the eval set re-runs on any model bump. (7) ESCALATION TIMING - owner, age, breach alert.
+      PLUS ENTITY RESOLUTION - strong identifiers first, carried in every message we send so replies
+      self-identify; scored fallback with a confidence threshold; escalate below it. THE MODEL NEVER
+      GUESSES WHICH CASE IT IS. This is the mechanism behind the "wrong client" critical miss.
+    stale: []
+    depends_on: [principle.non_negotiables]
+
+  - id: arch.context_engineering_levers
+    value: >
+      CURRENT PRACTICE, verified 2026-08-06. Four levers used together for long-horizon agents:
+      WRITE (structured notes and external checkpoints outside the context window, re-read on demand)
+      - SELECT (just-in-time tool and context loading rather than everything up front) - COMPRESS
+      (compaction triggered EARLY rather than when the window is nearly full; tool-result clearing is
+      the lightest-touch form) - ISOLATE (sub-agents for separable workstreams). Two cautions from the
+      same literature and both matter on a compliance path: COMPACTION CAN SILENTLY DROP SAFETY
+      CONSTRAINTS along with old turns, so POLICY AND AUTHORITY MUST BE RE-ASSERTED AFTER EVERY
+      COMPACTION AND NEVER SUMMARISED; and compaction quality should be validated, not assumed.
+    stale: []
+
+  - id: arch.submission_permission_model
+    value: >
+      DESIGN-BRIEF v1.1. Browser automation is the IMPLEMENTATION and it works; the open question was
+      never capability but PERMISSION, answered per block before the block is chosen. (1) TERMS - does
+      the portal permit automated access? A breach risks THE CUSTOMER'S ACCOUNT and their licence to
+      operate, not ours. (2) PARTY OF RECORD - the licensed professional files; we never become the
+      filer; sessions are attended or explicitly authorised, never a background job under stored
+      credentials we could use without them. (3) SANCTIONED PATH - look for an API, partner programme
+      or data-exchange standard before automating the screen; the screen is the fallback.
+      HARD RULE: WE DO NOT DEFEAT BOT DETECTION OR CAPTCHAS. A portal actively blocking automation is
+      the counterparty saying no, and the honest product there is preparation-to-submit with a human
+      filing.
+    stale: []
+
+  - id: gate.two_signal_eval
+    value: >
+      DESIGN-BRIEF v1.1, resolving the delayed-ground-truth problem. The human's approve/edit/reject
+      is the IMMEDIATE signal, available same-day, and is what makes the graduation ladder workable
+      without waiting weeks. The counterparty's verdict is the DELAYED signal, joined to the case when
+      it lands. Immediate measures AGREEMENT; delayed measures CORRECTNESS; and the delayed signal's
+      real job is to prove the immediate one can be trusted. Where they diverge - the human approves
+      what the counterparty then rejects - that path is DEMOTED RETROACTIVELY.
+    stale: []
+    depends_on: [gate.autonomy_graduation]
+
   - id: gap.design_brief_open_items
     value: >
       SIXTEEN GAPS in DESIGN-BRIEF v1.0 (design-gaps.md, 2026-08-06), clustered at the boundary
