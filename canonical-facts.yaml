@@ -66,6 +66,35 @@ meta_documents:
 facts:
 
   # ---------- DESIGN PRINCIPLES (DESIGN-BRIEF.md v1.0, 2026-08-06) ----------
+  - id: arch.case_archetypes
+    value: >
+      DESIGN-BRIEF v1.2. CALL IT A CASE ARCHETYPE, NOT A CLIENT PERSONA - the name decides what people
+      put in it; "persona" invites a person, "archetype" invites a shape of case. An archetype is a
+      recurring case pattern in PROCEDURAL attributes: documents the counterparty will require, usual
+      order, common stumbling points, typical timeline, what comes back for correction, which forks
+      the professional usually takes. TWO LAYERS: PACKAGE ARCHETYPES (shared across the vertical,
+      human-reviewed, anonymised, procedural) and FIRM PROFILE (private to one tenant - which insurers
+      it uses most, how its checklist bends). The second NEVER crosses firms. This is not a new data
+      policy; an archetype is exactly what v6.0's "human-reviewed, anonymised structural patterns"
+      means in practice.
+      FILLS FOUR HOLES: (1) IT IS THE COMPARABILITY CLASS the graduation gate needs - "last N
+      COMPARABLE cases" was undefined, and without it the gate compares a routine renewal with a
+      complex first placement. (2) Context selection - the "Select" lever done properly. (3) COLD
+      START - a new customer's first cases have no firm memory, so archetypes come from the package
+      and CUSTOMER 2 STARTS STRONGER THAN CUSTOMER 1, which is condition (b) of principle.moat_conditions
+      and previously had no mechanism. (4) Exception prediction feeding the authority map's must-ask column.
+      FOUR GUARDRAILS: minimum cohort (no archetype from fewer than N cases across M firms - in a small
+      firm a specific enough pattern IS a person); ONLY ATTRIBUTES THE COUNTERPARTY'S OWN PUBLISHED
+      RULES ALREADY USE - encoding protected characteristics or proxies for them (postal code) is a
+      legal problem before an ethical one, and mortgage carries explicit fair-lending exposure, so age
+      is legitimate where the insurer's rules use it and neighbourhood is not; GUIDANCE ONLY, NEVER A
+      DECISION (the customer drew this line himself: "the action taken here must be solely done by the
+      insurance broker"); and archetypes DRIFT, so they are version-pinned like the AOP and re-reviewed
+      on any upstream rule change.
+    stale: []
+    depends_on: [policy.no_cross_customer_training, gate.autonomy_graduation, principle.moat_conditions]
+    note: Traces directly to interview 01 - Ivan described the affordability read as the judgment step and asked for a persona model as guidance with the act staying with the broker. This is that, made non-personal and made shareable.
+
   - id: arch.agentic_layer_mechanisms
     value: >
       SEVEN MECHANISMS ADDED IN DESIGN-BRIEF v1.1, missing from v1.0, plus entity resolution.

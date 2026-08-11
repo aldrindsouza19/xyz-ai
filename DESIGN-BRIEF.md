@@ -1,7 +1,7 @@
 # CPO + CTO Design Brief — product and technical principles
 
-**Version 1.1 · 2026-08-06 · Founder-written, extended · Canonical**
-*v1.1 adds §CTO/Agentic layer and resolves six items from [design-gaps.md](design-gaps.md) with the founder's answers. Original text unchanged; additions are marked.*
+**Version 1.2 · 2026-08-06 · Founder-written, extended · Canonical**
+*v1.1 added §CTO/Agentic layer and resolved six items from [design-gaps.md](design-gaps.md). v1.2 adds the case-archetype layer. Original text unchanged; additions are marked.*
 > ✅ **Conforms to MASTER-PLAN v6.0.** This is the execution layer beneath the plan: v6.0 says *what* and *for whom*; this says *how we build it and what we refuse to do*. Where it disagrees with v6.0, v6.0 wins.
 >
 > **Verification status (2026-08-06):** every mechanism cited below was checked against the source company's own materials — see [competitors/landscape.md](competitors/landscape.md). All four attributions are correct. Two notes carried into the text: Pace's AOPs are **validated at scale but not a differentiator**, and Delight's graduated autonomy means **our trust ladder is already a shipped commercial product**. Both remain the right design; neither is a moat.
@@ -178,6 +178,36 @@ The brief's Tier 1 list covers context, policy, durability, eval, connectors and
 - Prefer deterministic checks before LLM steps
 - Log **model + tool + exception-handling time** cost
 - Alert on cost outliers (hard cases must not silently destroy package margin)
+
+### Case archetypes — the non-personal context layer (added v1.2)
+
+**Yes, and it does more than help context.** But call it a **case archetype**, not a client persona — the name decides what people put in it. "Persona" invites a person; "archetype" invites a *shape of case*.
+
+An archetype is a recurring case pattern described in **procedural** attributes: which documents the counterparty will require, the usual order, the common stumbling points, the typical timeline, what normally comes back for correction, and which decisions the professional usually makes at each fork. *"Self-employed applicant, income evidenced by two years of returns, no prior claims, mid-range coverage"* is an archetype. A named individual is not.
+
+**Two layers, and the boundary matters more than the idea:**
+
+| | Package archetypes | Firm profile |
+|---|---|---|
+| Scope | Shared across all customers in the vertical | Private to one tenant |
+| Content | Procedural patterns, human-reviewed, anonymised | This firm's preferences — which insurers it uses most, how its checklist bends, its escalation habits |
+| Crosses firms | Yes | **Never** |
+
+That is the same line v6.0 already draws. **An archetype is precisely what "human-reviewed, anonymised structural pattern" means in practice** — so this is not a new data policy, it is the mechanism the existing one implies.
+
+**It fills four holes, not one:**
+
+1. **It is the comparability class the graduation gate needs.** The gate reads *"≥X% exact match on the last N **comparable** cases."* Comparable was undefined. **The archetype defines it.** Without this, the gate silently compares a routine renewal with a complex first placement.
+2. **Context selection.** Load the AOP slice and checklist for *this* archetype rather than everything. That is the "Select" lever, done properly.
+3. **Cold start.** A new customer's first cases have no firm memory. Archetypes come from the package, so **customer 2 starts stronger than customer 1** — which is condition (b) of the stated moat, and until now had no mechanism.
+4. **Exception prediction.** Archetype → known failure modes → the "must-ask" column of the authority map.
+
+**Four guardrails, and the second is not optional:**
+
+- **Minimum cohort.** No archetype is derived from fewer than *N* cases across *M* firms. In a small firm, a specific enough pattern is a person.
+- **Only attributes the counterparty's own rules already use.** In insurance, mortgage and health, an archetype that encodes protected characteristics — or proxies for them, such as postal code — is a legal problem before it is an ethical one, and mortgage carries explicit fair-lending exposure. Age is a legitimate underwriting factor because the insurer's published rules use it; a neighbourhood is not. **Archetypes describe the paperwork, not the person.**
+- **Guidance only, never a decision.** The customer stated this boundary himself: *"we would need a client-persona model where the broker has some kind of guidance — but the action taken here must be solely done by the broker."* The archetype tells the agent what to collect and what to expect. It never tells the professional what to advise, and it never sets a price or a recommendation.
+- **Archetypes drift.** They are derived from history, so a rule change invalidates them. They are version-pinned like the AOP and re-reviewed on any upstream rule change.
 
 ### Memory policy
 
