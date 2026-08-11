@@ -96,6 +96,22 @@ Same gap as the plan. A 90-day sequence with no statement of who executes it. Ti
 | 5 | **Exception taxonomy for the chosen block** (implied by A2, C1) | You cannot write the authority map's "must-ask" column without knowing what actually goes wrong. Comes from practitioners, not the web | Interviews |
 | 6 | **Onboarding mechanics of the comparables** (B5) | Lassie publishes 1–2 weeks vs 8 weeks. Understanding what makes the difference tells us what to build into the checklist | Days |
 
+### Added to the agenda by DESIGN-BRIEF v1.1 and v1.2
+
+The mechanisms and guardrails added since this analysis was written each carry their own open questions. None blocks Module 1 study; all block the build.
+
+| # | Topic | The open question | Type |
+|---|---|---|---|
+| 7 | **Input trust boundary** | What is the actual detection layer on ingested documents and email, beyond the allow-list bounding damage? Which of the 2026 defence patterns are production-ready versus research | Research |
+| 8 | **Upstream rule-change detection** | What is the monitored source per block — a guideline page, a form version number, a portal notice? Is there a feed, or is this scraping and diffing? Per block | Research |
+| 9 | **Machine self-verification** | What is the pre-flight checklist per block, and where does it come from — the counterparty's own validation rules if they publish them | Research + practitioner |
+| 10 | **Event-driven resumption** | Durable-execution options and what "re-establish minimum context" means concretely. Off-the-shelf or ours | Research |
+| 11 | **Reproducibility + model pinning** | What must be recorded to reconstruct a decision exactly, and what the re-eval policy is on a model bump | Design |
+| 12 | **Escalation timing** | What SLA a small firm can actually meet — theirs or ours, depending on item 2 | Design + practitioner |
+| 13 | **Case archetypes: minimum cohort** | What N and M make an archetype non-identifying in a firm of eight. This is a privacy question with a real answer | Research |
+| 14 | **Case archetypes: permitted attributes** | Which attributes the counterparty's own published rules already use — the fair-lending and human-rights line, per vertical. **Mortgage carries explicit exposure** | Research, legal-adjacent |
+| 15 | **Package promotion criteria** | How many firms, how much agreement, what regression test before a private correction becomes a package change | Design |
+
 **Two things are decisions rather than research and cost nothing but a meeting:** which block (A1), and who owns the exception queue (A2's second half). **Both gate everything in Tier A.**
 
 **And one correction the brief should absorb regardless:** move compliance and data residency out of Tier 3 into the first three weeks. It contradicts what we already know about the bar in these verticals, and it is the only item here where the brief argues against its own evidence.
