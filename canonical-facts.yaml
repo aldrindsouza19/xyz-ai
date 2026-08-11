@@ -66,6 +66,38 @@ meta_documents:
 facts:
 
   # ---------- DESIGN PRINCIPLES (DESIGN-BRIEF.md v1.0, 2026-08-06) ----------
+  - id: gap.design_brief_open_items
+    value: >
+      SIXTEEN GAPS in DESIGN-BRIEF v1.0 (design-gaps.md, 2026-08-06), clustered at the boundary
+      between our system and the counterparty that grades the work.
+      TIER A - blocks the first line of code: (A1) THE BLOCK IS NEVER CHOSEN - the brief says
+      "e.g. CWELCC OR carrier application", and the AOP, authority map, connectors and eval set all
+      depend on which; a decision, not a study. (A2) NOBODY OWNS THE EXCEPTION QUEUE - customer's
+      staff = clean margin but weaker value claim; our staff = a services business with a labour line
+      the 20% price must cover. Largest economic fork in the document. (A3) SUBMISSION RIGHTS ARE
+      ASSUMED - the brief never asks whether we are permitted to submit; lender portals are known not
+      to expose third-party writes, and the earlier "assisted portal automation" quarantine was lost
+      in the redraft. If the answer is no for the chosen block, "we own the outcome" must be reworded.
+      (A4) ENTITY RESOLUTION ABSENT - "wrong client" is a named critical miss with no designed defence.
+      (A5) COMPLIANCE IS TIER 3 AND SHOULD BE TIER 0 - contradicts our own finding that SOC 2 Type II
+      is a clock and residency is a pre-build architecture decision; Focal and Tali already hold both.
+      TIER B - blocks the pilot: (B1) DELAYED GROUND TRUTH - the external verdict arrives days or weeks
+      after the agent acts, so the eval harness needs an immediate signal AND a delayed signal joined
+      later, with retroactive demotion; the brief has one notion of matching. (B2) HOURS SAVED IS NEVER
+      MEASURED yet the price is 20% of it - and SHADOW IS THE ONLY MOMENT A CLEAN BASELINE EXISTS.
+      (B3) document extraction is Tier 2 but IS the input for every candidate block. (B4) no
+      communication design for the chase (channel, identity, replies, opt-out, retention). (B5)
+      onboarding has a budget but no mechanism. (B6) no roles or permissions. (B7) model strategy is
+      one sentence - the AOP is version-pinned per case, the MODEL IS NOT.
+      TIER C - blocks customer 2 / vertical 2: (C1) no withdrawal procedure for a wrong external
+      submission, which usually cannot be undone. (C2) staff resistance assumed away (Lassie: staff
+      often PREFER the paper workflow). (C3) retention and deletion unspecified. (C4) package
+      promotion has governance but NO CRITERIA - which leaves condition (b) of the stated moat
+      undefined. (C5) no team.
+    stale: []
+    depends_on: [principle.non_negotiables, principle.moat_conditions, gate.autonomy_graduation]
+    note: Two are decisions costing one meeting and gating all of Tier A - which block, and who owns exceptions. One correction the brief should absorb regardless - move compliance and residency out of Tier 3 into the first three weeks.
+
   - id: principle.non_negotiables
     value: >
       CANONICAL (DESIGN-BRIEF v1.0, founder). Ten non-negotiables, all checkable:

@@ -34,9 +34,10 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 | **3** | [interviews/](interviews/) | ~15 min | 📄 The only real outside evidence we have. One conversation, no numbers yet |
 | **4** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | The calls only the founder can make |
 | **5** | [DESIGN-BRIEF.md](DESIGN-BRIEF.md) | ~15 min | ✅ **Product and technical principles.** Ten non-negotiables, authority-before-UI, platform/package boundary, the engineering topics in order, first 90 days |
-| **6** | [competitors/landscape.md](competitors/landscape.md) | ~10 min | ✅ All eight competitors verified, with what verification changed |
-| **7** | [context-architecture.md](context-architecture.md) · [agent-architecture.md](agent-architecture.md) | ~50 min | ⚠️ How it gets built. Written against v5.0 — headers say what survived |
-| **8** | [CHANGELOG.md](CHANGELOG.md) | — | What changed and why. **Entry 3.0 is the v6.0 redraft** |
+| **6** | [design-gaps.md](design-gaps.md) | ~10 min | ✅ **What the brief does not cover yet** — 16 gaps in three tiers, and the research agenda |
+| **7** | [competitors/landscape.md](competitors/landscape.md) | ~10 min | ✅ All eight competitors verified, with what verification changed |
+| **8** | [context-architecture.md](context-architecture.md) · [agent-architecture.md](agent-architecture.md) | ~50 min | ⚠️ How it gets built. Written against v5.0 — headers say what survived |
+| **9** | [CHANGELOG.md](CHANGELOG.md) | — | What changed and why. **Entry 3.0 is the v6.0 redraft** |
 
 **If you have ten minutes:** MASTER-PLAN only. It is now short enough to read in one sitting.
 
@@ -70,6 +71,7 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 ```
 MASTER-PLAN.md              ← ✅ canonical (v6.0). Start here.
 DESIGN-BRIEF.md             ← ✅ product + technical principles (CPO/CTO)
+design-gaps.md              ← ✅ what the brief does not cover; research agenda
 INVESTOR-MEMO.md            ← ✅ the 2-page derivative
 
 context-architecture.md     ← ⚠️ v5.0-era. Criterion + context ladder survive; vertical list stale
