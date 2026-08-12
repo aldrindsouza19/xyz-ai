@@ -124,6 +124,20 @@
 | **T-52** | **Schema and path are package-level and identical for every firm in a vertical.** Never per-firm, never admin-configurable. If they were per-firm we would have N schemas and N AOPs for N customers — customer 2 costs the same as customer 1 and the product argument collapses into the project trap | QA |
 | **T-53** | Per-firm is a short list: system and channel connections · people and roles · which counterparties they use, **selected from a package-provided list** · bounded private rules from a constrained vocabulary | QA |
 
+## E8. Validated against practice — additions (research 2026-08-11)
+
+See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-agentic-patterns-validation.md). The design held; three gaps were found.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-54** | **Decision-readiness gate in front of promotion.** Immediate agreement alone is not sufficient evidence: during the blind period before counterparty verdicts return, governance evidence *degrades*. Promotion requires a stated minimum of **settled** delayed verdicts for that archetype, and readiness decays with label latency. Concretely: promote only if ≥K cases on this archetype carry a returned verdict and the most recent is no older than T. **K and T unset** | Research |
+| **T-55** | **Approval gates sit immediately before any external side effect, never after.** Durable runtimes achieve crash-safety by replaying history, so code before a pause can execute twice — an approval placed after a submission means a replay submits again, which is a named critical miss | Research |
+| **T-56** | Every external action is **idempotent under replay**, keyed by a stable idempotency token derived from case + step + attempt | Research |
+| **T-57** | The uncertainty signal must **not** be self-reported model confidence, which is poorly calibrated. Use consistency-based or semantic-entropy methods | Research |
+| **T-58** | **Calibration is measured, not assumed** — expected calibration error and AUROC on the uncertainty signal, tracked over time alongside coverage and precision | Research |
+| **T-59** | **Deliberate divergence, recorded as a choice:** practice makes procedural memory something the agent learns and manages itself. Ours is the AOP — authored, version-pinned, eval-gated, never self-modified. The reason is auditability on a money path. **The cost is that we adapt more slowly, and that is accepted** | Research |
+| **T-60** | Evaluate **conformal prediction** for the abstention threshold. It gives a distribution-free reliability guarantee on the subset actually acted on, which in a regulated vertical is a commercial asset rather than a technical nicety | Research |
+
 ## F. Structure
 
 | ID | Requirement | Source |

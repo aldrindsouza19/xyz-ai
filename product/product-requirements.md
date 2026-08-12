@@ -77,6 +77,18 @@
 | **P-24** | **Never require a button press for the product to learn.** Overrides are captured silently; the flag button exists to capture *intent and reason*, not to be the learning channel | QA |
 | **P-25** | **Uncertain proposals are visibly marked in the case view**, so the operator knows where to look first rather than reviewing everything equally | QA |
 
+## F3. The correction experience — how a user actually contributes
+
+> **The design rule: the override *is* the interaction.** Nothing about improving the product may cost the operator a separate task. Everything below is either free or one tap, and none of it blocks.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-26** | **The edit is the capture.** Ivan adds "two years of tax returns" to the checklist and saves. That is the whole required interaction — the typed diff is recorded silently | QA |
+| **P-27** | **Reason capture is one tap, after the save, and dismissible.** A small row of preset chips — *missing for this client type · client-specific · the counterparty requires it · our firm always does this · other*. Never a form, never a blocker. This is what supplies the reason code that makes clustering fast | QA |
+| **P-28** | **If they tap "our firm always does this", offer the private rule inline**: *"Always add this for self-employed clients? [Yes, for our firm] [Just this case]"*. Bounded private-rule registration at the exact moment of intent — the only moment they will ever be willing to do it | QA |
+| **P-29** | An **Improvements view** shows what this firm has changed or flagged, its status, and what shipped. Grouped by outcome, not by ticket. It is a contribution record, not a support queue | QA |
+| **P-30** | **When a change ships, tell them in the workflow, not in an inbox.** On the next case where it applies: *"Checklist updated — tax returns now included for self-employed clients. You suggested this on 4 August."* **In-context, at the moment they see the benefit** — which is worth more than any email and costs less attention | QA |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.

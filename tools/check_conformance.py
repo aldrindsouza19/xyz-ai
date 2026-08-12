@@ -14,7 +14,8 @@ PLAN = "v6.0"
 CANONICAL = {'MASTER-PLAN.md', 'INVESTOR-MEMO.md', 'DESIGN-BRIEF.md',
              'design-gaps.md', 'study-plan.md', 'competitors/landscape.md',
              'product/tech-requirements.md', 'product/product-requirements.md',
-             'product/interview-guide.md'}
+             'product/interview-guide.md',
+             'research/2026-08-11-agentic-patterns-validation.md'}
 RECORDS   = {'README.md', 'CLAUDE.md', 'CHANGELOG.md', 'DECISION-LOG.md',
              'OPEN-DECISIONS.md', 'FEEDBACK-LOG.md'}
 MARKERS   = ['✅', '⚠️', '📄', '🗄️']
