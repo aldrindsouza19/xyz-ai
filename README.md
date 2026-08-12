@@ -35,6 +35,7 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 | **3** | [interviews/](interviews/) | ~15 min | 📄 The only real outside evidence we have. One conversation, no numbers yet |
 | **4** | [OPEN-DECISIONS.md](OPEN-DECISIONS.md) | ~10 min | The calls only the founder can make |
 | **5** | [DESIGN-BRIEF.md](DESIGN-BRIEF.md) | ~15 min | ✅ **Product and technical principles.** Ten non-negotiables, authority-before-UI, platform/package boundary, the engineering topics in order, first 90 days |
+| **5b** | **[product/](product/)** | ~20 min | ✅ **The build documents, kept in sync**: [tech requirements](product/tech-requirements.md) · [product & UX](product/product-requirements.md) · [interview guide](product/interview-guide.md). These grow with every QA session |
 | **6** | [study-plan.md](study-plan.md) | ~5 min | ✅ **47 concepts from the brief, in learning order**, nine modules. The syllabus before building |
 | **7** | [design-gaps.md](design-gaps.md) | ~10 min | ✅ **What the brief does not cover yet** — 16 gaps in three tiers, and the research agenda |
 | **8** | [competitors/landscape.md](competitors/landscape.md) | ~10 min | ✅ All eight competitors verified, with what verification changed |
@@ -74,6 +75,7 @@ MASTER-PLAN.md              ← ✅ canonical (v6.0). Start here.
 DESIGN-BRIEF.md             ← ✅ product + technical principles (CPO/CTO)
 design-gaps.md              ← ✅ what the brief does not cover; research agenda
 study-plan.md               ← ✅ the 47-concept syllabus, in learning order
+product/                    ← ✅ tech reqs · product+UX reqs · interview guide (kept in sync)
 INVESTOR-MEMO.md            ← ✅ the 2-page derivative
 
 BLOCK-DECISION.md           ← 🔴 the unfilled sheet that gates the build

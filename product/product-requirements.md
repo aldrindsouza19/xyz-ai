@@ -1,0 +1,63 @@
+# Product and experience requirements
+
+**v0.1 · 2026-08-11 · Living document — updated every QA session**
+> ✅ **Conforms to MASTER-PLAN v6.0** and [DESIGN-BRIEF](../DESIGN-BRIEF.md) v1.3. Written as product manager and consumer-grade UX designer. What the operator sees, and the experience rules that outrank a feature request.
+>
+> **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
+
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, Rise Above Finance
+
+---
+
+## A. The governing principle
+
+> **The record is the trust surface; the agent is the labour.**
+>
+> Two tests establish this. *If the agent vanished but the case view stayed accurate*, would they still pay? Probably a little — nobody today can answer "which of my forty open files is waiting on what, and for how long." *If the agent were perfect but the case view were wrong*, would they stay? No, and fast — because **the record is the only thing they can check the agent against.** The agent's work is invisible; the case view is the evidence of it.
+>
+> **Consequence: build the record to be right first and let the agent fill it.** Never let the record fall out of the agent's logs as a side effect.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-01** | **Shadow mode must render an accurate, useful case view even though the agent is not acting.** This makes shadow valuable on day one rather than a free trial the customer has to be talked into — and it is the single strongest answer to the adoption problem | QA |
+
+## B. The two screens
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-02** | **Home is a case list**, sorted so anything needing the operator is at the top. Columns: entity · what it is waiting on · how long · next action · status | M1.1 |
+| **P-03** | Filters mirror how they already think, not how we store it: *waiting on the client · waiting on the counterparty · needs my approval · stalled* | M1.1 |
+| **P-04** | **Case detail shows exactly five things**: checklist with per-item state · what is missing · the proposed next action · accept / edit / reject / escalate · short history. If it needs a sixth, cut a field instead | M1.1 |
+| **P-05** | **Every waiting item shows how long it has been waiting, prominently.** This is the number that makes the product feel alive and the spreadsheet feel dead | M1.1 |
+| **P-06** | **No AOP selector, no step selector, no configuration surface for the operator.** If a childcare director is asked to choose a procedure version, we have built enterprise software and lost | QA |
+| **P-07** | Target: a manager understands case state **in seconds**. If it needs a walkthrough, cut fields — do not write a tooltip | DESIGN-BRIEF |
+
+## C. Creation and identity
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-08** | **Case creation requires no form.** A case appears because something happened — an application was opened, an email arrived, the month rolled over | M1.1 |
+| **P-09** | The **unmatched tray** is the one and only place a human assigns identity. It shows ranked candidates and a confidence score, and it is a designed screen with a clock — **not an error state** | M1.1 |
+| **P-10** | **Never ask a client twice for the same document.** The visible consequence of artefacts living at entity level, and the single most recognisable improvement to the person doing the chasing | QA, RAF |
+
+## D. Adoption — staff, not just the buyer
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-11** | Value is framed and built for the person doing the work: **fewer repeat chases, fewer gaps found late, less rework, a clear view of what is outstanding.** Never *"the assistant is learning how you work"* — same mechanism, opposite reception | DESIGN-BRIEF v1.3 |
+| **P-12** | **Force-shadow kill switch reachable by staff without contacting us.** If they believe they can stop it, resistance drops; if they suspect it continues regardless, they fight it and they win, because they control the inputs | DESIGN-BRIEF v1.3 |
+| **P-13** | **"Flag this step"** available from any case in one click, capturing the case as evidence. The operator is never blocked: they flag, override, and carry on | QA |
+| **P-14** | **Flag turnaround is visible to the person who raised it.** *"You told us Tuesday, it shipped Thursday"* is what keeps them using the product instead of routing around it | QA |
+| **P-15** | Pilot precondition, not a product feature: a **named owner-champion** who reviews shadow output themselves. No champion, no pilot | DESIGN-BRIEF v1.3 |
+
+## E. What we will not build
+
+Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.
+
+---
+
+## Open product questions
+
+- What does the operator see when the agent is in shadow — the proposal, or nothing? Showing it builds trust but invites "why didn't you just do it."
+- Does the case list need a per-person view (my cases) before roles exist? Probably yes even in a firm of two.
+- Where does hours-baseline capture live in the UI without feeling like a timesheet?

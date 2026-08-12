@@ -47,6 +47,7 @@ python3 tools/check_consistency.py --all                # include meta docs
 | **DESIGN-BRIEF.md** | ✅ Product and technical principles. The engineering constitution | **an error** |
 | **BLOCK-DECISION.md** | 🔴 The unfilled sheet that gates the build | n/a |
 | **design-gaps.md** · **study-plan.md** | ✅ Open questions and the syllabus | **an error** |
+| **product/** | ✅ tech · product+UX · interview guide. **Three documents that move together** — every requirement has an ID and a source; if one changes, check the other two in the same edit | **an error** |
 | **interviews/** · **competitors/** · **FEEDBACK-LOG.md** | 📄 Evidence and teardowns | *legitimate* — they record what was true when observed |
 | **OPEN-DECISIONS.md** · **DECISION-LOG.md** · **CHANGELOG.md** | Records of decisions and changes | *legitimate* |
 | **canonical-facts.yaml** | **Source of truth** | n/a |
