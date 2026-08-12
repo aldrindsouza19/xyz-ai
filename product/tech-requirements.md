@@ -66,6 +66,37 @@
 | **T-23** | Change path for all three causes — counterparty changed the rule / we got it wrong / this firm differs — is the same: **author a new version → policy sandbox, shadow-only → eval gate → promote.** Never a live edit | QA |
 | **T-24** | Flag-to-resolution turnaround is **measured and visible to the flagger.** If influencing the AOP feels impossible, staff route around the product — which is the C2 adoption failure in its most preventable form | QA |
 
+## E2. Write path, provenance and change control
+
+> **The model cannot write.** It emits a `proposal` — data, not an action. Everything below sits between the proposal and the record. **A hallucination should surface as a rejected proposal, not as a bad value.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-28** | The commit step runs five checks before any write: **type · enum · referential · state-transition · authority**. Illegal transitions are **rejected, not corrected** — a proposal moving `submitted → not_requested` fails outright | QA |
+| **T-29** | Rejected proposals are **logged events and a health metric**. Rejection rate per field is monitored; a spike means the AOP and reality have drifted apart | QA |
+| **T-30** | Every write records **actor (agent id + version, or human), source proposal, AOP version, mode in force, timestamp, prior value**. The case is **append-only underneath with a current-state projection on top** — auditable at any past date without losing queryability | QA |
+| **T-31** | **Execution is automatic and event-driven; evolution is reviewed.** Cases advance on triggers, documents and timers with nobody pressing run. Package and AOP changes never auto-apply, because a change affects every customer in the package and one firm's idiosyncrasy must not silently rewrite the procedure for everyone | QA |
+| **T-32** | **Cases are never deleted** — closed, cancelled or superseded. Deletion exists only as a separate, audited, tenant-scoped operation for data-subject requests, never as a case operation | QA |
+| **T-33** | **Schema evolution is additive by default** and versioned like the AOP. Removing a field requires a deprecation window because existing cases reference it. Only XYZ changes the schema, through release — never the customer, never the agent | QA |
+
+## E3. Graduation arithmetic
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-34** | The gate is evaluated **per (archetype × path), never blended**. Worked example: 100 cases at 90% blended promotes a 78% archetype to autopilot alongside a 98% one — one in four complex cases going out wrong, unsupervised | QA |
+| **T-35** | A **minimum N per archetype** is required before any rate is meaningful. N=20 at 90% is two misses and the confidence interval is enormous. Archetypes both define comparability and reveal whether we have enough of that type to say anything | QA |
+| **T-36** | Promotion requires **match rate AND flag coverage on the misses**. Of the cases it got wrong, how many did it flag as uncertain? Flagged 9 of 10 is usable at suggest; flagged 0 of 10 is confidently wrong and must not promote at any rate | QA |
+| **T-37** | **~50% is a design signal, not a performance signal** — the AOP is wrong or the block is misdefined. Do not tune; return to the procedure | QA |
+
+## E4. Channels and messages
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-38** | Three layers. **Firm**: which channels the firm can send from (email address, SMS number, messaging account) — a *connection* with credentials and verification. **Entity**: this client's permitted and preferred channels plus **consent state**. **Message**: what actually went out | QA, B4 |
+| **T-39** | **Channel lives on the message, not the case.** A case has a thread; each message carries channel, direction, recipient and delivery status | QA |
+| **T-40** | **Delivery failure re-opens the waiting state.** A bounced email or failed text must not silently stall a case — this is the waiting-forever failure in its most common form | QA |
+| **T-41** | A blocked or withdrawn channel is never used, at any autonomy level | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |

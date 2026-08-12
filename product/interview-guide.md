@@ -77,6 +77,15 @@ For each group: what it is, why we need it, and the question that fills it.
 | **Q-10** | **"Who is allowed to submit this?"** Must it be the licensed person, and does anyone check | Submission model, party of record |
 | **Q-11** | **"If a step in this process were wrong or missing, what would you want to do about it?"** | Validates the flag → review → version loop (`T-22`) rather than assuming it |
 
+## C2. Channels and contact
+
+| ID | Question | Fills |
+|---|---|---|
+| **Q-12** | **"How do you actually reach clients — email, text, phone, something else? Does it vary by client, or by how urgent it is?"** | Firm-level channel connections (`T-38`) |
+| **Q-13** | **"Has a client ever asked you not to contact them a particular way? What did you do about it?"** | Entity-level consent state (`T-41`, `P-21`) |
+| **Q-14** | **"When you send something and hear nothing back — how do you know it even arrived?"** | Delivery status and the silent-bounce failure (`T-40`, `P-22`) |
+| **Q-15** | **"Who does the message come from — you personally, a shared inbox, the firm?"** | Sender identity, and whether the agent can send as anyone at all |
+
 ## D. Numbers to leave with
 
 Not optional — these are the pilot's baseline and the price depends on them.

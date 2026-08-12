@@ -50,7 +50,26 @@
 | **P-14** | **Flag turnaround is visible to the person who raised it.** *"You told us Tuesday, it shipped Thursday"* is what keeps them using the product instead of routing around it | QA |
 | **P-15** | Pilot precondition, not a product feature: a **named owner-champion** who reviews shadow output themselves. No champion, no pilot | DESIGN-BRIEF v1.3 |
 
-## E. What we will not build
+## E. The flag loop is a product surface, not a support queue
+
+> **The compounding failure:** no visible response → staff work around it → work happens outside the case view → the record is wrong → the trust surface breaks → abandonment. Every step follows from the one before, and it starts with silence.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-16** | A flag has a **visible lifecycle**: immediate acknowledgement with a reference · a status the flagger can see (received / reviewing / shipped / declined) · notification when it ships, **showing what changed** | QA |
+| **P-17** | **Declines carry a reason.** *"We checked — it's correct, because X"* builds more trust than silence, and costs one sentence | QA |
+| **P-18** | The firm can see **its own flags** and what happened to them. Contribution is visible to the people who contributed | QA |
+| **P-19** | Flag-to-resolution turnaround is **measured**, and it is a leading indicator of adoption health | QA |
+
+## F. Channels
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-20** | Channel setup is a **connection step, not configuration** — *"connect your email", "connect your text number"* — same shape as connecting an accounting system. This is why it does not violate P-06 | QA |
+| **P-21** | **Consent and opt-out state is visible per client**, and a withdrawn channel is visibly unavailable rather than silently skipped | QA |
+| **P-22** | When a message fails to deliver, **the operator sees it on the case** — not buried in a log. A silent bounce is indistinguishable from a client ignoring you, and they need different responses | QA |
+
+## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.
 
