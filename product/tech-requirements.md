@@ -97,6 +97,33 @@
 | **T-40** | **Delivery failure re-opens the waiting state.** A bounced email or failed text must not silently stall a case — this is the waiting-forever failure in its most common form | QA |
 | **T-41** | A blocked or withdrawn channel is never used, at any autonomy level | QA |
 
+## E5. The self-improvement loop, step by step
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-42** | **Overrides are captured automatically** as typed diffs when a human changes what the agent proposed. No button press required — overriding *is* the capture | QA |
+| **T-43** | **Five detection signals, four of which need no human**: override · rejected proposal · counterparty rejection · stalled case · agent-emitted uncertainty. The flag button is the fifth and the weakest; **if nobody ever pressed it we would still learn.** The button contributes the *reason*, which speeds up review | QA |
+| **T-44** | **The unit of learning is the cluster, not the override.** Grouped by (field × step × archetype × reason code). A candidate change requires ≥N occurrences across ≥M firms — **both numbers unset and needed before pilot** | QA |
+| **T-45** | Human review classifies every cluster into exactly one of four outcomes: **package change · archetype split · firm-private rule · not-a-change**. "Not a change" is **recorded**, so the cluster stops re-raising forever | QA |
+| **T-46** | A candidate change carries its evidence — the cases, the diffs, the frequency, which firms | QA |
+| **T-47** | A new AOP version must pass the eval set **including regression against other archetypes** before promotion. A fix for one archetype must not break another | QA |
+| **T-48** | **In-flight cases stay on their pinned AOP version.** New cases start on the new one. Only a safety fix migrates cases mid-flight — you do not change the rules under someone's feet | QA |
+
+## E6. Uncertainty as a first-class signal
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-49** | **Every proposal carries a structured uncertainty signal** — which fields it is confident about, which rest on an assumption it could not verify. Typed, not prose | QA |
+| **T-50** | Two metrics, **both required**: **coverage** (of proposals that were wrong, how many were flagged uncertain) and **precision** (of proposals flagged uncertain, how many were actually wrong). Flagging everything scores 100% coverage and is useless; flagging nothing scores perfect precision and is dangerous | QA |
+| **T-51** | **In autopilot, uncertain proposals route to a human regardless of mode.** Autopilot is not "act on everything" — it is **act on the confident ones, escalate the rest.** This is what makes limited autopilot workable at all | QA |
+
+## E7. What is package-level and what is per-firm
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-52** | **Schema and path are package-level and identical for every firm in a vertical.** Never per-firm, never admin-configurable. If they were per-firm we would have N schemas and N AOPs for N customers — customer 2 costs the same as customer 1 and the product argument collapses into the project trap | QA |
+| **T-53** | Per-firm is a short list: system and channel connections · people and roles · which counterparties they use, **selected from a package-provided list** · bounded private rules from a constrained vocabulary | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |

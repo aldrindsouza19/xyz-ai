@@ -69,6 +69,14 @@
 | **P-21** | **Consent and opt-out state is visible per client**, and a withdrawn channel is visibly unavailable rather than silently skipped | QA |
 | **P-22** | When a message fails to deliver, **the operator sees it on the case** — not buried in a log. A silent bounce is indistinguishable from a client ignoring you, and they need different responses | QA |
 
+## F2. The admin surface, and its limits
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-23** | Onboarding **is**: connect systems, confirm people and roles, confirm counterparties from a package list, register bounded private rules. Onboarding **is not**: define fields, design a workflow, add or reorder steps, edit an AOP | QA |
+| **P-24** | **Never require a button press for the product to learn.** Overrides are captured silently; the flag button exists to capture *intent and reason*, not to be the learning channel | QA |
+| **P-25** | **Uncertain proposals are visibly marked in the case view**, so the operator knows where to look first rather than reviewing everything equally | QA |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.

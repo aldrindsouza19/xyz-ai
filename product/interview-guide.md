@@ -86,6 +86,13 @@ For each group: what it is, why we need it, and the question that fills it.
 | **Q-14** | **"When you send something and hear nothing back — how do you know it even arrived?"** | Delivery status and the silent-bounce failure (`T-40`, `P-22`) |
 | **Q-15** | **"Who does the message come from — you personally, a shared inbox, the firm?"** | Sender identity, and whether the agent can send as anyone at all |
 
+## C3. Learning and uncertainty
+
+| ID | Question | Fills |
+|---|---|---|
+| **Q-16** | **"If something we did was wrong, would you tell us — or just fix it and carry on?"** Most people say fix and carry on. That is the honest answer and it is why overrides must be captured silently (`T-42`) | Validates that the loop cannot depend on the flag button |
+| **Q-17** | **"When you're not sure about something in this process, what do you actually do — ask someone, look it up, or make a call and move on?"** | Maps the human's own uncertainty behaviour, which is the behaviour the agent has to imitate (`T-49`) |
+
 ## D. Numbers to leave with
 
 Not optional — these are the pilot's baseline and the price depends on them.
