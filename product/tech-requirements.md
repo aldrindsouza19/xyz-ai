@@ -193,6 +193,21 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-83** | **A firm-private rule that independently recurs across ≥M firms is re-reviewed as a candidate package change.** This is the mechanism by which the package gets smarter instead of the firms diverging, and it is the concrete form of the still-open promotion criteria (C4) | QA |
 | **T-84** | The share that transfers is **`metric.package_coverage_on_arrival`** — load-bearing, unmeasured, and not to be guessed at | QA |
 
+## I. Onboarding — getting to shadow *(the day-zero gap)*
+
+> **Three access levels, and shadow works at all three with decreasing fidelity. No API access is not a blocker — it is a slower ramp.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-85** | **Level 3 — observation only.** Screen capture while the practitioner works, no integration at all. Yields sequence, systems used, fields filled, decision points, timing. **Available on day one for every customer regardless of API access** | Research |
+| **T-86** | **Level 2 — read-only.** Inbox, drive, calendar. Usually obtainable where APIs are not, because **email is the universal system**. Yields real case state, triggers, documents, chase history — enough to run shadow properly | QA |
+| **T-87** | **Level 1 — read/write.** Full connectors and submission. **Required only to act**, so it gates suggest and autopilot, not shadow | QA |
+| **T-88** | **Which systems to connect is observed, not asked.** Level-3 capture reveals which systems are actually used and in what order; asking yields the systems they believe they use | QA |
+| **T-89** | Identity at onboarding splits three ways: **people** from the firm's directory or typed in (a firm of 3–15 — a five-minute task, not a product problem) · **roles** observed from who performed which step · **clients** from whichever system holds the list, reconciled by entity resolution | QA |
+| **T-90** | **Buy screen capture, do not build it.** Scribe-class tools already do desktop and browser capture with **automatic sensitive-data redaction**, hold SOC 2 Type II / HIPAA / GDPR, and expose API and MCP. Building compliant capture is months of work and is not our moat. Redaction is **mandatory, not optional** — we are capturing screens containing client health and financial data | Research |
+| **T-91** | **Messaging registration has lead time and starts on day 1.** A2P 10DLC is a registration, not a setting: a Brand and then a Campaign must be approved, and carriers **block messages from unregistered 10-digit numbers**. Same class of dependency as SOC 2 — if it starts on day 30, the chase cannot send | Research |
+| **T-92** | If a block requires voice, **buy it** (ElevenLabs-class, native telephony integration, sub-second latency, SOC 2/HIPAA/GDPR). **Verify Canadian data residency before assuming it** — EU residency is offered, Canadian is not evidenced, and residency is a T-35 architecture decision | Research |
+
 ## F. Structure
 
 | ID | Requirement | Source |

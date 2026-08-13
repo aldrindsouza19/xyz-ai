@@ -46,6 +46,20 @@ Two consequences. The mechanism is **validated** at serious scale, which is good
 
 ---
 
+## The front door is commoditised — a caution on our own expansion path
+
+**AI receptionists are a crowded, cheap, established market.** My AI Front Desk (thousands of small businesses since 2023), NextPhone at **$199/month flat for unlimited inbound**, plus Smith.ai, Rosie, Goodcall and Dialzara. They answer 24/7, book into Google Calendar / Calendly / Acuity during the call, text booking links, and push to CRMs through Zapier. Their target industries are ours: healthcare, legal, real estate, home services, field services.
+
+**Why this belongs in a competitive file rather than a tooling note.** MASTER-PLAN v6.0 says *"once the critical block works, the same approach extends to high-volume inbound requests that currently land on the manager."* **That expansion path leads straight into this market, at $199/month, against players with three years of head start.**
+
+It validates the decision to lead with the critical path rather than the front desk. And it is a caution: **inbound handling is not automatically the second block.** If we go there, we go knowing the price ceiling is already set by someone else.
+
+## Adjacent tooling, not competition
+
+**Scribe** ([scribe.com](https://scribe.com/)) has repositioned to *"workflow context for teams & AI agents"* — desktop and browser capture, AI workflow analysis, API and MCP, SOC 2 Type II/HIPAA/GDPR/FERPA, automatic sensitive-data redaction. Competitors Tango (screenshot step-guides) and Guidde (video). **This is a supplier for our procedure-extraction problem, not a rival** — they sell documentation of work; we sell the work being done. Worth watching only if they move from documenting a process to executing one.
+
+---
+
 ## What survives of v6.0's positioning claim
 
 v6.0 says the packages we are building — *the full multi-day critical path to a verifiable external outcome, for Canadian SMBs* — are "not clearly defined today."

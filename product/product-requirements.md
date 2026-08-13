@@ -106,6 +106,16 @@
 
 **Still not built, deliberately:** a step editor, a workflow designer, or any surface where a customer defines their own procedure.
 
+## F6. Onboarding — four steps, none of them configuration
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-36** | **1. Connect** — email, calendar, drive, CRM, and any counterparty system that permits it | QA |
+| **P-37** | **2. Observe** — *"record yourself doing three of these."* Redaction on by default, visibly on, and the practitioner can see what was captured before it is used | Research |
+| **P-38** | **3. Confirm** — *here is what we saw: these systems, these people, these steps.* Correct anything wrong. **This is the practitioner review UI (P-34) doing double duty**, which makes it the first interface to build | QA |
+| **P-39** | **4. Shadow starts.** No configuration screen appears at any point in this sequence | QA |
+| **P-40** | Because shadow runs at level-3 access, **a customer with no API access can still start.** Never let "they have no integrations" disqualify a pilot — it changes the ramp, not the possibility | QA |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.
