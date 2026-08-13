@@ -96,6 +96,16 @@
 | **P-31** | A practitioner must be able to **read and check the AOP against reality without reading code**. Practitioner validation is the quality mechanism for the whole package; if only engineers can read it, it is only ever checked by people who do not know the job | Research |
 | **P-32** | When an AOP version is in **canary**, the operator is not told which cases are on which version — they see a consistent product. Canary is our concern, not theirs | Research |
 
+## F5. Three interfaces, none of them a workflow builder
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-33** | **AOP authoring UI — internal only.** Visual, validated, versioned. We author AOPs and need tooling; the customer never sees it | QA |
+| **P-34** | **AOP review UI — for the practitioner.** Renders the AOP as *their* procedure, in their language, and lets them say "that is wrong." **Review, never edit.** This is the highest-leverage interface we have not built, because it is how an AOP gets validated by someone who actually knows the job | QA |
+| **P-35** | **Correction chips — for the operator.** Already specified (P-27, P-28). This is procedure extraction one override at a time | QA |
+
+**Still not built, deliberately:** a step editor, a workflow designer, or any surface where a customer defines their own procedure.
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.

@@ -152,6 +152,13 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-64** | **Evaluate expressing it in an existing specification** — Open Agent Spec or CNCF Serverless Workflow — before inventing a DSL. Portability and tooling versus fit; a measured comparison reports 67% less development time and **76% less modification time** for DSL-to-IR over imperative chaining, and modification time is the number that matters because AOPs change constantly | Research |
 | **T-65** | **Authorable and reviewable by a domain expert who cannot write code.** A practitioner must be able to check the AOP against reality — visual or highly readable authoring, because validation by practitioners is the whole quality mechanism | Research |
 
+### G1b. Information sources — where things come from
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-77** | The AOP carries an **Information sources** section: per required item, **where it arrives** (channel or system), **in what form**, and **how it is recognised** as that item. Feeds what the agent monitors, how entity resolution reads each channel, and which channel the chase uses | QA |
+| **T-78** | **The AOP cites its own sources** — which counterparty page, bulletin or practitioner conversation each rule came from. Without this, **rule-change detection has nothing to monitor**, and nobody can audit why a step exists once its author has gone | QA |
+
 ### G2. Enforcement — the finding that changes the design
 
 | ID | Requirement | Source |
@@ -172,6 +179,19 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-74** | Canary monitors **cost, latency, safety and task quality together** — *"even small policy edits can produce broad regressions"* across all four, and watching only accuracy misses three of them | Research |
 | **T-75** | **Full audit trail of every evaluation decision**, retained with the version | Research |
 | **T-76** | Rollback is a **first-class operation**, not a redeploy of an older commit — in-flight cases pinned to the rolled-back version must be handled explicitly | Research |
+
+## H. Procedure extraction — how an AOP gets built and how it transfers
+
+> **The reframe: you do not extract the procedure before shadow. Shadow *is* the extraction.** The agent proposes, the human does something, and **the difference is the firm's real procedure** — captured automatically, inside work they were doing anyway.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-79** | Three extraction sources, in descending value: **the counterparty's published rules** (most of the structure, authoritative, zero customer cost, done once by us) · **observation during shadow** (the actual sequence and timing, zero customer cost) · **the firm's written SOP** (a gap checklist only — treat as unreliable, because people do not follow their own SOPs and written ones go stale) | QA |
+| **T-80** | Shadow must **record procedure evidence as a first-class output**, not only accuracy: observed sequence, observed timing, what was actually collected, what came back. Shadow is doing three jobs at once — accuracy measurement, hours baseline, and procedure extraction | QA |
+| **T-81** | The firm-specific remainder splits in two. **Legitimate local variation** (which counterparties, an extra sign-off, month-end date) is captured by **selection from a bounded vocabulary**, never authoring. **Undocumented tribal knowledge** (*"we always phone Sarah"*, *"we do not submit on Fridays"*) is captured by **observation**, surfaced as a candidate firm rule, confirmed in one tap — **nobody can tell you this in an interview because they do not know they know it** | QA |
+| **T-82** | **Transfer to customer 2 is versioning, not migration.** They start on the latest AOP version. What transfers: AOP structure, steps, checklist, verdict vocabulary, archetypes, exception taxonomy, golden cases as a regression set, connectors where the counterparty systems match. What does not: firm profile, private rules, local naming | QA |
+| **T-83** | **A firm-private rule that independently recurs across ≥M firms is re-reviewed as a candidate package change.** This is the mechanism by which the package gets smarter instead of the firms diverging, and it is the concrete form of the still-open promotion criteria (C4) | QA |
+| **T-84** | The share that transfers is **`metric.package_coverage_on_arrival`** — load-bearing, unmeasured, and not to be guessed at | QA |
 
 ## F. Structure
 
