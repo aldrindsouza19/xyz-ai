@@ -208,6 +208,22 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-91** | **Messaging registration has lead time and starts on day 1.** A2P 10DLC is a registration, not a setting: a Brand and then a Campaign must be approved, and carriers **block messages from unregistered 10-digit numbers**. Same class of dependency as SOC 2 — if it starts on day 30, the chase cannot send | Research |
 | **T-92** | If a block requires voice, **buy it** (ElevenLabs-class, native telephony integration, sub-second latency, SOC 2/HIPAA/GDPR). **Verify Canadian data residency before assuming it** — EU residency is offered, Canadian is not evidenced, and residency is a T-35 architecture decision | Research |
 
+## J. Access without integration — files, portals, connectors, runtime
+
+> **We do not need visibility into the customer's machine. We need the artefacts that belong to a case.** Anything that never enters a case is by definition not part of the case. That reframe removes a security problem, an IT conversation we would lose in a firm of eight, and a whole class of product surface.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-93** | **No full-disk visibility, no folder-watching desktop agent in v1.** The case is the destination. Files arrive by **drop**, **forward**, or **connected drive** | QA |
+| **T-94** | **Every case has its own email address.** Anything can be forwarded into it, from any device, from software we have never heard of. This is the universal long-tail fallback and it removes the pressure to build connectors for everything | QA |
+| **T-95** | **A portal with no API needs no API.** Procedure comes from **observation**; state comes from its **notification emails and exports**; action comes from **attended automation** under the professional's credentials | QA |
+| **T-96** | **Ask the counterparty before assuming there is no sanctioned path.** Partner programmes exist that nobody uses because nobody asks | QA |
+| **T-97** | **Connector coverage is deliberately narrow — that is the point of one block, one vertical.** A realistic vertical needs 8–10 connectors total and 4–5 per firm. **If forty are needed, the block is too broad or we are serving too many verticals at once** | QA |
+| **T-98** | Three connector tiers with different rules. **Universal** (email, calendar, file storage) — platform, built once, properly. **Vertical-standard** (the 2–3 CRMs and the counterparty systems) — package, and **built only when observed in ≥N firms**. **Long tail** — email forwarding, file drop or attended automation, **never a built connector** | QA |
+| **T-99** | Evaluate unified-API aggregators for **tier-2 commodity systems only**. They do not cover counterparty portals, which is where our value sits — so **aggregator for commodity, our own connectors for the systems that define the vertical** | QA |
+| **T-100** | **The AOP compiles to an intermediate representation, and a runtime backend emits from the IR.** The IR is what keeps the runtime replaceable: swapping backends becomes a second emitter rather than a rewrite. Authoring directly in a vendor's language would forfeit both the practitioner-readable spec (T-65) and the exit | QA, Research |
+| **T-101** | Third-party runtime (Sapiom-class) supplies **typed step-graph execution, retries, signals, schedules, per-attempt traces, templates**. It does **not** supply the AOP, the compiler, the case model, entity resolution, archetypes, eval, canary, or the connectors for the vertical's defining systems | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |

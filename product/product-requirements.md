@@ -116,6 +116,14 @@
 | **P-39** | **4. Shadow starts.** No configuration screen appears at any point in this sequence | QA |
 | **P-40** | Because shadow runs at level-3 access, **a customer with no API access can still start.** Never let "they have no integrations" disqualify a pilot — it changes the ramp, not the possibility | QA |
 
+## F7. Getting artefacts in, without an integration
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-41** | Three ways in, none requiring an install: **drag onto the case** · **forward to the case's own email address** · **connected drive**. No desktop agent watching folders in v1 | QA |
+| **P-42** | **The per-case email address is the escape hatch that makes the product work everywhere.** Any document, from any system, from a phone, without us having built anything for that system | QA |
+| **P-43** | **Procedure capture for onboarding: a recorded screen-share is sufficient for the first pilots.** Purpose-built capture tooling earns its cost around firm #4, when structured, redacted, diffable captures beat three hours of video. **Do not buy tooling for a single pilot** | Research |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.
