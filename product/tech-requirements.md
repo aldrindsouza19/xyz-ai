@@ -138,6 +138,41 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-59** | **Deliberate divergence, recorded as a choice:** practice makes procedural memory something the agent learns and manages itself. Ours is the AOP — authored, version-pinned, eval-gated, never self-modified. The reason is auditability on a money path. **The cost is that we adapt more slowly, and that is accepted** | Research |
 | **T-60** | Evaluate **conformal prediction** for the abstention threshold. It gives a distribution-free reliability guarantee on the subset actually acted on, which in a regulated vertical is a commercial asset rather than a technical nicety | Research |
 
+## G. The AOP — representation, enforcement, lifecycle *(Module 1 item 2)*
+
+> **An AOP is a structured artefact that compiles, not a document that is read.** It produces three outputs: a **state machine** (deterministic control), **context slices** (what the model sees), and a **checklist schema** (what appears on the case). Written as prose it is documentation; written as a spec it governs the runtime.
+
+### G1. Representation
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-61** | The AOP is a **structured, machine-readable artefact** (YAML/JSON), never prose. It compiles to state machine + context slices + checklist schema | Research |
+| **T-62** | It carries **typed steps, explicit control flow, state, checkpoints, verification rules and logging points** — the AgentSPEX shape, which is where the research has converged | Research |
+| **T-63** | **Compile-time validation** rejects a bad AOP before it ships: unreachable states · missing terminal states · steps with no exit · actions referenced that are not in the allow-list · checklist items with no named supplier · transitions the state machine cannot reach | Research |
+| **T-64** | **Evaluate expressing it in an existing specification** — Open Agent Spec or CNCF Serverless Workflow — before inventing a DSL. Portability and tooling versus fit; a measured comparison reports 67% less development time and **76% less modification time** for DSL-to-IR over imperative chaining, and modification time is the number that matters because AOPs change constantly | Research |
+| **T-65** | **Authorable and reviewable by a domain expert who cannot write code.** A practitioner must be able to check the AOP against reality — visual or highly readable authoring, because validation by practitioners is the whole quality mechanism | Research |
+
+### G2. Enforcement — the finding that changes the design
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-66** | **Authority is enforced at the tool gateway by a policy engine, not inside the agent and not in application code.** The gateway consults policy before invoking any tool. *"The agent does not decide what is allowed; the policy engine does. Even if the agent is tricked into attempting a prohibited action, it is blocked before it reaches the target system"* | Research |
+| **T-67** | **This is what makes the allow-list a real defence against prompt injection.** If the authority check sits in code the agent's reasoning can influence, an injection walks through it. At an external gateway a fully compromised agent is still refused. **Enforcement location is the security property — not the existence of a list** | Research |
+| **T-68** | Policy decisions are **deterministic, sub-millisecond, and logged with the reason**, including refusals. A refusal is a first-class event, not an error | Research |
+| **T-69** | Evaluate **policy-as-code (OPA/Rego or equivalent)** as a sidecar fronting the tool gateway — the most-cited production pattern. The pattern matters more than the specific tool | Research |
+| **T-70** | The **authority map is a projection of the AOP**, compiled into policy — never maintained as a separate document, or the two drift | QA |
+
+### G3. Lifecycle — an AOP change is a deployment
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-71** | AOPs are **treated as code**: versioned in source control, reviewed as a change, never edited live | Research |
+| **T-72** | **Validate against the golden dataset before any live traffic sees it** — this is the gate that precedes everything else | Research |
+| **T-73** | **Canary rollout with automatic rollback.** Route a new version to a small share of new cases, score in real time against the baseline, ramp only if behaviour holds, and **roll back automatically on degradation.** This inserts between our eval gate and full promotion | Research |
+| **T-74** | Canary monitors **cost, latency, safety and task quality together** — *"even small policy edits can produce broad regressions"* across all four, and watching only accuracy misses three of them | Research |
+| **T-75** | **Full audit trail of every evaluation decision**, retained with the version | Research |
+| **T-76** | Rollback is a **first-class operation**, not a redeploy of an older commit — in-flight cases pinned to the rolled-back version must be handled explicitly | Research |
+
 ## F. Structure
 
 | ID | Requirement | Source |

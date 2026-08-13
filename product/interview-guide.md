@@ -93,6 +93,15 @@ For each group: what it is, why we need it, and the question that fills it.
 | **Q-16** | **"If something we did was wrong, would you tell us — or just fix it and carry on?"** Most people say fix and carry on. That is the honest answer and it is why overrides must be captured silently (`T-42`) | Validates that the loop cannot depend on the flag button |
 | **Q-17** | **"When you're not sure about something in this process, what do you actually do — ask someone, look it up, or make a call and move on?"** | Maps the human's own uncertainty behaviour, which is the behaviour the agent has to imitate (`T-49`) |
 
+## C4. Building AOP v0
+
+| ID | Question | Fills |
+|---|---|---|
+| **Q-18** | **"Show me the last three you did — walk me through each one, clicking through what you actually clicked."** Not a description; the real thing | The state machine and the step list |
+| **Q-19** | **"Where do the rules for this come from — is there a document, a portal page, a bulletin you get?"** | The authoritative source, and the rule-change monitoring point |
+| **Q-20** | **"If I did this and got one thing wrong, which thing would be worst?"** | Critical-miss definitions and the must-ask column |
+| **Q-21** | **"Which parts of this are the same for every firm doing it, and which are just how you do it?"** | The package/tenant split — the single most important boundary in the build |
+
 ## D. Numbers to leave with
 
 Not optional — these are the pilot's baseline and the price depends on them.

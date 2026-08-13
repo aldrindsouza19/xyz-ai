@@ -89,6 +89,13 @@
 | **P-29** | An **Improvements view** shows what this firm has changed or flagged, its status, and what shipped. Grouped by outcome, not by ticket. It is a contribution record, not a support queue | QA |
 | **P-30** | **When a change ships, tell them in the workflow, not in an inbox.** On the next case where it applies: *"Checklist updated — tax returns now included for self-employed clients. You suggested this on 4 August."* **In-context, at the moment they see the benefit** — which is worth more than any email and costs less attention | QA |
 
+## F4. AOP review by practitioners
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-31** | A practitioner must be able to **read and check the AOP against reality without reading code**. Practitioner validation is the quality mechanism for the whole package; if only engineers can read it, it is only ever checked by people who do not know the job | Research |
+| **P-32** | When an AOP version is in **canary**, the operator is not told which cases are on which version — they see a consistent product. Canary is our concern, not theirs | Research |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.
