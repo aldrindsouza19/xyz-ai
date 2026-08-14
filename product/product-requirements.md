@@ -122,7 +122,8 @@
 |---|---|---|
 | **P-41** | Three ways in, none requiring an install: **drag onto the case** · **forward to the case's own email address** · **connected drive**. No desktop agent watching folders in v1 | QA |
 | **P-42** | **The per-case email address is the escape hatch that makes the product work everywhere.** Any document, from any system, from a phone, without us having built anything for that system | QA |
-| **P-43** | **Procedure capture for onboarding: a recorded screen-share is sufficient for the first pilots.** Purpose-built capture tooling earns its cost around firm #4, when structured, redacted, diffable captures beat three hours of video. **Do not buy tooling for a single pilot** | Research |
+| **P-43** | **Buy capture tooling from firm #1** *(revised 2026-08-11 — the earlier "wait until firm #4" was wrong on the arithmetic).* Per-seat SaaS against a day of founder time, and the structured output feeds our model directly over API/MCP, which removes the transcription pass entirely rather than just tidying it | Research |
+| **P-43b** | **Capture the narration separately.** Screenshot-and-text capture tools do not record audio, so run the session on a recorded call alongside. **The call gives the *why*, the capture tool gives the *what*, aligned by timestamp.** Both are near-free and neither substitutes for the other | Research |
 
 ## G. What we will not build
 
