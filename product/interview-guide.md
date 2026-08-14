@@ -102,6 +102,16 @@ For each group: what it is, why we need it, and the question that fills it.
 | **Q-20** | **"If I did this and got one thing wrong, which thing would be worst?"** | Critical-miss definitions and the must-ask column |
 | **Q-21** | **"Which parts of this are the same for every firm doing it, and which are just how you do it?"** | The package/tenant split — the single most important boundary in the build |
 
+## C5. Running a capture session
+
+Not a question list — a session protocol.
+
+- **Three real cases, not a demo.** A walkthrough of what they'd *like* to do is worth nothing.
+- **Ask them to narrate throughout.** Explain that you want the reasoning, not just the clicks. This is the single highest-value instruction in the session.
+- **Interrupt only to ask "why did you do that?"** — never to correct or suggest.
+- **Redaction on and visible**, and show them what was captured before it is used anywhere.
+- **Afterwards, ask the one question capture cannot answer:** *"Of those three, none went wrong. Tell me about one that did."*
+
 ## D. Numbers to leave with
 
 Not optional — these are the pilot's baseline and the price depends on them.

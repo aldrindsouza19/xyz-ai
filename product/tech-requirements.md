@@ -224,6 +224,15 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-100** | **The AOP compiles to an intermediate representation, and a runtime backend emits from the IR.** The IR is what keeps the runtime replaceable: swapping backends becomes a second emitter rather than a rewrite. Authoring directly in a vendor's language would forfeit both the practitioner-readable spec (T-65) and the exit | QA, Research |
 | **T-101** | Third-party runtime (Sapiom-class) supplies **typed step-graph execution, retries, signals, schedules, per-attempt traces, templates**. It does **not** supply the AOP, the compiler, the case model, entity resolution, archetypes, eval, canary, or the connectors for the vertical's defining systems | QA |
 
+## H2. Capture → AOP — who does the work, and the curve that matters
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-102** | **Capture yields mechanics; a human supplies intent.** The recording gives sequence, systems, fields, timing. It cannot give why a step exists, which steps are essential versus habit, the exceptions, or the definition of done | QA |
+| **T-103** | **Capture sessions require narration.** *"Now I'm checking whether they've been with us before, because if they have I skip the identity step."* One instruction, no cost, and it is the difference between a video and most of an AOP | QA |
+| **T-104** | **AOP authoring effort per new firm must drop sharply**: firm #1 human-written from recordings (a day or two per block) · firms #2–3 human diffing against the existing AOP · firm #4+ structured capture in, model proposes the delta, human confirms in the review UI. **This curve is `metric.package_coverage_on_arrival` in disguise — if it does not fall, we have a consultancy with good tooling, not a product.** Measurable from firm two onwards, making it one of the earliest honest signals available | QA |
+| **T-105** | **Capture shows only the happy path.** Three recordings of successful cases reveal nothing about failure, and exception handling is most of the value. **Sequence: capture → AOP v0 skeleton → shadow → AOP v1 with exceptions.** Capture bootstraps; shadow is the extraction engine, because it sees the cases that go wrong | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |
