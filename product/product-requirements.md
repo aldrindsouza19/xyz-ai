@@ -125,6 +125,16 @@
 | **P-43** | **Buy capture tooling from firm #1** *(revised 2026-08-11 — the earlier "wait until firm #4" was wrong on the arithmetic).* Per-seat SaaS against a day of founder time, and the structured output feeds our model directly over API/MCP, which removes the transcription pass entirely rather than just tidying it | Research |
 | **P-43b** | **Capture the narration separately.** Screenshot-and-text capture tools do not record audio, so run the session on a recorded call alongside. **The call gives the *why*, the capture tool gives the *what*, aligned by timestamp.** Both are near-free and neither substitutes for the other | Research |
 
+## F8. The shadow experience
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-44** | **The extension is a heads-up display first, an observer second.** A side panel showing case state *inside the counterparty's portal* delivers the record's value at the moment of need, on day one, with no automation promised. The pitch: *"install once — it shows you where each file stands while you work, it learns while it watches, and later it does the work with you"* | QA |
+| **P-45** | **In shadow, the proposal is revealed only after the human has acted** — never before. Anchoring destroys the measurement, and the reveal-after moment is also the natural place to say *"actually that's wrong, because…"* | QA |
+| **P-46** | Cases in shadow appear **normally** in the case list with a small mode chip. Shadow is not a separate section of the product — the record is already the value | QA |
+| **P-47** | A **per-step comparison view**: what you did, what we would have done, match or differ. Available in the web app and in the extension panel | QA |
+| **P-48** | **A weekly digest**, in plain numbers, ending with where the agent most often differs. This is what makes graduation a conversation the customer starts | QA |
+
 ## G. What we will not build
 
 Configuration screens · an AOP editor · a workflow designer · per-customer checklist builders · anything that makes the customer responsible for the procedure. **All of these turn the product back into a project**, which is the exact trap the plan exists to avoid.

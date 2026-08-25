@@ -234,6 +234,35 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-104** | **AOP authoring effort per new firm must drop sharply**: firm #1 human-written from recordings (a day or two per block) · firms #2–3 human diffing against the existing AOP · firm #4+ structured capture in, model proposes the delta, human confirms in the review UI. **This curve is `metric.package_coverage_on_arrival` in disguise — if it does not fall, we have a consultancy with good tooling, not a product.** Measurable from firm two onwards, making it one of the earliest honest signals available | QA |
 | **T-105** | **Capture shows only the happy path.** Three recordings of successful cases reveal nothing about failure, and exception handling is most of the value. **Sequence: capture → AOP v0 skeleton → shadow → AOP v1 with exceptions.** Capture bootstraps; shadow is the extraction engine, because it sees the cases that go wrong | QA |
 
+## K. Surfaces, shadow mechanics, and cross-tool aggregation
+
+### K1. Three surfaces, one product
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-106** | **Web app** — case list, case detail, approvals, Improvements view. **This is the product.** No install | QA |
+| **T-107** | **Server-side connectors** — email, calendar, drive, CRM. Nothing on the customer's machine | QA |
+| **T-108** | **Browser extension**, doing three jobs on one install: **observe** portal work during shadow (portal visibility with no API) · **assist and act** later (attended automation) · **heads-up display** showing case state in a side panel *while they are inside the counterparty's site* | QA |
+| **T-109** | **No desktop app in v1.** Highest install friction, and local files are already covered by drop / forward-to-case-address / connected drive (T-93, T-94) | QA |
+
+### K2. Shadow mechanics — reveal after, never before
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-110** | **Reveal-after-action.** The human completes the step, *then* sees what the agent would have done and whether it matched. Blind shadow gives a clean signal but no value; showing the proposal first gives value but contaminates the measurement through anchoring. **Reveal-after gets both** | QA |
+| **T-111** | **Shadow manufactures trust, it does not only measure it.** By the time suggest mode is offered, the operator has watched the agent be right hundreds of times. This is a product mechanism, not a side effect, and it should be designed for | QA |
+| **T-112** | **Weekly digest is the graduation conversation.** *"34 cases, matched on 31; of the 3 misses we flagged 2 as uncertain; here is where we differ from you most often."* Delivered as a product surface rather than a sales call | QA |
+
+### K3. Cross-tool aggregation — the case is the join key
+
+> **We do not merge procedures from several tools. We observe one process that happens to touch several tools.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-113** | **Everything becomes an event on a case timeline** — inbound email, portal notification, dropped document, browser form submission, note. Different sources, one ordered timeline | QA |
+| **T-114** | **Every event carries case id, timestamp, actor and source.** Without the case id nothing can be reconstructed — which is precisely why entity resolution is load-bearing rather than a nicety: it is what puts each event on the right timeline | QA |
+| **T-115** | **Timeline reconstruction across ~30 cases yields the AOP skeleton**: the common path is the procedure, the variations are the archetypes, the deviations are the exceptions. This is process mining applied per case | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |
