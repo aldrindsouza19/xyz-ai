@@ -263,6 +263,39 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-114** | **Every event carries case id, timestamp, actor and source.** Without the case id nothing can be reconstructed — which is precisely why entity resolution is load-bearing rather than a nicety: it is what puts each event on the right timeline | QA |
 | **T-115** | **Timeline reconstruction across ~30 cases yields the AOP skeleton**: the common path is the procedure, the variations are the archetypes, the deviations are the exceptions. This is process mining applied per case | QA |
 
+## L. Action space and authority *(Module 1 items 3 & 4)*
+
+> **The action space is the vocabulary — every verb the agent can possibly utter. The authority map is the grammar — which verbs are permitted here, now, by this speaker.**
+>
+> **The test:** can we answer *"what is the worst thing this system can do to a customer today?"* with a **finite list**? If the answer is "it depends on the prompt", there is no action space — only a model with tools attached.
+
+### L1. Designing the action space
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-116** | Every action declares **typed parameters · side-effect class** (`read` / `internal-write` / `external-write` / `money`) **· reversibility** (reversible / correctable / irreversible) **· blast radius** (one case / one client / many clients / the firm) **· idempotency key** for anything non-read | QA |
+| **T-117** | **Actions are named for intent, not mechanism.** `request_document(item, channel)`, not `update_case(fields)` and not two hundred `set_field_*` calls. **If a practitioner would not name it as a thing they do, it is not an action.** This keeps the list short, auditable, and identical to the verbs in the AOP's steps — which is how the two stay in sync | QA |
+| **T-118** | **Granularity has two failure modes.** Too coarse and everything passes through one uncontrollable door; too fine and the list is unusable while the agent composes its way to the same outcome anyway | QA |
+
+### L2. The composition trap
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-119** | **Two individually safe actions can compose into an unsafe one.** `read_client_document` is safe; `send_message(to, body)` is safe; **together they are exfiltration to an arbitrary recipient** — precisely what a successful injection would try to assemble | QA |
+| **T-120** | **Authority is per-action-in-context, never per-action.** The policy engine sees case, step, mode **and parameters** — not just the verb | QA |
+| **T-121** | **Constrain parameters, not only verbs.** `send_message` where the recipient **must already be an entity on this case**. One constraint eliminates a whole class of injection outcome, because there is nowhere for the data to go | QA |
+
+### L3. The authority map
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-122** | Three columns per step. **Allowed** — `read`/`internal-write`, low blast radius, reversible. **Must ask** — the exception taxonomy, plus anything `external-write` or `money`. **Must never** — irreversible with no correction path, or beyond the professional's own authority | QA |
+| **T-123** | **Must-never is enforced by absence, not by a rule.** The action is simply not in the allow-list for that step. *"Do not do X"* is a suggestion a model can be talked out of; **not having X is a guarantee.** Prohibition by omission, never by instruction | QA |
+| **T-124** | **Default for any unclassified step is must-ask. Fail closed** | QA |
+| **T-125** | **The authority map is the ceiling; the mode is the current height.** Shadow proposes nothing externally; suggest turns *allowed* into *proposed*; autopilot turns *allowed* into *executed* while *must-ask* still asks. The map defines what is possible at maximum trust | QA |
+| **T-126** | **The agent's authority can never exceed the authority of the person on whose behalf it acts.** If the professional cannot do it without a third party's sign-off, neither can the agent. This resolves a large class of edge cases before they are argued | QA |
+| **T-127** | **Money-adjacent actions default to must-ask.** An internal write one step from money (*"mark this invoice ready to send"*) stays must-ask until delayed-verdict data justifies otherwise | QA |
+
 ## F. Structure
 
 | ID | Requirement | Source |
