@@ -326,6 +326,42 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-143** | **Day-one controls, because retrofitting them at customer twelve is expensive:** Canadian region, SSO, least privilege, encryption in transit and at rest, no production data on laptops, vendor register | Founder |
 | **T-144** | **PHIPA and PIPEDA are statutes, not certifications — there is no certificate to obtain.** Vanta's health module is HIPAA (US); Canadian health privacy is provincial. **Compliance tooling gets us SOC 2 and a privacy programme; it does not get us PHIPA**, which needs a Canadian privacy lawyer's assessment plus actual practice. Budget for both | Founder |
 
+### M0b. Security and compliance by design — the rules for customer one
+
+> **Founder direction, 2026-08-29: these are followed while building customer one, not retrofitted after.** Ordered by how easily they are missed, not by how important they sound. Every one is cheap now and expensive later.
+
+**The three silent breaches — these are how small teams break residency without knowing.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-145** | **Observability is a data path.** Error trackers, APM, session replay and analytics default to **US regions**, and a stack trace containing a patient identifier shipped to a US error tracker **is a breach** — with no alert, no log entry, and no way to discover it except by looking. Every telemetry sink is Canadian-region and PHI-scrubbed **before send**, not after. Session replay is off unless it can be proven to mask | Founder |
+| **T-146** | **Model inference is a data path.** Every LLM call leaves our infrastructure. **Region, retention and training-use must be contractually established per provider before the first production call** — zero-retention or Canadian-region processing where offered. `policy.no_cross_customer_training` is a plan-level promise and it is void if the inference provider retains prompts | Founder |
+| **T-147** | **Our own access to customer data is the control teams skip.** Support and debugging access to production PHI is **time-boxed, logged in the same event log as everything else, and justified**. Break-glass exists and is logged. SOC 2 will ask; more importantly a dental practice will ask, and *"our engineers can see everything"* loses the deal | Founder |
+
+**The controls that are already built — reuse them, do not build a second set.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-148** | **The two-store rule is our strongest PHI control, and it was designed for accuracy.** No identifier, amount, date or status reaches the model as retrieved prose — the model works on tokenised references while the authoritative store holds real values. **This means a prompt-log leak exposes `PATIENT_1` and a procedure code, not a person.** Designed for correctness, doubles as privacy. Do not weaken it for convenience | Founder |
+| **T-149** | **One append-only event log serves the product, the customer and the auditor (T-142).** Never updated, never deleted. Every write carries actor (human *or* agent identity), action, timestamp, case, before/after, AOP version and model version. **An agent action is additionally attributable to the authority that permitted it** — which policy allowed this — because "the agent did it" is not an audit answer | Founder |
+| **T-150** | **The allow-list is the injection defence, and injection is a live threat here.** We read insurer responses, patient documents and email — outside-controlled text — and then act on a money path. **Nothing read from a document may alter policy, authority or the action set.** Constrain parameters, not only verbs: two permitted actions composing into an impermissible one is the failure mode | Founder |
+
+**Day-one architecture, cheap now and a re-platform later.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-151** | **Tenant is a column in the first migration, and isolation is enforced at the database** (row-level security or equivalent), never only in application code. An ORM bug must not be able to cross tenants | Founder |
+| **T-152** | **Credentials never enter a prompt or a model context.** The agent names an action; the **gateway** executes it with credentials the agent never sees. Per-tenant credential isolation, encrypted at rest. No shared admin credentials into customer systems | Founder |
+| **T-153** | **Subprocessor register from the first vendor.** Every third party touching customer data, with region and data-processing agreement status. Required by Vanta, required under PHIPA, and impossible to reconstruct twelve vendors later | Founder |
+
+**The tension nobody plans for, resolved in advance.**
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-154** | **Right to erasure versus the immutable audit log — these conflict, and the conflict must be resolved in the schema, not in an incident.** Resolution: **crypto-shredding or tombstoning** — the log permanently retains that a record existed, who acted on it and when, while the content becomes unrecoverable. **Deleting log rows to satisfy a deletion request destroys the audit trail and the SOC 2 evidence with it** | Founder |
+| **T-155** | **Offboarding is designed before onboarding.** What happens to a practice's data when they leave, within what window, and how it is evidenced. Contractual and technical, agreed before customer one signs | Founder |
+| **T-156** | **Written incident-response plan and known breach-notification timelines before production.** PHIPA and PIPEDA impose notification obligations with deadlines. It is a SOC 2 control, it takes an afternoon, and it is worthless if written during the incident | Founder |
+
 ### M1b. The platform split — how one runtime serves every vertical
 
 > **Founder direction, 2026-08-29: platform-level substrate and harness, with per-vertical deployment.** Right, with one split that has to be named or the platform does not happen.
