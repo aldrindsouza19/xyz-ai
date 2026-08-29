@@ -29,7 +29,7 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 
 | # | Document | Time | Read it for |
 |---|---|---|---|
-| **0** | **[BLOCK-DECISION.md](BLOCK-DECISION.md)** | ~5 min | 🔴 **UNFILLED, and it blocks everything.** Six decisions, one meeting. Until it is signed, the build plan is speculative |
+| **0** | **[BLOCK-DECISION.md](BLOCK-DECISION.md)** | ~5 min | 🟡 **DRAFTED 2026-08-29, awaiting your signature.** Recommends **licensed childcare, BC — the monthly provincial funding submission.** Five of six lines are filled; **§5 submission permission needs an afternoon of verification** before it can be signed |
 | **1** | **[MASTER-PLAN.md](MASTER-PLAN.md)** | ~10 min | ✅ **The plan.** Thesis, problem, what we do, why it works, who we serve, competition, money, what we must prove |
 | **2** | [INVESTOR-MEMO.md](INVESTOR-MEMO.md) | ~5 min | ✅ The 2-page derivative. Note the `[ask]` placeholder — that is D6 |
 | **3** | [interviews/](interviews/) | ~15 min | 📄 The only real outside evidence we have. One conversation, no numbers yet |
@@ -78,7 +78,7 @@ study-plan.md               ← ✅ the 47-concept syllabus, in learning order
 product/                    ← ✅ tech reqs · product+UX reqs · interview guide (kept in sync)
 INVESTOR-MEMO.md            ← ✅ the 2-page derivative
 
-BLOCK-DECISION.md           ← 🔴 the unfilled sheet that gates the build
+BLOCK-DECISION.md           ← 🟡 drafted, awaiting signature. Childcare BC / monthly funding submission
 customer-interviews.md      ← 📄 the interview instrument, re-targeted to v6.0's verticals
 dojo-os.md                  ← 📄 record of the prototype
 
