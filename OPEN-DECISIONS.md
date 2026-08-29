@@ -60,6 +60,19 @@
 > **D14 — Adopt "no exception may resolve as a human SOP" as a non-negotiable?** *(Free, and I would take it.)* An exception resolves as a package change, an archetype split, a firm-private rule, or an explicit no-change — **never as an instruction handed to a servicing team.** The operator's claim: SOPs given to humans are how reliability decays invisibly as you scale, because each one is debt that appears on no balance sheet. This also reframes D12/A2 — the question is less *whose staff* handles exceptions than **whether an exception terminates in code or in an instruction.**
 >
 > **D17 — Is the counterparty criterion the only viable block shape? (Opened 2026-08-29 by the Avoca find.)** Our selection rule says pick blocks where an external counterparty authored the spec and adjudicates correctness. **Avoca picked a block with no external adjudicator at all — nobody grades whether a call was booked correctly except Avoca — and raised $125M+ at $1B with 800+ customers.** The rule was adopted as a *defensibility* argument, not a *market* argument, and that distinction was never made explicit. It should be: high-volume blocks with an obvious in-house metric are a second viable shape, and we have been screening them out without deciding to.
+>
+> **Split the two readings and it resolves.** As a **defensibility** rule it holds — external adjudication gives verifiable outcomes, a real eval signal, transferable learning, and a package that genuinely improves across customers. As a **market-selection** rule it is wrong, and it has been silently filtering out whole categories.
+>
+> | | External adjudication (us) | Internal metric (Avoca) |
+> |---|---|---|
+> | Feedback speed | Weeks | Minutes |
+> | Defensibility | High | Low |
+> | Sale | Hard | Easy |
+> | Volume | Small | Enormous |
+>
+> **Avoca chose speed and volume and used $125M as the moat; we chose slow feedback and structural defensibility with no capital.** That is the actual strategic bet. **D17 is whether we made it deliberately or inherited it from a criterion written for a different purpose.**
+>
+> **Does not reopen dental** — dental was chosen on the beachhead argument, not this one. It governs what comes next: vertical #2, block #2, and whether a front-office-shaped product is ever allowed on the roadmap. Left unexamined, we keep screening out categories without noticing.
 
 > **D15 — Price against the outcome rather than the hours?** Dental billing outsourcing charges **4–10% of collections**; our formula on a comparable practice yields roughly **$180/month**. Hours are the cost we remove; collections are the value we protect, and **we chose the smaller number to take a percentage of.** `econ.v6_pricing` is yours and canonical — this is a flag, not an edit, and the 20% was always labelled unvalidated.
 >

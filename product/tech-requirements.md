@@ -313,6 +313,19 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-130** | **The test: time from edge case noticed to edge case handled.** Days means the harness is soft. Weeks means it is not, and staff will begin routing around the product | Research |
 | **T-131** | **Design the substrate up front; let the harness emerge.** Audit trail, residency and evidenced controls are clocks that cannot be started retroactively. The harness can be rebuilt any week | Research |
 
+### M0. Compliance by design — one event log, three audiences
+
+> **Founder direction, 2026-08-29: buy Vanta, and make compliance-by-design a first principle.** Both halves are required; neither works alone.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-139** | **Buy compliance automation (Vanta or equivalent); do not build it.** Same arithmetic as Scribe — a solved problem sold as a product, against a day of founder time | Founder |
+| **T-140** | **It compresses the work, not the clock.** SOC 2 **Type II** attests that controls *actually operated* over an observation window — three months minimum, often six to twelve. Vanta automates evidence collection and hands the auditor a package; it is not the auditor and it does not shorten the window. **This is precisely why the rule is "start the evidence, not the audit"** | Founder |
+| **T-141** | **Compliance tooling monitors controls that exist; it does not create them.** Pointed at an architecture with no audit log, loose access control and data in a US region, it faithfully reports failure — an expensive dashboard. **Vanta alone is a board of red; design alone is months of manual evidence assembly; both together is cheap, continuous and always audit-ready** | Founder |
+| **T-142** | **The structural efficiency, and the reason this is a first principle: the audit trail the PRODUCT needs is the audit trail SOC 2 wants.** Inspectable decisions, actor on every write, override history, before/after state — all of it is already required because v6.0 promises every decision is inspectable. **One event log serves the customer, the product and the auditor. We do not build a separate compliance apparatus** | Founder |
+| **T-143** | **Day-one controls, because retrofitting them at customer twelve is expensive:** Canadian region, SSO, least privilege, encryption in transit and at rest, no production data on laptops, vendor register | Founder |
+| **T-144** | **PHIPA and PIPEDA are statutes, not certifications — there is no certificate to obtain.** Vanta's health module is HIPAA (US); Canadian health privacy is provincial. **Compliance tooling gets us SOC 2 and a privacy programme; it does not get us PHIPA**, which needs a Canadian privacy lawyer's assessment plus actual practice. Budget for both | Founder |
+
 ### M1b. The platform split — how one runtime serves every vertical
 
 > **Founder direction, 2026-08-29: platform-level substrate and harness, with per-vertical deployment.** Right, with one split that has to be named or the platform does not happen.
