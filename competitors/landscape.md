@@ -17,6 +17,7 @@
 | **[Tali AI](https://tali.ai/)** | Canadian ambient clinical scribe + EMR workflow, billing and forms | — | **Canadian clinic** |
 | **[Lassie](https://www.lassie.ai/)** | High-volume dental admin labour | $47M, a16z | US practice |
 | **[Probook](https://www.probook.ai/)** | Dispatch in the trades | $40M, a16z + Sequoia | US home services |
+| **[Avoca](https://www.avoca.ai/)** ⭐ | **AI front office for the trades** — inbound calls/text/chat answered 24/7, jobs booked with no human, outbound re-engagement, call scoring. SOC 2 Type 2, certified ServiceTitan app | **$125M+ at $1B valuation** (Apr 2026); Kleiner Perkins A, Meritech + General Catalyst B, YC seed. **800+ customers** | US home services — HVAC, plumbing, roofing, electrical |
 | **[Focal](https://meetwithfocal.com/)** | Canadian financial advisors — meeting, CRM, forms, compliance posture | $5M | **Canadian advisory** |
 | **[TaxGPT](https://www.taxgpt.com/ca)** | AI tax co-pilot for CPAs and accounting firms; US-founded (Y Combinator), expanded to Canada; 50,000+ users | $4.6M | Professional services |
 
@@ -33,6 +34,20 @@ v6.0 lists **clinics and dental practices** first. Tali AI is Canadian, integrat
 Most relevant of all: alongside scribing, Tali ships **"automating the filling of government and insurance forms."** That is adjacent to the block v6.0 names for this vertical — *billing, claims, related admin submissions*.
 
 **This is the Focal situation repeating in a second vertical.** It does not close clinics, but it means two of the five verticals now have a funded Canadian incumbent with compliance already in place, sitting next to our named block. That belongs in the sequencing decision.
+
+### 1b. Avoca — the largest fact in this landscape, found 2026-08-29
+
+**[$125M+ at a $1B valuation](https://www.prnewswire.com/news-releases/avoca-raises-125m-at-1b-valuation-to-power-americas-services-economy-with-ai-302753962.html), 800+ customers, SOC 2 Type 2, certified on ServiceTitan.** Bigger than Probook by 3x and in the same customer set. It was missing from our landscape entirely.
+
+**It validates our thesis and constrains it in the same breath.**
+
+- **Validates:** AI taking over a labour block for small physical-services businesses is a proven billion-dollar category, not a hypothesis. This is the best outside evidence v6.0's shape is right.
+- **Constrains:** **the front office in the trades is taken.** The unclaimed ground is the back-office money path — where Avoca's block ends (job booked) is where ours would start (the claim).
+- **The threat:** they own the phone, have 800 customers and $125M to walk backwards into everything those customers do after the call. **Land at the front door, expand into the back office** — the classic way an adjacent player takes your block. Our defence is that the claim path is a *different capability* — document extraction, carrier adjudication, compliance evidence — not reachable by extending a voice agent. That is a real defence and a narrower one than we would like.
+
+> **⚠️ And a live counter-example to our own selection rule.** Avoca's block has **no external adjudicator** — nobody grades whether the call was booked right except Avoca. They built a unicorn anyway. The counterparty criterion was adopted as a **defensibility** argument, not a market-size one, and **it should stop being treated as the only viable shape.**
+
+**Bearing on the restoration decision:** restoration is a trade, and Avoca is one vertical away — but adjacent rather than inside, front office versus claim path.
 
 ### 2. The mechanism the design brief wants to steal is Pace's core product
 
