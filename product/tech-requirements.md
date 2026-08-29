@@ -296,6 +296,32 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-126** | **The agent's authority can never exceed the authority of the person on whose behalf it acts.** If the professional cannot do it without a third party's sign-off, neither can the agent. This resolves a large class of edge cases before they are argued | QA |
 | **T-127** | **Money-adjacent actions default to must-ask.** An internal write one step from money (*"mark this invoice ready to send"*) stays must-ask until delayed-verdict data justifies otherwise | QA |
 
+## M. Harness vs substrate, and the edge-case loop
+
+> **The substrate must be rigid. The harness must be soft.** We had been treating them as one thing, which leads to over-building the harness and under-building the substrate.
+
+| | **Substrate** — true regardless of the work | **Harness** — encodes what the work IS |
+|---|---|---|
+| Contains | case, event, actor, timestamp · audit log · policy gateway · tenancy · residency · identity | AOPs · checks · prompts and context assembly · document extractors · connector quirks · exception handlers · archetype definitions |
+| Changes | Almost never | **Constantly, and it should** |
+| Retrofit cost | **Catastrophic** — you cannot invent a history you did not record, re-place data already in the wrong country, or buy a SOC 2 whose clock never started | Near zero |
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-128** | **The harness is data, not code.** AOPs, checks, extractors and archetypes are definitions the runtime interprets, never branches in application code. **Handling a new edge case is adding a definition, not shipping a build.** This one choice is what makes "edge cases productise us" achievable rather than aspirational | Research |
+| **T-129** | **Failure mode to watch for: harness built into substrate.** If a harness change requires a deploy, a migration or a schema change, work-knowledge has leaked into the rigid layer and we will be slow at exactly the thing that decides whether this works | Research |
+| **T-130** | **The test: time from edge case noticed to edge case handled.** Days means the harness is soft. Weeks means it is not, and staff will begin routing around the product | Research |
+| **T-131** | **Design the substrate up front; let the harness emerge.** Audit trail, residency and evidenced controls are clocks that cannot be started retroactively. The harness can be rebuilt any week | Research |
+
+### M2. The edge-case loop — cadence, owner, and the number that matters
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-132** | **A weekly review with a named owner and a fixed slot.** Collection and clustering are automated; what was missing is a rhythm and a person. Top N clusters, same day each week | Research |
+| **T-133** | **Turnaround from cluster to shipped is measured.** If it runs to weeks, staff route around the product and the capture — which the whole org model depends on — degrades | Research |
+| **T-134** | **The health metric for the entire productisation claim: open clusters versus resolved clusters, week over week.** If open is growing, the harness is falling behind the work, and it will fall behind faster with every account added. **Without this number, "edge cases productise us" is a hope rather than a mechanism** | Research |
+| **T-135** | **No forward-deployed engineers — the capture is the forward deployment.** An FDE costs $150–250K loaded against customers paying hundreds to low thousands a month; the arithmetic does not work at our account size. An FDE's real job is noticing what is different about this customer, and **we instrument that rather than staffing it.** One person converts clusters into harness changes. **Caveat: this holds only if capture quality is genuinely good — so capture quality is load-bearing for the org model, not only for the product** | Research |
+
 ## F. Structure
 
 | ID | Requirement | Source |
