@@ -288,6 +288,21 @@ facts:
     depends_on: [principle.non_negotiables]
 
   # ---------- v6.0 FOUNDER REDRAFT (2026-08-06) ----------
+  - id: block.chosen_v6
+    value: >
+      CURRENT. FOUNDER DECISION 2026-08-29. THE BLOCK IS DENTAL PRACTICES AND CLINICS, CANADA -
+      THE CLAIM REJECTION-AND-RECOVERY QUEUE. Not initial submission, which practice management
+      software already automates; we start where the insurer says no. Path: rejected/short-paid/
+      pended -> diagnose reason code -> correct -> resubmit -> chase -> reconcile to payment.
+      Done when the claim is paid in full or written off with a documented reason. Chosen because
+      the front door in dental is already commoditised, so the money path is not downstream of any
+      funded player's beachhead (contrast restoration, which sits on Avoca's expansion path), and
+      because the budget is proven at 4-10% of collections rather than hypothesised. Childcare BC
+      and restoration were both considered and rejected on this sheet. Trade accepted: this is the
+      most contested of the five verticals - Lassie at $47M targets this exact block and Tali is
+      already SOC 2 Type II and PHIPA-compliant in Canada.
+    stale: ['licensed childcare, B\w* Columbia first', 'the monthly provincial funding submission']
+
   - id: arch.interface_web_app
     value: >
       CURRENT (v6.0). PRIMARY INTERFACE IS A SIMPLE WEB APP. "Where useful, the system also works

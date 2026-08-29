@@ -9,42 +9,35 @@
 
 ## 1. The block
 
-> ### ⛔ CHILDCARE REJECTED BY THE FOUNDER, 2026-08-29 — on the cash-poor objection, which was the risk this sheet itself flagged as fatal.
-> The counterparty analysis below still stands and was the best of the five; it was simply attached to buyers without budget. **There is a real problem in childcare and we are not solving it first.** Live candidates are now **restoration** (uncontested in our landscape, jobs at $10–100K+, carrier as counterparty — the childcare logic minus the fatal flaw) and **dental claim rejection-and-recovery** (budget proven at 4–10% of collections, but Lassie at $47M and Tali already compliant). **The deciding input is access to a live restoration firm.** Retained below as reasoning, not as a decision.
->
-> **Vertical:** ~~Licensed childcare, British Columbia first.~~ **SUPERSEDED — see above.**
-> **Critical path:** **The monthly provincial funding submission** — CWELCC fee reduction, CCFRI, ECE Wage Enhancement, and the attendance/enrolment reporting they all depend on. One path, four claims that share a data spine.
-> **In one sentence:** *"We take over **the monthly provincial funding submission** for **licensed BC childcare operators**, end to end, and it is done when **the ministry has accepted that month's submission without a correction request.**"*
+> **Vertical:** **Dental practices and clinics, Canada.** *(Founder decision, 2026-08-29.)*
+> **Critical path:** **Claim rejection-and-recovery** — not initial submission. Initial submission is already automated by practice management software; the unsolved, expensive, hated part is what happens *after* the insurer says no.
+> **In one sentence:** *"We take over **the rejected, short-paid and pended claim queue** for **Canadian dental practices and clinics**, end to end, and it is done when **the claim is paid in full or written off with a documented reason.**"*
 
-**Why this one, on the sheet's own three criteria:**
+**The path:** insurer responds → rejected / short-paid / pended → diagnose the reason code → correct → resubmit → chase → reconcile against payment.
 
-| Criterion | Why childcare wins |
+**Why this block, and it is not the reason we used for the last two candidates:**
+
+| Reason | |
 |---|---|
-| **Uniform procedure** | **The strongest counterparty score of all five candidates.** A provincial ministry authored the spec, adjudicates correctness, and imposes it *identically on every licensed centre in the province.* This is the criterion we said predicts whether a package generalises — and no other candidate comes close. Ontario becomes a package variant, not a rewrite |
-| **Verifiable outcome** | Accepted / adjusted / rejected, with a dated ministry response. Externally graded, never self-graded |
-| **Access** | The buyer is an owner-operator of a small kids-facing business in the Tri-Cities, managing parent billing and provincial paperwork — **the founder is that persona**, in that network, in that city. Licensed centres are a public list |
+| **The front door is already commoditised** | Founder's insight, 2026-08-29. Avoca proved that whoever owns the front office has a funded bridge into the back office. In dental the phone and the schedule are **already owned by practice management software and a crowded receptionist-tool field — none of it positioned to walk into claim adjudication.** The money path here is not downstream of anyone's beachhead |
+| **Budget is proven, not hypothesised** | Dental billing outsourcing runs at **4–10% of collections or $4–12/claim**. We are not creating a budget line, we are displacing a known one |
+| **Leakage, not acquisition** | A short-paid claim is margin lost on work already delivered and paid for. Invisible, which is why it is unautomated |
+| **External adjudication** | The insurer pays or does not, with a dated EOB. Never self-graded |
 
-**And the competitive reason, which is the one that actually decides it:**
+> ### ⚠️ The trade we are accepting, stated so nobody discovers it later
+> **This is the most contested of the five verticals.** **Lassie** holds $47M from a16z aimed at "high-volume dental admin labour" — our block. **Tali** is Canadian, SOC 2 Type II, PHIPA/PIPEDA-compliant with Canadian residency, was selected for the Canada Health Infoway scribe programme, and already ships government and insurance form automation. **We are trading an uncontested block for a proven budget, and taking a direct fight in an isolated block over an adjacent giant with a bridge into ours.** That is the correct trade, and it is still a trade.
 
-> **Every other candidate has a funded incumbent already inside it.** Dental has **Lassie** — $47M from a16z, aimed at *exactly* this block ("high-volume dental admin labour") — plus **Tali**, Canadian, SOC 2 Type II, PHIPA/PIPEDA with Canadian residency, already shipping government-and-insurance form automation. Insurance and advisory have **Focal**. Nobody is in Canadian childcare funding administration, and the reason is structural: **CWELCC does not exist in the United States**, so the funded US entrants cannot casually walk in. It is the only one of the five where our lack of scale is not immediately fatal.
-
-**The objection this loses on, stated plainly:** *money per account.* Dental billing outsourcing runs at 4–10% of collections — thousands per month per practice. Childcare has no comparable anchor and government-funded centres are cash-poor. **This is the real risk and it is why the block is the whole funding path rather than one form**, and why multi-site operators (3–8 centres, one admin drowning) are the intended first customer rather than the single independent centre.
-
-> **The kill trigger, set in advance:** if week-one discovery shows a single-site centre spends **under 10 hours a month** on this path, the block is wrong. Switch to **dental claim rejection-and-recovery** and accept the fight with Lassie, because at 4–10% of collections that fight is at least worth having.
-
-Candidates, from v6.0: clinic/dental billing and claims submissions · childcare CWELCC monthly funding submission · insurance brokerage carrier application and document chase · mortgage brokerage lender application and follow-up · restoration insurance claim preparation and submission.
-
-**Choose on:** how fast we can get inside the real work (access beats theory), how verifiable the outcome is, and how uniform the procedure is across firms. **Not** on market size — every one of these is big enough.
+**Superseded on this sheet:** ~~licensed childcare, BC~~ (rejected 2026-08-29 — best counterparty score of the five, attached to buyers with no budget) · ~~restoration~~ (rejected 2026-08-29 — sits directly on Avoca's expansion path, defended only by a substrate advantage that does not pay out for two years).
 
 ## 2. Success metric
 
-> **One sentence:** **"The centre's monthly provincial funding submission is accepted by the ministry with no correction request, on or before the deadline, in at least 95% of months — and the person who used to prepare it spends under 30 minutes on it."**
+> **One sentence:** **"Dollars recovered from the rejection and short-pay queue each month, with at least X% of recoverable claims paid in full within 60 days — and the office manager spends under 2 hours a month on that queue."**
 
-Both halves are load-bearing. **Ministry acceptance** is the external outcome — the counterparty grades us, we never grade ourselves. **Under 30 minutes** is the hours figure the price is 20% of, and it can only be captured cleanly during shadow, before anything is automated.
+Both halves are load-bearing. **Insurer payment against a dated EOB** is the external outcome — the counterparty grades us, never ourselves. **Under 2 hours** is the labour figure the price is a percentage of, and **it can only be captured cleanly during shadow**, before anything is automated.
 
-Format: *verifiable external outcome + hours removed from the owner or admin.* If it cannot be measured from the counterparty's response and a clock, it is not the metric.
+**X is unset and is a founder decision** once we have a baseline recovery rate from a real practice. Setting it before we have seen a real queue would be inventing a number.
 
-## 3. Exception ownership for the pilot
+Format:## 3. Exception ownership for the pilot
 
 > **Provisional rule (recommended default):** the customer's staff own exceptions. We measure exception **minutes per case** and build the exception taxonomy from what they handle. Ownership is revisited only once we have real rates.
 > **Accepted / changed to:** **Accepted unchanged.** The centre's staff own exceptions for the pilot. We instrument **exception minutes per case** and build the taxonomy from what they actually handle. Ownership is revisited only when we have real rates — not before, and not in the sales conversation.
@@ -53,43 +46,45 @@ This is the conservative side of the fork, deliberately. It keeps the pilot hone
 
 ## 4. Adoption rules
 
-> **Named owner-champion at the pilot firm:** **The owner-operator or centre manager — the person who personally loses the evening when the submission is late.** Named in writing before the pilot starts. *No champion, no pilot* is enforced, not aspirational.
-> **What shadow gives the staff, in their words:** **"You stop finding out in week three that a claim was short."** Not "the assistant is learning how you work" — that sentence tells a staff member they are training their replacement, and it is banned from every screen and every conversation.
-> **Kill switch they can reach without asking us:** **A force-shadow toggle in the web app, on the block, one click, no confirmation dialog, effective immediately and without contacting us.** They can reach it at 2am. It is visible before they ever need it — a kill switch discovered during the incident is not a kill switch.
+> **Named owner-champion at the pilot firm:** **The practice owner or office manager — whoever personally owns accounts receivable and can name last month's write-off number from memory.** Named in writing before the pilot starts. *No champion, no pilot* is enforced, not aspirational.
+> **What shadow gives the staff, in their words:** **"You stop writing off claims you could have collected."** Never "the assistant is learning how you work" — that sentence tells a billing coordinator they are training their replacement, and it is banned from every screen and every conversation.
+> **Kill switch they can reach without asking us:** **A force-shadow toggle in the web app, on the block, one click, no confirmation dialog, immediate, without contacting us.** Reachable at 2am, and visible before they ever need it — a kill switch discovered during the incident is not a kill switch.
 
 ## 5. Submission permission for this block
 
-> ### 🔴 This is the one line that is NOT yet decided, and it must be before signature.
+> ### 🔴 Still the one line that is NOT decided — and the dental version is harder than the childcare version was.
 >
-> **Sanctioned path exists?** **Presumed none — UNVERIFIED.** BC's childcare funding portals are assumed to be human-facing web submission with no published API or partner programme. *This has not been checked.*
-> **Terms permit automated access?** **UNVERIFIED.** Requires reading the portal's terms of use.
-> **Submitting party of record:** **The centre.** Always the licensee, never us — a funding claim is made by the licence holder and cannot be assigned.
+> **Sanctioned path exists?** **UNVERIFIED.** Canadian dental claims move over **CDAnet**, administered by the Canadian Dental Association, with practices connecting through certified practice-management software rather than directly. Whether a third party may transmit on a practice's behalf, and under what certification, is unknown. Some insurers also run their own provider portals with separate terms.
+> **Terms permit automated access?** **UNVERIFIED.**
+> **Submitting party of record:** **The practice.** Always the dentist or the practice entity — a claim is made by the provider and cannot be assigned to us.
 >
-> **The task, and it is an afternoon:** read the terms of the actual submission portal and confirm three things — whether automated submission is permitted, whether a delegated-access role exists for a bookkeeper or third-party administrator, and what the correction procedure is when a submission is wrong.
+> **The task:** establish whether CDAnet certification is open to a third party, whether a delegated billing-agent role exists (the outsourced billing firms charging 4–10% must be operating under *some* sanctioned path — **find out which one, because that is our route**), and what each major insurer's portal terms say about automated access.
 >
-> **Plan for the likely answer.** If there is no sanctioned path, **the product for this block is preparation-to-submit with the centre filing**, and the sentence *"we own the outcome"* is reworded before any customer hears it. That is not a failure case — a delegated-administrator role is common in provincial systems and is a perfectly good path — but **we never defeat bot detection, and we do not discover this after building.**
-> **If the answer is no:** the product for this block is preparation-to-submit with a human filing, and *"we own the outcome"* is reworded before anyone hears it.
+> **Plan for the likely answer.** If there is no path for us to transmit, **the product is preparation-to-resubmit with the practice filing**, and *"we own the outcome"* is reworded before any customer hears it. **We never defeat bot detection, and we do not discover this after building.**
 
 ## 6. Infrastructure decisions that cannot be deferred
 
-> **Data residency:** **Canada, mandatory, no configurable alternative.** Children's enrolment data plus provincial funding claims — there is no version of this where the data sits in a US region. Canadian cloud region from the first deployment. **Not a setting, not a roadmap item, not a per-customer option.**
-> **Audit-evidence trail from day one:** **Append-only event log from the first commit** — actor, action, timestamp, case, before/after, on every write including our own. **Start collecting the evidence now; book the audit later.** Tali already holds SOC 2 Type II — an enterprise buyer's questionnaire cannot be answered retroactively, and the clock only counts from the day the controls started operating.
+> **Data residency:** **Canada, mandatory, no configurable alternative.** This is now **patient health information** — PHIPA in Ontario, PIPA in BC, PIPEDA federally. Canadian cloud region from the first deployment. Not a setting, not a roadmap item, not a per-customer option.
+> **Audit-evidence trail from day one:** **Append-only event log from the first commit** — actor, action, timestamp, case, before/after, on every write including our own. **Start collecting evidence now; book the audit later.**
 >
-> **Add: the harness must be interpreted definitions, not application code (T-128).** AOPs, checks, extractors and archetypes are stored and versioned as data the runtime reads. This belongs on this list because **it cannot be retrofitted** — extracting them out of branching code later is a rewrite. Everything in §M of the tech requirements depends on getting this right before the first line.
+> **⚠️ This got materially more expensive with the dental decision.** Childcare data was enrolment records. Dental is PHI, and **Tali already holds SOC 2 Type II with Canadian residency** — which means buyers will ask us for it *by comparison*, not out of diligence. The compliance clock moved from prudent to **blocking**, and it starts the day the controls start operating, not the day we book the auditor.
+>
+> **And: the harness must be interpreted definitions, not application code (T-128).** AOPs, checks, extractors and archetypes stored and versioned as data the runtime reads. On this list because **it cannot be retrofitted** — extracting them from branching code later is a rewrite.
 
 ## 7. Kill-list — what we are deliberately not building
 
 > **Not building, and saying so out loud:**
 >
-> 1. **The other four verticals.** No dental, no insurance brokerage, no mortgage brokerage, no restoration — including for a customer who asks and has money.
-> 2. **Any second childcare block.** Not parent billing, not waitlist management, not staff scheduling, not licensing inspections. **One block.**
-> 3. **A system of record.** We do not store what the centre's existing software stores. We run a path across it.
-> 4. **Ontario, or any second province,** until BC has a signed customer with metrics.
-> 5. **A mobile app.** A simple web app, per v6.0.
-> 6. **Autopilot on anything touching money or a parent.** Permanent human approval, per §3 of the plan.
-> 7. **Integrations nobody asked for.** A connector is built when a pilot customer's actual workflow needs it, never speculatively.
+> 1. **The other four verticals.** No childcare, no insurance brokerage, no mortgage brokerage, no restoration — including for a customer who asks and has money.
+> 2. **Initial claim submission.** Practice management software already does it. We start where the insurer says no.
+> 3. **Any second clinic block.** Not scheduling, not recall, not treatment planning, not the front desk, not patient communication. **The front office is explicitly out — it is where Avoca-class competition lives and it is not our block.**
+> 4. **A system of record.** We do not replace or duplicate the practice management system. We run a path across it.
+> 5. **Clinical anything.** No notes, no scribing, no coding suggestions. That is Tali's ground and it carries a different regulatory burden.
+> 6. **A mobile app.** A simple web app, per v6.0.
+> 7. **Autopilot on anything touching a patient or money.** Permanent human approval, per §3 of the plan.
+> 8. **Integrations nobody asked for.** A connector is built when a pilot customer's workflow needs it, never speculatively.
 >
-> **This list exists because the second block will be requested before the first one has metrics** — usually by a prospect waving a cheque — and a written list is the only thing that survives that conversation.
+**This list exists because the second block will be requested before the first one has metrics** — usually by a prospect waving a cheque — and a written list is the only thing that survives that conversation.
 
 Everything not in the chosen block. Write it down and publish it, because the second block will be requested before the first one has metrics, and the written list is the only thing that survives that conversation.
 
