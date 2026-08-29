@@ -54,6 +54,17 @@ Two consequences. The mechanism is **validated** at serious scale, which is good
 
 It validates the decision to lead with the critical path rather than the front desk. And it is a caution: **inbound handling is not automatically the second block.** If we go there, we go knowing the price ceiling is already set by someone else.
 
+## The competitor class we never named — outsourced services
+
+**In several of our verticals the incumbent is not software. It is an outsourced services firm with published pricing.**
+
+- **Dental billing outsourcing: 4–10% of monthly collections, or $4–12 per claim.** A small practice is reported to save **$47–91K/year** versus hiring in-house.
+- **Healthcare BPO in Canada: $25–45/hour**, priced up specifically for regulatory load. The Canadian BPO market was ~**$31B in 2025**.
+
+**Two consequences.** The sales conversation changes — for a clinic already outsourcing billing, **we displace a known budget line at a known price** rather than creating one, which is an easier sale. And it is a far better **price anchor** than hours saved: they price against the outcome (collections), we price against the cost we remove (hours), and we chose the smaller number.
+
+This also explains why the AI-native services operator we studied benchmarks against **Dentsu** — an agency — rather than against a software company.
+
 ## Adjacent tooling, not competition
 
 **Scribe** ([scribe.com](https://scribe.com/)) has repositioned to *"workflow context for teams & AI agents"* — desktop and browser capture, AI workflow analysis, API and MCP, SOC 2 Type II/HIPAA/GDPR/FERPA, automatic sensitive-data redaction. Competitors Tango (screenshot step-guides) and Guidde (video). **This is a supplier for our procedure-extraction problem, not a rival** — they sell documentation of work; we sell the work being done. Worth watching only if they move from documenting a process to executing one.
