@@ -9,7 +9,10 @@
 
 ## 1. The block
 
-> **Vertical:** **Licensed childcare, British Columbia first.**
+> ### ⛔ CHILDCARE REJECTED BY THE FOUNDER, 2026-08-29 — on the cash-poor objection, which was the risk this sheet itself flagged as fatal.
+> The counterparty analysis below still stands and was the best of the five; it was simply attached to buyers without budget. **There is a real problem in childcare and we are not solving it first.** Live candidates are now **restoration** (uncontested in our landscape, jobs at $10–100K+, carrier as counterparty — the childcare logic minus the fatal flaw) and **dental claim rejection-and-recovery** (budget proven at 4–10% of collections, but Lassie at $47M and Tali already compliant). **The deciding input is access to a live restoration firm.** Retained below as reasoning, not as a decision.
+>
+> **Vertical:** ~~Licensed childcare, British Columbia first.~~ **SUPERSEDED — see above.**
 > **Critical path:** **The monthly provincial funding submission** — CWELCC fee reduction, CCFRI, ECE Wage Enhancement, and the attendance/enrolment reporting they all depend on. One path, four claims that share a data spine.
 > **In one sentence:** *"We take over **the monthly provincial funding submission** for **licensed BC childcare operators**, end to end, and it is done when **the ministry has accepted that month's submission without a correction request.**"*
 

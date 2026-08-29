@@ -313,6 +313,22 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-130** | **The test: time from edge case noticed to edge case handled.** Days means the harness is soft. Weeks means it is not, and staff will begin routing around the product | Research |
 | **T-131** | **Design the substrate up front; let the harness emerge.** Audit trail, residency and evidenced controls are clocks that cannot be started retroactively. The harness can be rebuilt any week | Research |
 
+### M1b. The platform split — how one runtime serves every vertical
+
+> **Founder direction, 2026-08-29: platform-level substrate and harness, with per-vertical deployment.** Right, with one split that has to be named or the platform does not happen.
+
+| Layer | Scope | Why |
+|---|---|---|
+| **Substrate** | **Platform.** Built once, for N tenants and N verticals, from day one | Identical everywhere and cannot be retrofitted |
+| **Harness runtime** — AOP interpreter, allow-list enforcement, state machine, context assembly, exception routing, eval replay | **Platform.** Vertical-agnostic | Nothing in it depends on what the work is |
+| **Harness content** — AOPs, checks, extractors, archetypes | **Per-vertical, and it is data** | This is the only layer that knows what the work is |
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-136** | **T-128 is the mechanism that makes the platform approach possible.** If the harness is code, a new harness is built per vertical and there is no platform. If it is data interpreted by a shared runtime, the runtime is built once and content is *authored* per vertical. **This is the difference between a platform company and a consultancy with good tooling** | Founder |
+| **T-137** | **The rule of two: nothing enters the harness runtime until two verticals need it.** Vertical #1's quirks leaking into shared code is platform pollution, already on the risk list | Founder |
+| **T-138** | **Sequencing — do not build the runtime first.** The runtime cannot be designed from zero verticals, and building the platform before vertical #1 ships is the most common way this strategy fails. **Substrate for N tenants from day one; vertical #1's harness authored as data from day one; the runtime generalised only when vertical #2 asks.** The platform is obtained without being paid for upfront | Founder |
+
 ### M2. The edge-case loop — cadence, owner, and the number that matters
 
 | ID | Requirement | Source |
@@ -320,6 +336,10 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-132** | **A weekly review with a named owner and a fixed slot.** Collection and clustering are automated; what was missing is a rhythm and a person. Top N clusters, same day each week | Research |
 | **T-133** | **Turnaround from cluster to shipped is measured.** If it runs to weeks, staff route around the product and the capture — which the whole org model depends on — degrades | Research |
 | **T-134** | **The health metric for the entire productisation claim: open clusters versus resolved clusters, week over week.** If open is growing, the harness is falling behind the work, and it will fall behind faster with every account added. **Without this number, "edge cases productise us" is a hope rather than a mechanism** | Research |
+| **T-135a** | **Automate the ends, never the middle.** Handling an edge case is three stages, and they have opposite automation rules. **Detection** — that a case went wrong — is fully automated; there is no understanding to be gained from noticing, only cost. **Diagnosis** — *why* it went wrong, what this firm does that we did not model — is **never automated, not early and not ever**; it is the entire asset. **Resolution** — authoring and shipping the change — trends to cheap because it is mechanical once diagnosed. **Automating the ends does not cost customer understanding; it buys the time to do diagnosis properly** | Founder |
+| **T-135b** | **The efficiency is reinvested in depth, not banked as cost.** If clustering reduces 200 anomalies to 12 real ones, the same hours are spent going deeper on the 12 — not one-sixteenth the hours. Without this rule, "stay close to the customer" is a value statement, and value statements lose to headcount budgets | Founder |
+| **T-135c** | **The correctness argument for keeping humans in diagnosis, which is stronger than the intimacy argument.** An automated loop learns from the immediate signal — did the human accept the draft — which measures **agreement, not correctness**; the counterparty's verdict is weeks away. **A loop that closes on agreement alone will converge on being consistently wrong and will look healthy the entire time.** The human in diagnosis is the only thing between us and a system that optimises itself into error | Founder |
+| **T-135d** | **Scope boundary: the edge-case loop maintains the harness. It is not customer contact.** Edge cases reveal where the current AOP is wrong. They never reveal that the *block* is wrong, that a customer is about to churn, or what to build next. **The danger is not the mechanism — it is mistaking the dashboard for the relationship** | Founder |
 | **T-135** | **No forward-deployed engineers — the capture is the forward deployment.** An FDE costs $150–250K loaded against customers paying hundreds to low thousands a month; the arithmetic does not work at our account size. An FDE's real job is noticing what is different about this customer, and **we instrument that rather than staffing it.** One person converts clusters into harness changes. **Caveat: this holds only if capture quality is genuinely good — so capture quality is load-bearing for the org model, not only for the product** | Research |
 
 ## F. Structure
