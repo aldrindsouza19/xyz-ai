@@ -141,6 +141,18 @@ Configuration screens · an AOP editor · a workflow designer · per-customer ch
 
 ---
 
+
+## The authority map as an interface — Module 1, item 3
+
+> **The screens are a rendering of the authority map.** Written before any UI, because otherwise authority becomes an accident of a design session.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **P-49** | **Each authority column implies exactly one surface.** *Must-ask* → an approve / edit / reject surface. *Allowed* → an after-the-fact reveal surface, so nothing the agent did on its own is ever a surprise. *Must-never* → **no surface at all**; it must not appear greyed out, disabled or "available on request", because a visible-but-blocked control reads as a feature we are withholding rather than a line we do not cross | Module 1.3 |
+| **P-50** | **Must-ask names a role, not "a human."** The approver differs by consequence — a billing coordinator on a $40 administrative resubmission, the practice owner on anything above a dollar threshold. **Routing every approval to one person makes approval a rubber stamp within a week** | Module 1.3 |
+| **P-51** | **Where a must-never boundary is reached, the product explains rather than blocks silently.** The agent surfaces *"this claim looks like it was coded wrong — this is for the dentist to decide"* and routes it. A dead end with no explanation reads as a broken product; a routed hand-off reads as judgement | Module 1.3 |
+| **P-52** | **Graduation from must-ask to allowed is visible to the customer before it happens, never after.** The ladder is a trust mechanism, and a permission that widens without the customer noticing destroys exactly the trust it was meant to build | Module 1.3 |
+
 ## Open product questions
 
 - What does the operator see when the agent is in shadow — the proposal, or nothing? Showing it builds trust but invites "why didn't you just do it."

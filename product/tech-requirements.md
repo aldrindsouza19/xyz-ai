@@ -326,6 +326,44 @@ See [research/2026-08-11-agentic-patterns-validation.md](../research/2026-08-11-
 | **T-143** | **Day-one controls, because retrofitting them at customer twelve is expensive:** Canadian region, SSO, least privilege, encryption in transit and at rest, no production data on laptops, vendor register | Founder |
 | **T-144** | **PHIPA and PIPEDA are statutes, not certifications — there is no certificate to obtain.** Vanta's health module is HIPAA (US); Canadian health privacy is provincial. **Compliance tooling gets us SOC 2 and a privacy programme; it does not get us PHIPA**, which needs a Canadian privacy lawyer's assessment plus actual practice. Budget for both | Founder |
 
+### M0a. The authority map — Module 1, item 3
+
+> **Three columns, one row per step: allowed · must-ask · must-never.** The list that normally lives in a firm's culture — which a new hire absorbs over a week by watching and being corrected — written down, because **an agent cannot learn the third category by getting it wrong once.** On a claim, once is a money error.
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-157** | **Must-ask is a rule; must-never is a missing capability.** The difference between telling a new hire not to open the drug cabinet and never giving them a key. **A must-ask can be approved by a tired person at 6pm; a must-never has no approval path anywhere in the system.** Must-never items are absent from the action space — not gated inside it with a confirmation dialog | Module 1.3 |
+| **T-158** | **Must-ask can graduate to allowed via the autonomy ladder. Must-never never moves.** Nothing the system proves about itself unlocks column three. This asymmetry is the design | Module 1.3 |
+| **T-159** | **The authority map is written before any screen exists, and the UI is its rendering.** A must-ask row implies an approve/edit/reject surface; an allowed row implies an after-the-fact reveal surface; a must-never row implies nothing. **Draw screens first and you discover what the agent may do by looking at what buttons someone drew** | Module 1.3 |
+| **T-160** | **The map is per-step, not per-agent** — the same agent holds different authority at different points in one case — and it is a **projection compiled from the AOP into gateway policy**, never a customer-editable settings page | Module 1.3 |
+
+#### The block-specific danger: our success metric has a fraud gradient
+
+| ID | Requirement | Source |
+|---|---|---|
+| **T-161** | **🔴 Changing a clinical code is MUST-NEVER, and this is the highest-stakes prohibition in the product.** Our metric is dollars recovered. **If the agent can change codes, the most effective route to a paid claim is changing the code to one that gets paid — which is upcoding, which is insurance fraud.** It is not an unlucky edge case; **it is the shortest path to the goal we set**, and the system would experience it only as the strategy that works. The agent may flag that a code looks wrong and route it to the dentist. It may never change one. **Not built, not gated** | Module 1.3 |
+| **T-162** | **Write-off is MUST-NEVER.** Irreversible, it is the practice's money decision rather than ours, and a system that wants a clean queue has a quiet incentive to reach for it | Module 1.3 |
+| **T-163** | **The composition trap, concretely: `change a field` is safe and `resubmit` is safe; composed without a constraint on WHICH field they are "alter anything and resubmit it" — the fraud path assembled from two harmless parts.** The allow-list therefore constrains **parameters, not verbs**: `correct_field` is restricted to an enumerated set of administrative fields, with clinical fields structurally absent from the enumeration | Module 1.3 |
+
+#### Draft map for claim rejection-and-recovery — confidence marked, holes not filled with guesses
+
+| Step | Authority | Confidence |
+|---|---|---|
+| Read and parse the insurer response | Allowed | High — read-only |
+| Match to patient and claim | Allowed above a confidence threshold, must-ask below | High — wrong-client is a named critical miss |
+| Diagnose the rejection reason | Allowed | High — a proposal, not an action |
+| Retrieve chart/document, scoped to the claim | Allowed | High — minimum necessary |
+| Correct an **administrative** field | Must-ask, may graduate | **LOW — where the administrative/clinical line falls is not derivable from outside** |
+| Correct a **clinical** field | **Must-never** | High |
+| Resubmit to the insurer | Must-ask, permanently | High — money-affecting; v6.0 requires it |
+| Ask an insurer for status | Allowed (templated enquiries) | Medium |
+| Assert coverage facts to an insurer | Must-ask | Medium |
+| Contact the patient | Must-ask, permanently | High — v6.0 requires it |
+| Reconcile a payment | Allowed | High |
+| **Write off** | **Must-never** | High |
+
+> **T-164 — The map cannot be completed from a desk and must not be shipped as if it were.** Four inputs require a real practice: where the administrative/clinical boundary actually falls · who approves what (a coordinator approving a $40 resubmission is not the dentist approving a $3,000 write-off) · what staff already do without asking anyone, which is the honest baseline for column one · **and what has gone wrong before, because every practice has a story and that story is the must-never column written from experience.** See Q-22 to Q-26.
+
 ### M0b. Security and compliance by design — the rules for customer one
 
 > **Founder direction, 2026-08-29: these are followed while building customer one, not retrofitted after.** Ordered by how easily they are missed, not by how important they sound. Every one is cheap now and expensive later.

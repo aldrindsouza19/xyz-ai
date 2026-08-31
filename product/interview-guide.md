@@ -124,6 +124,19 @@ Not optional — these are the pilot's baseline and the price depends on them.
 
 ---
 
+
+## Filling the authority map — Q-22 to Q-26
+
+> **The four inputs that cannot be derived from outside (T-164).** Ask these in the practice, about their own last three months — never in the abstract.
+
+| ID | Question | What it fills |
+|---|---|---|
+| **Q-22** | *"Walk me through the last claim that came back rejected. What did you change, and did you check with anyone before sending it back?"* | The real **allowed** column — what staff already do without asking is the honest baseline, and it is almost always wider than anyone would state as policy |
+| **Q-23** | *"Which parts of a claim can your billing person change on their own, and which ones need the dentist?"* | **Where the administrative/clinical line actually falls** — the lowest-confidence row in the draft map |
+| **Q-24** | *"Who signs off on a resubmission? Does that change with the dollar amount? Who can write one off?"* | **P-50's role routing.** Listen for the threshold — it is rarely written down and always exists |
+| **Q-25** | *"Tell me about a claim that went out wrong. What happened, and what did you change afterwards?"* | **The must-never column, written from experience rather than from our imagination.** Every practice has this story. It is the single most valuable question on this page |
+| **Q-26** | *"Has an insurer ever come back to you about how something was coded?"* | Whether the **upcoding risk (T-161)** is theoretical here or something they have personally been near. Their reaction also tells you how the prohibition should be explained in the sale |
+
 ## Open interview questions
 
 - How to ask about hours without it feeling like a time-and-motion study — the framing matters more than the question.
