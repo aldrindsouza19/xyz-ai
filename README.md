@@ -7,6 +7,14 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 **Stage:** pre-seed. One prototype built against our own Code Ninjas centre. One customer interview done. Nothing sold.
 **Plan status:** **MASTER-PLAN v6.0** (founder redraft, 2026-08-06) is canonical.
 
+> ### Status, December 2026
+>
+> **Deliberately held, not abandoned.** Design work is complete through [BLOCK-DECISION.md](BLOCK-DECISION.md), the sheet that gates the build. Five of its six lines are filled. The sixth, whether we have permission to submit on the customer's behalf in the chosen vertical, is unverified, and the product's core action depends on it. Building past an unverified permission question was the expensive mistake available here, so the build is held at that gate rather than started on the assumption.
+>
+> What exists: the plan, the design brief and its ten non-negotiables, the three synced build documents in [product/](product/), a verified eight-competitor landscape, one prototype against the founder's own Code Ninjas centre, and one structured customer interview that falsified the primary hypothesis.
+>
+> What does not: a shipped product, a customer, or revenue. **The honest gap is interview volume.** One conversation is not enough to decide on, and round two of that conversation, plus interviews in the remaining verticals, is the next move whenever this resumes.
+
 > ## ⚠️ How to not get misled by this repository
 >
 > This corpus has been through **three products**: a fleet of self-serve tools sold at $29/$19/$12 (v1–v3), a cross-system assistant sold on labour hours (v4–v5), and the current one (v6.0). Older documents are kept because their *reasoning* is often still good, but their product, prices, verticals and competitors are not.
