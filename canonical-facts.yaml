@@ -139,7 +139,7 @@ facts:
       on any upstream rule change.
     stale: []
     depends_on: [policy.no_cross_customer_training, gate.autonomy_graduation, principle.moat_conditions]
-    note: Traces directly to interview 01 - Ivan described the affordability read as the judgment step and asked for a persona model as guidance with the act staying with the broker. This is that, made non-personal and made shareable.
+    note: Traces directly to interview 01 - the founder described the affordability read as the judgment step and asked for a persona model as guidance with the act staying with the broker. This is that, made non-personal and made shareable.
 
   - id: arch.agentic_layer_mechanisms
     value: >
@@ -359,7 +359,7 @@ facts:
   # ---------- FIELD EVIDENCE (interviews/) ----------
   - id: risk.backtest_data_availability
     value: >
-      OPEN RISK against arch.backtest_first. Interview 01 (Rise Above Finance, 2026-08-06): the
+      OPEN RISK against arch.backtest_first. Interview 01 (the financial planning firm, 2026-08-06): the
       firm believes it is "legally not allowed to keep information on the system once the insurance
       is done." If historical client files are purged after placement, the backtest-against-history
       mechanism - currently our strongest pre-sale proof and a written commitment in MASTER-PLAN §7 -
@@ -376,7 +376,7 @@ facts:
 
   - id: evidence.raf_labour_block
     value: >
-      Interview 01 (Rise Above Finance, 2026-08-06, Ivan Chen). The named block, consistent across
+      Interview 01 (the financial planning firm, 2026-08-06, the co-founder). The named block, consistent across
       three separate questions: CLIENT FOLLOW-UP AND DOCUMENT COLLECTION. Free-question answer was
       "client follow up"; time goes to "follow-up with the client, and collecting necessary
       information to fill in the insurance portal to get the quote"; the data chase is "the most
@@ -390,7 +390,7 @@ facts:
       is no urgency for the client"), so the cost is soft and lands on the founders' evenings.
       QUANTIFICATION IS ABSENT - no hours, no wages, no rejection frequency, no two-week-ask answer.
     stale: []
-    note: Two people (Ivan + Jonathan) carry the operational load in a firm of ~8. Adjudication section did not run, so market.vertical_criterion is UNVERIFIED for this account.
+    note: Two people (the founder + the other partner) carry the operational load in a firm of ~8. Adjudication section did not run, so market.vertical_criterion is UNVERIFIED for this account.
 
   - id: evidence.raf_systems
     value: >
@@ -400,7 +400,7 @@ facts:
       Office: GMAIL / GOOGLE WORKSPACE, NOT Microsoft 365 (our O365 prior for professional services
       was wrong - ask, never assume). E-sign: Zoho Sign / DocuSign. Accounting: QuickBooks. Marketing
       and calendar: Zoho. No Power Automate. SOPs EXIST, keyed to product x client age/setup.
-      CREDENTIALS: Ivan holds and manages them - no dealer, MGA or head-office gatekeeper, which is
+      CREDENTIALS: the founder holds and manages them - no dealer, MGA or head-office gatekeeper, which is
       the OPPOSITE of the D8 franchise-portal blocker and makes this an easier first customer than
       our own dojo on access. No system of record to displace means L1 is greenfield here and
       "integrate, don't compete" barely applies.
@@ -487,7 +487,7 @@ facts:
       01 ("the action taken here must be solely done by the insurance broker").
     stale: []
     depends_on: [market.vertical_criterion, arch.backtest_first]
-    note: Ivan also cautioned the judgment step is NOT uniform across brokers, so do not extend the standardisation claim from the PROCEDURE to the DECISION.
+    note: the founder also cautioned the judgment step is NOT uniform across brokers, so do not extend the standardisation claim from the PROCEDURE to the DECISION.
 
   - id: metric.package_coverage_on_arrival
     value: >
@@ -701,16 +701,16 @@ facts:
       results: 12-15 hrs/week saved; a 20-minute process cut to under 5.
       OVERLAP WITH OUR WEDGE IS PARTIAL AND REAL: follow-up drafting, intake forms and application
       fill are inside the block interview 01 named. HYPOTHESISED DIFFERENCE, UNVERIFIED: Focal's
-      primitive is the MEETING and it hands the advisor a prepared file, whereas the block Ivan
+      primitive is the MEETING and it hands the advisor a prepared file, whereas the block the founder
       described runs over the following DAYS (chasing documents across email/text/WhatsApp, then the
       carrier portal work), and we see no evidence of an autonomy ladder, shadow mode, backtesting or
-      first-pass-acceptance measurement. DO NOT ASSUME THE GAP - ask Ivan whether he has seen or
+      first-pass-acceptance measurement. DO NOT ASSUME THE GAP - ask the founder whether he has seen or
       tried Focal. That is a free competitive read and it is now on the round-2 agenda.
     stale: []
     note: >
       Also a positive signal - someone raised $5M for this exact buyer, which validates the vertical
       the same way Lassie and Probook validate the thesis. What it removes is the claim that nobody
-      is here yet. UPDATE 2026-08-06: Ivan Chen sent Focal to us himself, which answers round-2 item 8
+      is here yet. UPDATE 2026-08-06: the co-founder sent Focal to us himself, which answers round-2 item 8
       in part - he is AWARE. Still unknown, and now the first question of round 2: is he flagging it,
       evaluating it, or already using it. Traction is dealer-level (advisors at Manulife, IPC,
       Financial Horizons, IA Private Wealth, Designed Wealth Management, WorldSource, CI Financial),

@@ -1,7 +1,7 @@
 # Focal — teardown
 
 **2026-08-06 · [meetwithfocal.com](https://meetwithfocal.com/) · Desk research from public materials**
-**Why this file exists:** Focal is the closest competitor found to date, it sits in the vertical we were about to enter first, in our own country — and **Ivan Chen, our candidate first customer, sent it to us himself.**
+**Why this file exists:** Focal is the closest competitor found to date, it sits in the vertical we were about to enter first, in our own country — and **the co-founder, our candidate first customer, sent it to us himself.**
 > 📄 **Competitor teardown, still accurate.** Note v6.0 also names Pace, Strala, Anterior, Tali and TaxGPT — **none of those five has been verified by us** (`fact.competitors_v6_UNVERIFIED`).
 
 
@@ -31,7 +31,7 @@ We do not get to out-message that. It is our sentence, said first, by a funded c
 | **Follow-up** | Drafts post-meeting client emails; writes back into CRM |
 | **Guardrails** | *"Human-in-the-loop guardrails"* |
 | **Advice/coaching** | Proactive client recommendations; performance coaching grounded in behavioural-finance research |
-| **Integrations** | **130+**, incl. Salesforce, Redtail, Microsoft Dynamics 365, MoneyGuide, eMoney, Conquest, Dropbox and **Zoho CRM** — the CRM Rise Above actually runs. Plus an API for custom workflows |
+| **Integrations** | **130+**, incl. Salesforce, Redtail, Microsoft Dynamics 365, MoneyGuide, eMoney, Conquest, Dropbox and **Zoho CRM** — the CRM this firm actually runs. Plus an API for custom workflows |
 | **Enterprise** | Custom integrations *"tailored to your unique workflows"*; dedicated managed support (private Slack channel, extended hours, incident response) |
 | **Claimed results** | 10+ hrs/week; customers reporting **12–15 hrs/week**; one 20-minute process cut to under 5 minutes |
 
@@ -75,7 +75,7 @@ There is one honest piece of good news: the *first two weeks* of the plan do not
 
 **Where we may still be distinct** — recorded as hypotheses, because differentiating on a competitor's assumed roadmap is the weakest kind of claim:
 
-1. **Their centre of gravity is the meeting.** Everything flows from a conversation they capture. The block Ivan actually described starts *after* the meeting and runs for days — chasing documents out of a client across email, text and WhatsApp — and then the per-carrier portal work. We have seen no evidence Focal touches that.
+1. **Their centre of gravity is the meeting.** Everything flows from a conversation they capture. The block the founder actually described starts *after* the meeting and runs for days — chasing documents out of a client across email, text and WhatsApp — and then the per-carrier portal work. We have seen no evidence Focal touches that.
 2. **The renewal loop** (carrier email → explain to client → client challenges → query the carrier → one week to respond) is not a meeting and does not appear in anything they publish.
 3. **No evidence of an autonomy ladder** beyond "human-in-the-loop guardrails" — no shadow mode, no earned autonomy per workflow, no blast-radius split.
 4. **No evidence of adjudication measurement** — nothing about backtesting against completed files or first-pass acceptance by a counterparty.
@@ -89,11 +89,11 @@ Items 3–5 are our architecture, and they are only advantages if a customer val
 
 **Immediately:**
 
-- **Round-2 item 8 is partly answered before we ask it.** Ivan is aware of Focal and sent it to us unprompted. That rules out "distribution here is untouched." What it does *not* tell us is which of three things is true, and this is now the first question of round 2: is he flagging it as *"someone is doing what you described"*, is he *evaluating it*, or is he *already using it*? Ask directly.
+- **Round-2 item 8 is partly answered before we ask it.** the founder is aware of Focal and sent it to us unprompted. That rules out "distribution here is untouched." What it does *not* tell us is which of three things is true, and this is now the first question of round 2: is he flagging it as *"someone is doing what you described"*, is he *evaluating it*, or is he *already using it*? Ask directly.
 - **The claim that nobody occupies this space in Canadian financial advice is dead**, and MASTER-PLAN §3 says so.
 
 **Strategically — this is a founder decision, opened as D13.** Insurance and financial planning was chosen as an early vertical on the counterparty criterion. Focal now sits in it with the compliance bar cleared, dealer-level distribution, an identical message, and overlapping features. Meanwhile **restoration** — the vertical with the strongest adjudication signal we identified (the supplement is a money decision made by a third party on every job), no equivalent competitor found, and no PIPEDA-grade personal-data burden — has nobody in it that we have found.
 
-That is not a reason to walk away from Ivan. He remains the best available context source, the access is clean, and the relationship is real. It is a reason to ask whether he is **customer #1 or design partner #1**, which are different commitments with different costs.
+That is not a reason to walk away from the founder. He remains the best available context source, the access is clean, and the relationship is real. It is a reason to ask whether he is **customer #1 or design partner #1**, which are different commitments with different costs.
 
 **Sources:** [Focal](https://meetwithfocal.com/) · [enterprise](https://meetwithfocal.com/enterprise) · [funding announcement](https://www.businesswire.com/news/home/20251009584071/en/Focal-Raises-$5M-to-Redefine-Advisor-Productivity-With-AI-Powered-Meetings-Performance-Coaching-and-Workflow-Automation) · [InvestmentNews](https://www.investmentnews.com/fintech/focal-raises-5m-to-bring-ai-automation-to-financial-advisors-workflows/262467) · [Fintech.ca profile](https://www.fintech.ca/2026/06/30/how-focal-ai-is-giving-canadian-financial-advisors-their-time-back/)

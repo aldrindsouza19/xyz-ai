@@ -72,7 +72,7 @@ XYZ takes over one high-volume, high-friction block of administrative work in a 
 - **D6** the ask · **D7** DojoOS outcomes (still unpublished) · **D9** buyer-facing document · **D10** the name — "XYZ" is Block's NYSE ticker, and Block owns Square
 - ~~Verify the five new competitors~~ **Done.** All eight are real and accurately described ([landscape](competitors/landscape.md)). Two findings came out of it: **Tali AI sits in our first-listed vertical**, in Canada, with SOC 2 Type II and Canadian data residency already in place — the Focal situation repeating — and **Pace owns the AOP mechanism** at $46M and 250,000+ completed workflows.
 - **Validate the 20% pricing rule** and the average-hours figure it multiplies. Neither is established.
-- **Round 2 with Rise Above Finance** — round 1 produced no hours, no dollars, and no answer to the two-week ask.
+- **Round 2 with the financial planning firm** — round 1 produced no hours, no dollars, and no answer to the two-week ask.
 
 ---
 

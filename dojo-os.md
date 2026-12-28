@@ -5,9 +5,9 @@
 
 ## What actually exists
 
-A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director ($55–75K/yr) at Code Ninjas Coquitlam (#15 of 67 nationally; $32K/mo revenue; the diagnosed problem: 91st-percentile lead generation, 34th-percentile conversion — "the best marketer and worst closer in the network").
+A working system, not a document: **~17,300 lines of Python** (FastAPI backend), a 6-page Command Center frontend (Vite/TS), a Discord bot for instructor input, and a 113KB product strategy plus a 30KB business strategy. Built to replace a departing center director (a full-time salary) at Code Ninjas Coquitlam (a centre with strong lead generation and weak conversion — "the best marketer and worst closer").
 
-**Architecture as built:** 8 planned agents (Sales, Student Experience, Marketing, KPI, Operations, Communications, Research, Finance Orchestrator — five implemented in code), running on a Mac Mini at ~$65/mo opex. Three knowledge layers: **5,200+ ChromaDB passages from 15 franchise playbooks + IMPACT curriculum + 20 CD knowledge-transfer files** (the SOP layer); a structured data cache (51 months of KPIs, 1,450 student records, 963 attrition records with causes, ads history); and per-agent memory. Governance that independently converges on xyz-ai's instincts: **every factual claim must cite a playbook page; every recommendation carries a confidence score; every action is logged; owner approval gates output; a conflict hierarchy (Finance wins) resolves inter-agent disputes.** Learning: corrections become permanent rules; overrides and quick-approvals are implicit signals; insights propagate cross-agent; weekly self-review.
+**Architecture as built:** 8 planned agents (Sales, Student Experience, Marketing, KPI, Operations, Communications, Research, Finance Orchestrator — five implemented in code), running on a Mac Mini at ~$65/mo opex. Three knowledge layers: **several thousand retrieval passages drawn from the franchisor's operating playbooks, curriculum and handover material** (the SOP layer); a structured data cache (several years of operational KPIs, student records and attrition records with causes, plus ads history); and per-agent memory. Governance that independently converges on xyz-ai's instincts: **every factual claim must cite a playbook page; every recommendation carries a confidence score; every action is logged; owner approval gates output; a conflict hierarchy (Finance wins) resolves inter-agent disputes.** Learning: corrections become permanent rules; overrides and quick-approvals are implicit signals; insights propagate cross-agent; weekly self-review.
 
 ## Why this matters to xyz-ai — the two projects converge from opposite directions
 
@@ -27,8 +27,8 @@ A working system, not a document: **~17,300 lines of Python** (FastAPI backend),
 ## What DojoOS adds to the evidence base (things no deck can fake)
 
 - **Customer #0 already exists and predates the strategy** — the founder built and specced this for his own P&L before the master plan was written. Phase 0 is not a plan; it partially already happened.
-- **Real context corpus:** the Knowledge-Extraction Questionnaire + 20 CD-transfer files = the manual trust-boundary/SOP capture the tools would automate; 963 attrition records with causes = a native E0-adjacent dataset for THIS business.
-- **The ROI frame franchisees understand:** $780/yr system vs $55–75K/yr director-replacement — the wages anchor, stated in a franchisee's own language.
+- **Real context corpus:** the Knowledge-Extraction Questionnaire + 20 CD-transfer files = the manual trust-boundary/SOP capture the tools would automate; attrition records with causes = a native E0-adjacent dataset for THIS business.
+- **The ROI frame franchisees understand:** $780/yr system vs a full-time salary director-replacement — the wages anchor, stated in a franchisee's own language.
 - **PII discipline already present** (.pii-vault, anonymized data symlink) — the posture xyz-ai's DPA requires.
 
 ## Honest tensions to resolve before DojoOS v2 ships beyond the founder's dojo

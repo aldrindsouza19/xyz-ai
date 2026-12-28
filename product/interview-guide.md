@@ -5,7 +5,7 @@
 >
 > **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
 
-**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, Rise Above Finance
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, the financial planning firm
 
 ---
 
@@ -54,12 +54,12 @@ For each group: what it is, why we need it, and the question that fills it.
 ### 5. Timers
 *What each case is waiting on, since when, and when to chase.*
 > **Ask:** "When you're waiting on someone, how long before you chase? Is that a rule, a feeling, or a deadline someone else set? What happens if it's late — does anything actually go wrong?"
-> **Watch for:** *"there's no urgency"* — Ivan's answer. Soft deadlines mean the value is cycle time, not penalty avoidance, and that changes the pitch.
+> **Watch for:** *"there's no urgency"* — the founder's answer. Soft deadlines mean the value is cycle time, not penalty avoidance, and that changes the pitch.
 
 ### 6. Decisions
 *Every proposal, what the human did with it, and why.*
 > **Ask:** "Where in this do you use judgment that you wouldn't want handed to anyone junior?"
-> **Watch for:** the step they protect. That step is guidance-only forever. Ivan's was the affordability read.
+> **Watch for:** the step they protect. That step is guidance-only forever. the founder's was the affordability read.
 
 ### 7. Mode and meters
 *Autonomy level per step; cycle time and exception minutes.*

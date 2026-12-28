@@ -5,7 +5,7 @@
 >
 > **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
 
-**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, Rise Above Finance
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, the financial planning firm
 
 ---
 
@@ -15,7 +15,7 @@
 
 | ID | Requirement | Source |
 |---|---|---|
-| **T-01** | Entity registry is a separate table from cases. One entity → many cases over time (Ivan's client applies for life *and* critical illness; a centre submits twelve times a year) | M1.1, QA |
+| **T-01** | Entity registry is a separate table from cases. One entity → many cases over time (the founder's client applies for life *and* critical illness; a centre submits twelve times a year) | M1.1, QA |
 | **T-02** | An entity carries **many typed external identifiers** — email, phone, policy number, ministry/practice number, counterparty account ref — each with `source`, `confidence`, `verified_at`. Many-to-one, and none of them is *the* identity | QA |
 | **T-03** | **Internal IDs are opaque.** No meaning encoded in the identifier — not the product, not the path, not the year. State lives in fields. Encoded IDs always break when the process changes | QA |
 | **T-04** | **One case = one adjudication event.** If the counterparty renders a separate verdict, it is a separate case. Related cases link through typed relationships (`parent_of`, `supersedes`, `related_to`) — a restoration supplement is a child case, not a state | QA |

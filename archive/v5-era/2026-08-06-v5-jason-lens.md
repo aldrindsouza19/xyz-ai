@@ -35,7 +35,7 @@ So the document with "for the founding team" in the header is still a well-writt
 
 §4 says, in bold: *"What we owe every reader and do not yet publish…"* He read a version of that sentence in v4.1 too.
 
-His line would be that writing "we owe you numbers" twice is worse than writing it once, because the second time it stops reading as candour and starts reading as a habit. **Either produce the table or stop putting DojoOS forward as evidence.** It is the only real asset in the document and it is still described entirely in inputs — 51 months of data, 1,450 records, $65 a month — none of which is an outcome.
+His line would be that writing "we owe you numbers" twice is worse than writing it once, because the second time it stops reading as candour and starts reading as a habit. **Either produce the table or stop putting DojoOS forward as evidence.** It is the only real asset in the document and it is still described entirely in inputs — several years of data, a few thousand records, a low monthly opex — none of which is an outcome.
 
 **Verdict: real. This is D7 and it has been open since the cold-read panel.**
 
@@ -63,7 +63,7 @@ The counter is real — in a regulated trade you cannot retrofit governance, and
 
 This is the strongest objection available against v5.0 and **there is no answer in the document.** The honest answers, none of which are written down yet:
 
-- The work is not only chasing. It is knowing *which* documents this product and this client's age and situation require (Ivan has a written procedure for that), assembling them, checking them for completeness, and keeping the case moving. The reminder is the visible tip.
+- The work is not only chasing. It is knowing *which* documents this product and this client's age and situation require (the founder has a written procedure for that), assembling them, checking them for completeness, and keeping the case moving. The reminder is the visible tip.
 - Time-to-complete is measurable and probably the real value: if a file closes in nine days instead of twenty-four, the firm places more business with the same two people.
 - But **we do not have that number**, because round 1 produced no hours, no cycle times, and no closure rates.
 
@@ -81,9 +81,9 @@ There is no answer to that in the document either. The real one is the founder-m
 
 ### G. Smaller things he would flag
 
-- **§2's staff examples are invented.** *"The Patel medical came back"* is a plausible sentence nobody has said to us. Ivan's actual channels are email, text and WhatsApp — **with the client, not the staff.** The one-interface story is told from the staff side, but the interview says the chasing happens on the client side. Worth checking whether the interface story survives contact with the workflow.
+- **§2's staff examples are invented.** *"The Patel medical came back"* is a plausible sentence nobody has said to us. the founder's actual channels are email, text and WhatsApp — **with the client, not the staff.** The one-interface story is told from the staff side, but the interview says the chasing happens on the client side. Worth checking whether the interface story survives contact with the workflow.
 - **§7 still has no price and no raise.** He is not an investor and he noticed last time.
-- **§3's third property — "the same specification applies to every firm"** — is contradicted by our own interview, where Ivan said the judgment step is *not* uniform across brokers. §3 covers this ("what differs between firms is smaller") but a careful reader who has seen the interview will spot the tension.
+- **§3's third property — "the same specification applies to every firm"** — is contradicted by our own interview, where the founder said the judgment step is *not* uniform across brokers. §3 covers this ("what differs between firms is smaller") but a careful reader who has seen the interview will spot the tension.
 - **"One interface instead of a stack of logins"** is good. He would like it.
 
 ---

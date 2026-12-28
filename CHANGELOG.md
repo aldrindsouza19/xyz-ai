@@ -2,6 +2,18 @@
 
 Every change to a canonical fact. Newest first. See [CLAUDE.md](CLAUDE.md) for the procedure.
 
+## [3.2] — 2026-12-28 · Sanitised for public release
+
+### Confidentiality
+No canonical fact changed. This pass removes material that belongs to third parties or is private business data, so the repository can be public.
+
+- **Interview 01 anonymised.** The subject, their co-founder, a named member of staff and the firm are no longer identified; the firm's tagline, founding year, provinces served, client count, team size and the subject's employer history are removed. Quote attributions changed to `> Founder:`. The file is renamed `interviews/2026-08-06-financial-planning-firm.md`. Every finding, quote and verdict is preserved — only the identity is gone.
+- **Raw interview notes deleted** (`...-RAW-notes.docx`). A binary cannot be reliably redacted, and the sanitised markdown carries the content that mattered.
+- **Private business metrics removed** from `dojo-os.md` and the v5 archive: monthly revenue, network ranking, conversion percentiles, a salary band, and exact record counts. The architecture and the argument are unchanged.
+- **Franchisor material de-identified**: the named curriculum and the playbook and handover file counts are now described generically.
+
+Both linters pass. Prior commits still contain the original text; history has not been rewritten.
+
 ## [3.1] — 2026-08-06 · Repo cleaned; review absorbed; the block-decision sheet
 
 ### Cleanup
@@ -96,7 +108,7 @@ Founder: *"this is old from v3."* Correct, and it was still doing work in five l
 
 ## [1.11] — 2026-08-06 · Focal teardown: the compliance bar is the entry ticket, and it is uncosted
 
-Ivan Chen sent us Focal himself. Full feature and security teardown in **[competitors/focal.md](competitors/focal.md)** (new `competitors/` directory).
+the co-founder sent us Focal himself. Full feature and security teardown in **[competitors/focal.md](competitors/focal.md)** (new `competitors/` directory).
 
 ### The finding that matters most is not a feature
 - `risk.compliance_bar_regulated_verticals` — Focal's published posture is the standard we would be measured against: **SOC 2 Type II** (continuously monitored via Vanta), SEC/FINRA/OPC/PIPEDA alignment, AES-256 + TLS 1.2+, Azure, **a dedicated data centre in Toronto** for Canadian data residency, a published commitment that **no customer data is ever used to train or fine-tune models**, **no meeting audio or video ever stored**, and a **visible** meeting bot designed so consent is implied under PIPEDA — which they then turn offensively on botless competitors.
@@ -107,14 +119,14 @@ Ivan Chen sent us Focal himself. Full feature and security teardown in **[compet
 Advisors at **Manulife, IPC, Financial Horizons, IA Private Wealth, Designed Wealth Management, WorldSource and CI Financial.** In Canadian advice the dealer often approves the advisor's stack — the D8 gatekeeper problem, with a competitor already inside it. And their founder's line is ours, said first: ***"They didn't need another tool, they needed their time back."*** We do not get to out-message that.
 
 ### Feature overlap, honestly
-Real: follow-up email drafting, intake forms, **application auto-fill**, KYC/onboarding, data extraction, CRM write-back, **Zoho** integration, *"form-filling and data entry on autopilot"* with *"human-in-the-loop guardrails"*, and **400+ fields auto-populated in Conquest from a conversation**. Possibly distinct, recorded as hypotheses rather than differentiators: their centre of gravity is the *meeting* while Ivan's block runs over the following *days* (document chase across email/text/WhatsApp, then per-carrier portals); the renewal loop; the autonomy ladder; adjudication measurement; gap tools.
+Real: follow-up email drafting, intake forms, **application auto-fill**, KYC/onboarding, data extraction, CRM write-back, **Zoho** integration, *"form-filling and data entry on autopilot"* with *"human-in-the-loop guardrails"*, and **400+ fields auto-populated in Conquest from a conversation**. Possibly distinct, recorded as hypotheses rather than differentiators: their centre of gravity is the *meeting* while the founder's block runs over the following *days* (document chase across email/text/WhatsApp, then per-carrier portals); the renewal loop; the autonomy ladder; adjudication measurement; gap tools.
 
 ### Added
-- **D13 — is insurance/financial planning still vertical #1?** We chose it on the counterparty criterion before knowing what was in it. **Restoration** is on our own list with the strongest adjudication signal of the five (the supplement is a third-party money decision on every job), **no equivalent competitor found**, and none of the PIPEDA-grade data burden. Options: insurance anyway and start the compliance clock now; restoration first with **Ivan as design partner #1 rather than customer #1**; or franchise first as originally sequenced. Decide after round 2.
+- **D13 — is insurance/financial planning still vertical #1?** We chose it on the counterparty criterion before knowing what was in it. **Restoration** is on our own list with the strongest adjudication signal of the five (the supplement is a third-party money decision on every job), **no equivalent competitor found**, and none of the PIPEDA-grade data burden. Options: insurance anyway and start the compliance clock now; restoration first with **the founder as design partner #1 rather than customer #1**; or franchise first as originally sequenced. Decide after round 2.
 - **MASTER-PLAN §7** — the security bar added to the risk paragraph, with the clock stated: SOC 2 Type II cannot be bought in the quarter it is needed, and which vertical we lead with determines when that clock starts.
 
 ### Round-2 item 8 is partly pre-answered
-Ivan is **aware**. That kills "distribution here is untouched." The open question, now first on the round-2 agenda: is he *flagging* it, *evaluating* it, or *already using* it.
+the founder is **aware**. That kills "distribution here is untouched." The open question, now first on the round-2 agenda: is he *flagging* it, *evaluating* it, or *already using* it.
 
 ## [1.10] — 2026-08-06 · Focal found: the closest competitor yet, in vertical #1
 
@@ -124,7 +136,7 @@ Founder surfaced [Focal](https://meetwithfocal.com/). It matters more than anyth
 - `fact.focal_insurance` — *"The AI Assistant for Canadian Financial Advisors."* $5M raised (Oct 2025). Promises *"10+ hours every week"*; customers report 12–15. It captures the client meeting, extracts structured fields, **completes intake forms, auto-fills applications**, drafts client emails, runs KYC/onboarding, and syncs into the advisor's AMS and CRM. 130+ integrations **including Zoho CRM — which is exactly what interview 01's brokerage runs.** SOC 2 Type II, PIPEDA-aligned. Its investors are named Canadian and US advisors (Jason Pereira/Woodgate, Jamie Hopkins, Michael Batnick/Ritholtz), which is **industry distribution we do not have.**
 
 ### What it means, stated honestly
-**The overlap with our wedge is partial and real.** Follow-up drafting, intake forms and application fill sit inside the block Ivan named. The claim that nobody occupies this space in Canadian financial advice is gone.
+**The overlap with our wedge is partial and real.** Follow-up drafting, intake forms and application fill sit inside the block the founder named. The claim that nobody occupies this space in Canadian financial advice is gone.
 
 **The difference we think we have is unverified and must not be assumed.** Focal's primitive is the *meeting* — it hands the advisor a prepared file. The block interview 01 described runs over the following *days*: chasing documents out of a client across email, text and WhatsApp, then the carrier-portal work. We also see no evidence of an autonomy ladder, shadow mode, backtesting against adjudicated history, or first-pass-acceptance measurement. That is a hypothesis about a competitor's roadmap, which is the weakest kind of differentiation until tested.
 
@@ -132,7 +144,7 @@ Founder surfaced [Focal](https://meetwithfocal.com/). It matters more than anyth
 
 ### Changed
 - **MASTER-PLAN §3** — Focal added to the competitive map with the overlap stated plainly and the hypothesised gap explicitly flagged as unverified, rather than asserted as a differentiator.
-- **interviews/2026-08-06-rise-above-finance.md** — round-2 agenda item 8: *ask Ivan about Focal directly.* His answer is a free competitive read. Never heard of it → distribution is still open. Tried and dropped it → the reason is our specification. Using it → the block we picked is already partly served and we need a different entry point.
+- **interviews/2026-08-06-financial-planning-firm.md** — round-2 agenda item 8: *ask the founder about Focal directly.* His answer is a free competitive read. Never heard of it → distribution is still open. Tried and dropped it → the reason is our specification. Using it → the block we picked is already partly served and we need a different entry point.
 - **OPEN-DECISIONS D12** — competitive caveat added. Focal does not disqualify the account; it raises the bar on what we must do that Focal does not, and makes round 2 more urgent.
 
 ## [1.9] — 2026-08-06 · Repo reorganised; first customer interview recorded
@@ -142,12 +154,12 @@ Everything describing the superseded $29-per-tool product moved to **`archive/to
 
 New `interviews/` directory for field evidence, one file per conversation.
 
-### Added — interview 01: Rise Above Finance (Ivan Chen), insurance / financial planning
+### Added — interview 01: the financial planning firm (the co-founder), insurance / financial planning
 - `evidence.raf_labour_block` — **the block, named and confirmed three ways: client follow-up and document collection.** Free-question answer was *"client follow up"*; the week goes to *"follow-up with the client, and collecting necessary information to fill in the insurance portal"*; the data chase is *"the most tedious part."*
-- **Our primary hypothesis is partly falsified, and the reason is product-shaping.** We predicted multi-carrier *packaging*. Ivan: *"when he enters the numbers into the system, he understands the client — whether they can afford this or not… this is where they tweak the numbers."* **Quoting is where the judgment lives**, so the persona/affordability model is L3 guidance only and the act stays with the broker — a customer stating our trust boundary for us, unprompted. Second candidate workflow: the **renewal loop** (carrier email → advisor explains → client challenges → advisor queries carrier → **one week** to respond), all drafts, low blast radius.
-- `evidence.raf_systems` — one portal per carrier entered manually; **no system of record** (Zoho CRM is leads only, documents on Google Drive, follow-up across email/WhatsApp/text); **Gmail, not Microsoft 365 — our O365 prior for professional services was wrong, so ask, never assume**; Zoho Sign/DocuSign, QuickBooks; SOPs exist keyed to product × client age/setup; and **Ivan owns every credential**, which is the opposite of the D8 franchise-portal blocker.
+- **Our primary hypothesis is partly falsified, and the reason is product-shaping.** We predicted multi-carrier *packaging*. the founder: *"when he enters the numbers into the system, he understands the client — whether they can afford this or not… this is where they tweak the numbers."* **Quoting is where the judgment lives**, so the persona/affordability model is L3 guidance only and the act stays with the broker — a customer stating our trust boundary for us, unprompted. Second candidate workflow: the **renewal loop** (carrier email → advisor explains → client challenges → advisor queries carrier → **one week** to respond), all drafts, low blast radius.
+- `evidence.raf_systems` — one portal per carrier entered manually; **no system of record** (Zoho CRM is leads only, documents on Google Drive, follow-up across email/WhatsApp/text); **Gmail, not Microsoft 365 — our O365 prior for professional services was wrong, so ask, never assume**; Zoho Sign/DocuSign, QuickBooks; SOPs exist keyed to product × client age/setup; and **the founder owns every credential**, which is the opposite of the D8 franchise-portal blocker.
 - `risk.backtest_data_availability` — ⚠️ **an open risk against `arch.backtest_first`.** The firm believes it is *"legally not allowed to keep information on the system once the insurance is done."* If true, the backtest-against-history mechanism — our strongest pre-sale proof and a written commitment in MASTER-PLAN §7 — may not exist in this vertical. **Explicitly recorded as unverified**: advisor record-keeping rules usually *require* multi-year retention, so this may be a carrier-portal restriction, a dealer policy or a practice rather than a legal purge. Three checks before concluding: the actual rule and who issued it; whether a metadata-only backtest suffices; whether R1 shadow substitutes as the pre-trust evidence path.
-- **D12** — is Rise Above the first external design partner? Recommendation: round 2 with Jonathan present first; treat them as co-development partner and context source before revenue customer.
+- **D12** — is this firm the first external design partner? Recommendation: round 2 with the other partner present first; treat them as co-development partner and context source before revenue customer.
 
 ### Noted honestly
 Round 1 produced no hours, no wages, no rejection frequency, no willingness-to-pay and **no recorded answer to the two-week ask**; the adjudication section never ran, so `market.vertical_criterion` is unverified for this account. The pain also has **no external deadline** — *"there is no urgency for the client"* — which makes it a soft cost that converts to purchase less reliably than a hard one. Round 2 agenda is in the interview file.

@@ -5,7 +5,7 @@
 >
 > **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
 
-**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, Rise Above Finance
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, the financial planning firm
 
 ---
 
@@ -83,7 +83,7 @@
 
 | ID | Requirement | Source |
 |---|---|---|
-| **P-26** | **The edit is the capture.** Ivan adds "two years of tax returns" to the checklist and saves. That is the whole required interaction — the typed diff is recorded silently | QA |
+| **P-26** | **The edit is the capture.** the founder adds "two years of tax returns" to the checklist and saves. That is the whole required interaction — the typed diff is recorded silently | QA |
 | **P-27** | **Reason capture is one tap, after the save, and dismissible.** A small row of preset chips — *missing for this client type · client-specific · the counterparty requires it · our firm always does this · other*. Never a form, never a blocker. This is what supplies the reason code that makes clustering fast | QA |
 | **P-28** | **If they tap "our firm always does this", offer the private rule inline**: *"Always add this for self-employed clients? [Yes, for our firm] [Just this case]"*. Bounded private-rule registration at the exact moment of intent — the only moment they will ever be willing to do it | QA |
 | **P-29** | An **Improvements view** shows what this firm has changed or flagged, its status, and what shipped. Grouped by outcome, not by ticket. It is a contribution record, not a support queue | QA |
