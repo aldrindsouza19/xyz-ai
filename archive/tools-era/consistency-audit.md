@@ -7,9 +7,9 @@
 # Internal Consistency Audit — Three-Document Cross-Check
 
 Files audited (all read in full):
-- `/Users/aldrindsouza/Personal/research/small-software-platform/master-plan-v3.md` (283 lines)
-- `/Users/aldrindsouza/Personal/research/small-software-platform/product-technical-spec.md` (1,764 lines)
-- `/Users/aldrindsouza/Personal/research/small-software-platform/investor-panel-verdict.md` (284 lines)
+- `~/research/small-software-platform/master-plan-v3.md` (283 lines)
+- `~/research/small-software-platform/product-technical-spec.md` (1,764 lines)
+- `~/research/small-software-platform/investor-panel-verdict.md` (284 lines)
 
 Section references below use the spec's **document-level section** (1–6) plus its **in-section subsection**, written as `Sec1 §7.2`, because the spec reuses subsection numbers across all six sections — which is itself finding #14.
 

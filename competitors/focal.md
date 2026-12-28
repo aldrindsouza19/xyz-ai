@@ -37,7 +37,7 @@ We do not get to out-message that. It is our sentence, said first, by a funded c
 
 **Traction is the uncomfortable part.** Advisors at **Manulife, IPC, Financial Horizons, IA Private Wealth, Designed Wealth Management, WorldSource Wealth Management and CI Financial.** Those are the large Canadian dealers and managing general agencies. In Canadian advice the dealer frequently dictates or approves the technology an advisor may use — which is the same gatekeeper problem as D8, and Focal is already inside it.
 
-Their investors are named industry figures (Jason Pereira of Woodgate, Jamie Hopkins, Michael Batnick of Ritholtz). Per Lassie's own account, distribution in this kind of vertical runs through associations and peer networks rather than cold outreach. Focal bought exactly that.
+Their investors are named industry figures (the cold reader Pereira of Woodgate, Jamie Hopkins, Michael Batnick of Ritholtz). Per Lassie's own account, distribution in this kind of vertical runs through associations and peer networks rather than cold outreach. Focal bought exactly that.
 
 ---
 

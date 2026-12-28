@@ -12,7 +12,18 @@ No canonical fact changed. This pass removes material that belongs to third part
 - **Private business metrics removed** from `dojo-os.md` and the v5 archive: monthly revenue, network ranking, conversion percentiles, a salary band, and exact record counts. The architecture and the argument are unchanged.
 - **Franchisor material de-identified**: the named curriculum and the playbook and handover file counts are now described generically.
 
-Both linters pass. Prior commits still contain the original text; history has not been rewritten.
+**Second pass.** A full scan found material the first pass missed:
+
+- **Three further real people de-attributed** in `FEEDBACK-LOG.md` — a cold reader, another franchise owner and a contact are now described by role. A verbatim message quoted from a private owners' channel is replaced by a paraphrase; the channel is no longer identified.
+- **A verbatim customer quote removed** from `DESIGN-BRIEF.md` §233 and replaced by its substance.
+- **Vendor and terms-of-service material rewritten** in `dojo-os.md`: three named vendors and the description of how their systems were being read are gone, as is a line characterising the integration's terms position.
+- **A third party's authenticated console path removed** from the v5 archive.
+- **Fact IDs renamed** `evidence.raf_*` → `evidence.field01_*`, and the `RAF` source key → `FIELD-01`, across the registry, the changelog and all three `product/` documents. The initials identified the firm.
+- **Owner's legal name removed** from generated-document metadata (`tools/make_docx.js`); local filesystem paths that exposed the OS username genericised.
+- **Binaries untracked and the `.gitignore` rules that force-committed them deleted.** No `.docx` or `.pdf` is tracked, which README §109 already claimed.
+- The v5 cold-read file is renamed; its previous name carried a real person's name.
+
+Both linters pass. **Prior commits still contain the original text; history has not been rewritten.**
 
 ## [3.1] — 2026-08-06 · Repo cleaned; review absorbed; the block-decision sheet
 
@@ -133,7 +144,7 @@ the founder is **aware**. That kills "distribution here is untouched." The open 
 Founder surfaced [Focal](https://meetwithfocal.com/). It matters more than anything in the earlier competitor sweep because it is in **our first vertical and our own country**.
 
 ### Added
-- `fact.focal_insurance` — *"The AI Assistant for Canadian Financial Advisors."* $5M raised (Oct 2025). Promises *"10+ hours every week"*; customers report 12–15. It captures the client meeting, extracts structured fields, **completes intake forms, auto-fills applications**, drafts client emails, runs KYC/onboarding, and syncs into the advisor's AMS and CRM. 130+ integrations **including Zoho CRM — which is exactly what interview 01's brokerage runs.** SOC 2 Type II, PIPEDA-aligned. Its investors are named Canadian and US advisors (Jason Pereira/Woodgate, Jamie Hopkins, Michael Batnick/Ritholtz), which is **industry distribution we do not have.**
+- `fact.focal_insurance` — *"The AI Assistant for Canadian Financial Advisors."* $5M raised (Oct 2025). Promises *"10+ hours every week"*; customers report 12–15. It captures the client meeting, extracts structured fields, **completes intake forms, auto-fills applications**, drafts client emails, runs KYC/onboarding, and syncs into the advisor's AMS and CRM. 130+ integrations **including Zoho CRM — which is exactly what interview 01's brokerage runs.** SOC 2 Type II, PIPEDA-aligned. Its investors are named Canadian and US advisors (the cold reader Pereira/Woodgate, Jamie Hopkins, Michael Batnick/Ritholtz), which is **industry distribution we do not have.**
 
 ### What it means, stated honestly
 **The overlap with our wedge is partial and real.** Follow-up drafting, intake forms and application fill sit inside the block the founder named. The claim that nobody occupies this space in Canadian financial advice is gone.
@@ -155,9 +166,9 @@ Everything describing the superseded $29-per-tool product moved to **`archive/to
 New `interviews/` directory for field evidence, one file per conversation.
 
 ### Added — interview 01: the financial planning firm (the co-founder), insurance / financial planning
-- `evidence.raf_labour_block` — **the block, named and confirmed three ways: client follow-up and document collection.** Free-question answer was *"client follow up"*; the week goes to *"follow-up with the client, and collecting necessary information to fill in the insurance portal"*; the data chase is *"the most tedious part."*
+- `evidence.field01_labour_block` — **the block, named and confirmed three ways: client follow-up and document collection.** Free-question answer was *"client follow up"*; the week goes to *"follow-up with the client, and collecting necessary information to fill in the insurance portal"*; the data chase is *"the most tedious part."*
 - **Our primary hypothesis is partly falsified, and the reason is product-shaping.** We predicted multi-carrier *packaging*. the founder: *"when he enters the numbers into the system, he understands the client — whether they can afford this or not… this is where they tweak the numbers."* **Quoting is where the judgment lives**, so the persona/affordability model is L3 guidance only and the act stays with the broker — a customer stating our trust boundary for us, unprompted. Second candidate workflow: the **renewal loop** (carrier email → advisor explains → client challenges → advisor queries carrier → **one week** to respond), all drafts, low blast radius.
-- `evidence.raf_systems` — one portal per carrier entered manually; **no system of record** (Zoho CRM is leads only, documents on Google Drive, follow-up across email/WhatsApp/text); **Gmail, not Microsoft 365 — our O365 prior for professional services was wrong, so ask, never assume**; Zoho Sign/DocuSign, QuickBooks; SOPs exist keyed to product × client age/setup; and **the founder owns every credential**, which is the opposite of the D8 franchise-portal blocker.
+- `evidence.field01_systems` — one portal per carrier entered manually; **no system of record** (Zoho CRM is leads only, documents on Google Drive, follow-up across email/WhatsApp/text); **Gmail, not Microsoft 365 — our O365 prior for professional services was wrong, so ask, never assume**; Zoho Sign/DocuSign, QuickBooks; SOPs exist keyed to product × client age/setup; and **the founder owns every credential**, which is the opposite of the D8 franchise-portal blocker.
 - `risk.backtest_data_availability` — ⚠️ **an open risk against `arch.backtest_first`.** The firm believes it is *"legally not allowed to keep information on the system once the insurance is done."* If true, the backtest-against-history mechanism — our strongest pre-sale proof and a written commitment in MASTER-PLAN §7 — may not exist in this vertical. **Explicitly recorded as unverified**: advisor record-keeping rules usually *require* multi-year retention, so this may be a carrier-portal restriction, a dealer policy or a practice rather than a legal purge. Three checks before concluding: the actual rule and who issued it; whether a metadata-only backtest suffices; whether R1 shadow substitutes as the pre-trust evidence path.
 - **D12** — is this firm the first external design partner? Recommendation: round 2 with the other partner present first; treat them as co-development partner and context source before revenue customer.
 
@@ -247,7 +258,7 @@ Founder input (structured vs unstructured segmentation; the Code Ninjas–HubSpo
 
 ## [1.4] — 2026-08-06 · Cold-read panel: the competitive section rebuilt on what is actually shipping
 
-Source: the "Jason test on V4" workflow — four zero-context cold readers (skeptical developer, seed investor, 12-person HVAC owner on Jobber, integration engineer who checked every named platform's developer docs), plus a fact-check pass and a competitor sweep. Verdict: **V4 passed the restatement test decisively** (four readers with nothing in common produced materially identical restatements, which V3 could not survive) and **failed on three checkable errors sitting exactly where a reader verifies first.**
+Source: the "the cold reader test on V4" workflow — four zero-context cold readers (skeptical developer, seed investor, 12-person HVAC owner on Jobber, integration engineer who checked every named platform's developer docs), plus a fact-check pass and a competitor sweep. Verdict: **V4 passed the restatement test decisively** (four readers with nothing in common produced materially identical restatements, which V3 could not survive) and **failed on three checkable errors sitting exactly where a reader verifies first.**
 
 ### Added
 - `fact.franchise_system_size` — Code Ninjas is **245 units (2026 FDD; 238 franchised)**, Entrepreneur lists 348 at −11%, and the system has contracted since 2021. The plan claimed **~800 locations**: wrong by 2–3×, and the one fact about our own business a stranger checks in a single search.
@@ -267,7 +278,7 @@ Source: the "Jason test on V4" workflow — four zero-context cold readers (skep
 - **§2 "One sentence: data consolidation + intelligence + tools + agents…" deleted** — unanimously nominated by all four readers as the worst line in either file and the same defect that got V3 called AI slop. Replaced with "Staff text one assistant instead of learning five systems."
 - **§2 mortgage flow** relabelled *target flow, unvalidated*, with the two things it exposes stated: lender criteria are weekly PDFs, not an API, and submission means assisted portal automation under the broker's credentials — which is why §7's old "we build on official APIs" claim had to go.
 - **§2 security line** — "never freestyle generated code, that is how AI apps leak data" was technically wrong (apps leak through bad auth, tenant isolation and secrets in logs) and cost a technical reader's trust. Replaced with the claim CLAUDE.md §4.5 already mandates: one fix ships to every customer at once.
-- **§4/§6 named internal critics stripped** ("Jason's generalizability objection", "as a friend put it while tearing our last draft apart"). The objections stay, the attributions go — three readers called it inside baseball, and one of them credited our sharpest business-model line to someone else.
+- **§4/§6 named internal critics stripped** ("the cold reader's generalizability objection", "as a friend put it while tearing our last draft apart"). The objections stay, the attributions go — three readers called it inside baseball, and one of them credited our sharpest business-model line to someone else.
 - **§4 $65/month recast as COGS, not price** — it was anchoring us at $65 while we argue value-based pricing, and it was where the HVAC owner stopped trusting the document.
 - **§4 sequence caveated** — if franchisee peers cannot install into the franchisor's HubSpot portal, cohort #1 is one enterprise sale and the order flips. Test scheduled in our own dojo.
 - **§7 no-code wall named** (per-tenant OAuth across 5–6 vendors, 30-day Square tokens, shared call quotas, at-least-once webhooks needing reconciliation, six independent deprecation clocks ≈ one permanent engineer) — the answer to "why not Airtable," which both prior drafts conceded and never closed.

@@ -5,7 +5,7 @@
 >
 > **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
 
-**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, the financial planning firm
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `FIELD-01` = interview 01, the financial planning firm
 
 ---
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | **P-08** | **Case creation requires no form.** A case appears because something happened — an application was opened, an email arrived, the month rolled over | M1.1 |
 | **P-09** | The **unmatched tray** is the one and only place a human assigns identity. It shows ranked candidates and a confidence score, and it is a designed screen with a clock — **not an error state** | M1.1 |
-| **P-10** | **Never ask a client twice for the same document.** The visible consequence of artefacts living at entity level, and the single most recognisable improvement to the person doing the chasing | QA, RAF |
+| **P-10** | **Never ask a client twice for the same document.** The visible consequence of artefacts living at entity level, and the single most recognisable improvement to the person doing the chasing | QA, FIELD-01 |
 
 ## D. Adoption — staff, not just the buyer
 

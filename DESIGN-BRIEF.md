@@ -230,7 +230,7 @@ That is the same line v6.0 already draws. **An archetype is precisely what "huma
 
 - **Minimum cohort.** No archetype is derived from fewer than *N* cases across *M* firms. In a small firm, a specific enough pattern is a person.
 - **Only attributes the counterparty's own rules already use.** In insurance, mortgage and health, an archetype that encodes protected characteristics — or proxies for them, such as postal code — is a legal problem before it is an ethical one, and mortgage carries explicit fair-lending exposure. Age is a legitimate underwriting factor because the insurer's published rules use it; a neighbourhood is not. **Archetypes describe the paperwork, not the person.**
-- **Guidance only, never a decision.** The customer stated this boundary himself: *"we would need a client-persona model where the broker has some kind of guidance — but the action taken here must be solely done by the broker."* The archetype tells the agent what to collect and what to expect. It never tells the professional what to advise, and it never sets a price or a recommendation.
+- **Guidance only, never a decision.** A customer stated this boundary unprompted in discovery: the model may offer guidance, but the act itself stays with the broker. The archetype tells the agent what to collect and what to expect. It never tells the professional what to advise, and it never sets a price or a recommendation.
 - **Archetypes drift.** They are derived from history, so a rule change invalidates them. They are version-pinned like the AOP and re-reviewed on any upstream rule change.
 
 ### The two-store rule (carried forward from the v5-era context work)

@@ -129,7 +129,7 @@ The general principle, and it is the strategic point of this whole document: **t
 
 ## 5. What to do next
 
-1. **Pull the real HubSpot Context page** (`app.hubspot.com/context-home/…`) once a browser session is available and diff the live field list against §2 above. If the franchisor has populated it, that is L0 for the whole system handed to us, and it is also evidence for how far the incumbent's context model reaches.
+1. **Pull the real HubSpot Context page** (the vendor's own context page) once a browser session is available and diff the live field list against §2 above. If the franchisor has populated it, that is L0 for the whole system handed to us, and it is also evidence for how far the incumbent's context model reaches.
 2. **Write one context manifest, for one workflow, in one vertical** — the restoration supplement is the best candidate: highest adjudication density, clearest money outcome. Declare which layers it needs, where each comes from, its TTL, and its staleness behaviour. This is the artifact that proves the architecture, and it is a day's work.
 3. **Run a Sapiom agent locally against stubbed capabilities** to test the exit claim in risk (a), and model a metered-capability COGS line against the pricing in plan §6 before either goes in front of an investor.
 4. **Re-derive the accuracy gate for the structured verticals** around first-pass acceptance by the counterparty, and make it the headline metric where it is available.

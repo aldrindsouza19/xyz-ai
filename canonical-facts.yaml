@@ -374,7 +374,7 @@ facts:
     depends_on: [arch.backtest_first]
     note: Do not build a plan on a second-hand summary of a compliance rule. Round 2 asks "show me what exists 12 months after a placement, and who told you what you can keep."
 
-  - id: evidence.raf_labour_block
+  - id: evidence.field01_labour_block
     value: >
       Interview 01 (the financial planning firm, 2026-08-06, the co-founder). The named block, consistent across
       three separate questions: CLIENT FOLLOW-UP AND DOCUMENT COLLECTION. Free-question answer was
@@ -392,7 +392,7 @@ facts:
     stale: []
     note: Two people (the founder + the other partner) carry the operational load in a firm of ~8. Adjudication section did not run, so market.vertical_criterion is UNVERIFIED for this account.
 
-  - id: evidence.raf_systems
+  - id: evidence.field01_systems
     value: >
       Interview 01 systems map. Quoting: ONE PORTAL PER CARRIER, entered manually, no comparison tool
       identified. Submission: carrier portal, client signs. Client record: NONE - Zoho CRM is lead
@@ -653,7 +653,7 @@ facts:
       the judgment stays with the professional.
 
   # ---------- COLD-READ PANEL FACTS (2026-08-06 V4 four-reader panel + fact-check) ----------
-  # Source: workflow "Jason test on V4" — 4 zero-context readers (skeptical dev, seed
+  # Source: workflow "the cold reader test on V4" — 4 zero-context readers (skeptical dev, seed
   # investor, 12-person HVAC owner, integration engineer) + fact-check + competitor sweep.
   - id: fact.franchise_system_size
     value: "Code Ninjas: 245 total units in the 2026 FDD (238 franchised, 7 company-owned). Entrepreneur's directory shows 348 with -11% growth; continuously-operating units fell 268 (2021) to 248 (2023). A CONTRACTING system. State it as ~250-350 with the source, and pre-empt the decline rather than let a franchise-literate reader find it."
@@ -692,7 +692,7 @@ facts:
       FOCAL (meetwithfocal.com) - the closest competitor found to date, because it is in OUR FIRST
       VERTICAL and OUR COUNTRY. "The AI Assistant for Canadian Financial Advisors"; "Deepen client
       relationships. Close more AUM. Reclaim 10+ hours every week." $5M raised Oct 2025, investors
-      are named Canadian and US advisors (Jason Pereira / Woodgate, Jamie Hopkins, Michael Batnick /
+      are named Canadian and US advisors (the cold reader Pereira / Woodgate, Jamie Hopkins, Michael Batnick /
       Ritholtz) - i.e. industry distribution we do not have. Capability: captures the client meeting,
       extracts structured data fields, COMPLETES INTAKE FORMS, AUTO-FILLS APPLICATIONS, drafts client
       emails, runs KYC/onboarding workflows, syncs into AMS and CRM. 130+ integrations including

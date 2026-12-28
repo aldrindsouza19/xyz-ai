@@ -11,7 +11,7 @@ A working system, not a document: **~17,300 lines of Python** (FastAPI backend),
 
 ## Why this matters to xyz-ai — the two projects converge from opposite directions
 
-**DojoOS built the agent layer over OTHER PEOPLE'S substrates — and its own "Data Quality Gaps" table is the empirical case for the xyz-ai substrate thesis.** Every gap it documents exists because the system of record is someone else's: MyStudio = manual weekly CSV export, no real-time events; LineLeader = **email-notification parsing** (no API), polled via MS Graph every 60s; Grasshopper phones = no API at all; attribution = blank; NPS = quarterly manual. DojoOS pays the integration tax that Lassie pays (Dentrix agents) and that xyz-ai tools eliminate by construction: on the tool substrate, those same events are **typed, real-time, permissioned, native**.
+**DojoOS built the agent layer over OTHER PEOPLE'S substrates — and its own "Data Quality Gaps" table is the empirical case for the xyz-ai substrate thesis.** Every gap it documents exists because the system of record is someone else's: one vendor exports CSV weekly with no real-time events; another emits no API at all; attribution is blank and NPS is collected manually. DojoOS pays the integration tax that Lassie pays (Dentrix agents) and that xyz-ai tools eliminate by construction: on the tool substrate, those same events are **typed, real-time, permissioned, native**.
 
 | DojoOS (Mar 2026, empirical) | xyz-ai (Aug 2026, derived) | Verdict |
 |---|---|---|
@@ -34,7 +34,7 @@ A working system, not a document: **~17,300 lines of Python** (FastAPI backend),
 ## Honest tensions to resolve before DojoOS v2 ships beyond the founder's dojo
 
 1. **The framing:** DojoOS says "replaces the center director." xyz-ai's line is "tool the operator, not replace her." Owner-automating-a-vacancy is fine at n=1; productized, the frame must be *"fill the vacancy, augment the owner"* — or it drifts onto the Polsia axis the strategy explicitly rejected.
-2. **Franchisor + vendor ToS:** email-parsing LineLeader and automating MyStudio flows live in ToS gray zones, and system-wide deployment crosses approved-vendor rules. Own dojo → peers → blessing, unchanged.
+2. **Vendor and franchisor terms:** integrating with someone else's system of record raises terms-of-service questions that have to be settled per vendor before any deployment beyond a single site. Unchanged.
 3. **Agent-heaviness vs the ladder:** 8 agents + orchestrator is ahead of the L1-first discipline; v2 should re-enter through the ladder (suggest → earned autopilot per workflow), not port the full orchestra.
 4. **Deployment status unknown:** the repo's activity ends April 7, 2026. Whether DojoOS ran in production April→August — approval rates, corrections, KPI movement, what the owners overrode — is the single most valuable unharvested dataset in the company. **Open question for the founder.**
 

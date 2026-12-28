@@ -5,7 +5,7 @@
 >
 > **Sync rule:** these three documents move together — [tech](tech-requirements.md) · [product & UX](product-requirements.md) · [interview guide](interview-guide.md). Every requirement carries an ID and a source. If one changes, check the other two in the same edit.
 
-**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `RAF` = interview 01, the financial planning firm
+**Source key:** `M1.1` = Module 1 item 1 (case state) · `QA` = founder QA session · `FIELD-01` = interview 01, the financial planning firm
 
 ---
 
@@ -19,7 +19,7 @@
 | **T-02** | An entity carries **many typed external identifiers** — email, phone, policy number, ministry/practice number, counterparty account ref — each with `source`, `confidence`, `verified_at`. Many-to-one, and none of them is *the* identity | QA |
 | **T-03** | **Internal IDs are opaque.** No meaning encoded in the identifier — not the product, not the path, not the year. State lives in fields. Encoded IDs always break when the process changes | QA |
 | **T-04** | **One case = one adjudication event.** If the counterparty renders a separate verdict, it is a separate case. Related cases link through typed relationships (`parent_of`, `supersedes`, `related_to`) — a restoration supplement is a child case, not a state | QA |
-| **T-05** | **Artefacts attach to the entity; case requirements *reference* them.** One medical satisfies both the life and the critical-illness case. Collect once, satisfy many | QA, RAF |
+| **T-05** | **Artefacts attach to the entity; case requirements *reference* them.** One medical satisfies both the life and the critical-illness case. Collect once, satisfy many | QA, FIELD-01 |
 | **T-06** | The counterparty's reference is **null at creation** and attached when it arrives. That attachment is itself an entity-resolution event and is logged | QA |
 | **T-07** | Every outbound message carries the case reference, so replies self-identify. This is what makes resolution work in practice rather than in theory | QA |
 

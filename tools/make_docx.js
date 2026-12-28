@@ -425,7 +425,7 @@ const tocPage = WANT_TOC ? [
 
 // ---------------------------------------------------------------- document
 const doc = new Document({
-  creator: "Aldrin D'Souza",
+  creator: "",
   title: 'XYZ AI — ' + DOC_TITLE + ' — ' + DOC_SUBTITLE,
   description: 'Master plan for investors and the founding team',
   styles: {

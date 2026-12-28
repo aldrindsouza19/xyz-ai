@@ -8,5 +8,3 @@ package-lock.json
 # Generated deliverables — render on request only (CLAUDE.md 4a)
 *.docx
 *.pdf
-!interviews/*RAW*.docx
-!archive/ORIGINAL_*.docx
